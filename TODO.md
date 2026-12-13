@@ -29,11 +29,11 @@
 - [ ] Before sending: get all the UNICEF shipment reports from Ollie and
   re-check the pre-filled "doses received" estimates (and the older
   ambiguities above, which feed them), then rebuild the workbooks.
-  Reports now in `sources/`: January 2025, August 2025, April 2026, May 2026,
-  August 2026. Ghana checked against them on 13 Dec 2026: matches. Still
-  missing: a late-2025 report (September–December 2025, to settle 2025 lines
-  such as Ghana's 300,000 RTS,S forecast for November 2025) and any 2024
-  report, for checking 2024 lines.
+  All seven UNICEF reports are now in `sources/`: 2023, 2024, January 2025,
+  August 2025, April 2026, May 2026, August 2026. Ghana checked against all of
+  them on 13 Dec 2026: every line matches. No report covers September–December
+  2025, so 2025 lines planned for those months (e.g. Ghana's 300,000 RTS,S for
+  November 2025) can only be settled by the countries' own answers.
 - [ ] French and Portuguese versions of the workbook.
 - [ ] Import script and a country-reported data view in the tracker.
 
