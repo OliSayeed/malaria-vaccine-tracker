@@ -144,7 +144,7 @@
   "Config": {
     "pricing.RTS,S": {
       "header": "RTS,S price per dose (USD)",
-      "note": "Current value $9.81 reflects pre-2026 Bharat Biotech pricing cited in Duncombe, Elabd and Sandefur (2024):\n\nhttps://www.cgdev.org/sites/default/files/avoiding-another-lost-decade-malaria-vaccines.pdf\n\nNOTE: Under Gavi 6.0, Bharat Biotech is reducing the RTS,S price to under $5 progressively by 2028. This figure is therefore stale for projection years 2026+. Source: GSK/Bharat Biotech announcement, November 2025:\n\nhttps://www.gsk.com/en-gb/media/press-releases/price-of-world-s-first-malaria-vaccine-rts-s-for-children-in-endemic-countries-to-be-reduced/"
+      "note": "Value $5.80 is the RTS,S/AS01 (Bharat Biotech, Mosqivac) price agreed by Gavi and UNICEF on 22 October 2026: EUR 5.50 per dose, about 40% below the previous UNICEF price, expected to apply from early 2027, subject to WHO prequalification of Bharat Biotech's new manufacturing facility. Converted to USD at the same rate implied by the previous figure (EUR 9.30 = $9.81, i.e. 1.055 USD/EUR), so the change reflects the price cut, not exchange-rate movement. Source: Gavi/UNICEF press release, 22 October 2026:\n\nhttps://www.unicefusa.org/press/gavi-and-unicef-secure-lower-malaria-vaccine-price-saving-50-million-childhood-immunization\n\nPrevious value $9.81 (pre-2027 price) was cited in Duncombe, Elabd and Sandefur (2024):\n\nhttps://www.cgdev.org/sites/default/files/avoiding-another-lost-decade-malaria-vaccines.pdf"
     },
     "pricing.R21": {
       "header": "R21 price per dose (USD)",
