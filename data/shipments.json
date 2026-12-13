@@ -152,7 +152,7 @@
     "status": "Delivered"
   },
   {
-    "country": "C\u00f4te d'Ivoire",
+    "country": "Côte d'Ivoire",
     "vaccine": "R21",
     "financing": "Gavi",
     "date": "2024-06-26",
@@ -160,7 +160,7 @@
     "status": "Delivered"
   },
   {
-    "country": "C\u00f4te d'Ivoire",
+    "country": "Côte d'Ivoire",
     "vaccine": "R21",
     "financing": "Co-financing",
     "date": "2024-09-18",
@@ -488,7 +488,7 @@
     "status": "Delivered"
   },
   {
-    "country": "C\u00f4te d'Ivoire",
+    "country": "Côte d'Ivoire",
     "vaccine": "R21",
     "financing": "Gavi",
     "date": "2025-06-10",
@@ -824,7 +824,7 @@
     "status": "Delivered"
   },
   {
-    "country": "C\u00f4te d'Ivoire",
+    "country": "Côte d'Ivoire",
     "vaccine": "R21",
     "financing": "Gavi",
     "date": "2025-07-08",
@@ -938,22 +938,6 @@
   {
     "country": "Benin",
     "vaccine": "RTS,S",
-    "financing": "Co-financing",
-    "date": "2026-04-27",
-    "doses": 4000,
-    "status": "Delivered"
-  },
-  {
-    "country": "Benin",
-    "vaccine": "RTS,S",
-    "financing": "Co-financing",
-    "date": "2026-08-01",
-    "doses": 10900,
-    "status": "Forecast"
-  },
-  {
-    "country": "Benin",
-    "vaccine": "RTS,S",
     "financing": "Gavi",
     "date": "2026-04-09",
     "doses": 137800,
@@ -962,10 +946,18 @@
   {
     "country": "Benin",
     "vaccine": "RTS,S",
+    "financing": "Co-financing",
+    "date": "2026-04-27",
+    "doses": 4000,
+    "status": "Delivered"
+  },
+  {
+    "country": "Benin",
+    "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2026-08-01",
+    "date": "2026-08-10",
     "doses": 120000,
-    "status": "Forecast"
+    "status": "Delivered"
   },
   {
     "country": "Benin",
@@ -973,6 +965,14 @@
     "financing": "Gavi",
     "date": "2026-11-01",
     "doses": 106600,
+    "status": "Forecast"
+  },
+  {
+    "country": "Benin",
+    "vaccine": "RTS,S",
+    "financing": "Co-financing",
+    "date": "2027-01-01",
+    "doses": 10900,
     "status": "Forecast"
   },
   {
@@ -994,73 +994,65 @@
   {
     "country": "Burkina Faso",
     "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-11-01",
-    "doses": 137700,
-    "status": "Forecast"
-  },
-  {
-    "country": "Burkina Faso",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-07-01",
-    "doses": 2060100,
-    "status": "Purchased"
-  },
-  {
-    "country": "Burkina Faso",
-    "vaccine": "R21",
     "financing": "Gavi",
     "date": "2026-04-14",
     "doses": 620000,
     "status": "Delivered"
   },
   {
-    "country": "Burundi",
-    "vaccine": "RTS,S",
-    "financing": "Co-financing",
-    "date": "2026-11-01",
-    "doses": 17300,
-    "status": "Purchased"
+    "country": "Burkina Faso",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-07-15",
+    "doses": 804030,
+    "status": "Delivered"
   },
   {
-    "country": "Burundi",
-    "vaccine": "RTS,S",
+    "country": "Burkina Faso",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-07-17",
+    "doses": 1256070,
+    "status": "Delivered"
+  },
+  {
+    "country": "Burkina Faso",
+    "vaccine": "R21",
     "financing": "Co-financing",
     "date": "2026-11-01",
-    "doses": 17300,
+    "doses": 137700,
     "status": "Forecast"
   },
   {
     "country": "Burundi",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2026-06-01",
+    "date": "2026-06-05",
     "doses": 250000,
-    "status": "Purchased"
+    "status": "Delivered"
   },
   {
     "country": "Burundi",
     "vaccine": "RTS,S",
     "financing": "Gavi",
     "date": "2026-09-01",
-    "doses": 285900,
-    "status": "Forecast"
+    "doses": 220000,
+    "status": "Purchased"
+  },
+  {
+    "country": "Burundi",
+    "vaccine": "RTS,S",
+    "financing": "Co-financing",
+    "date": "2026-12-01",
+    "doses": 17300,
+    "status": "Purchased"
   },
   {
     "country": "Burundi",
     "vaccine": "RTS,S",
     "financing": "Gavi",
     "date": "2027-01-01",
-    "doses": 455924,
-    "status": "Forecast"
-  },
-  {
-    "country": "Cameroon",
-    "vaccine": "RTS,S",
-    "financing": "Co-financing",
-    "date": "2026-10-01",
-    "doses": 12200,
+    "doses": 521850,
     "status": "Forecast"
   },
   {
@@ -1075,24 +1067,24 @@
     "country": "Cameroon",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2026-09-01",
-    "doses": 213300,
-    "status": "Forecast"
-  },
-  {
-    "country": "Central African Republic",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-08-01",
-    "doses": 21800,
+    "date": "2026-10-01",
+    "doses": 100000,
     "status": "Purchased"
   },
   {
-    "country": "Central African Republic",
-    "vaccine": "R21",
+    "country": "Cameroon",
+    "vaccine": "RTS,S",
     "financing": "Co-financing",
-    "date": "2026-12-01",
-    "doses": 19100,
+    "date": "2027-01-01",
+    "doses": 12200,
+    "status": "Forecast"
+  },
+  {
+    "country": "Cameroon",
+    "vaccine": "RTS,S",
+    "financing": "Gavi",
+    "date": "2027-01-01",
+    "doses": 113300,
     "status": "Forecast"
   },
   {
@@ -1112,11 +1104,19 @@
     "status": "Delivered"
   },
   {
-    "country": "Chad",
+    "country": "Central African Republic",
+    "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2026-07-13",
+    "doses": 21800,
+    "status": "Delivered"
+  },
+  {
+    "country": "Central African Republic",
     "vaccine": "R21",
     "financing": "Co-financing",
     "date": "2026-11-01",
-    "doses": 18500,
+    "doses": 19100,
     "status": "Forecast"
   },
   {
@@ -1136,23 +1136,15 @@
     "status": "Delivered"
   },
   {
-    "country": "C\u00f4te d'Ivoire",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-07-01",
-    "doses": 495700,
-    "status": "Purchased"
-  },
-  {
-    "country": "C\u00f4te d'Ivoire",
+    "country": "Chad",
     "vaccine": "R21",
     "financing": "Co-financing",
     "date": "2026-11-01",
-    "doses": 1375600,
+    "doses": 21400,
     "status": "Forecast"
   },
   {
-    "country": "C\u00f4te d'Ivoire",
+    "country": "Côte d'Ivoire",
     "vaccine": "R21",
     "financing": "Gavi",
     "date": "2026-01-28",
@@ -1160,7 +1152,7 @@
     "status": "Delivered"
   },
   {
-    "country": "C\u00f4te d'Ivoire",
+    "country": "Côte d'Ivoire",
     "vaccine": "R21",
     "financing": "Gavi",
     "date": "2026-04-04",
@@ -1168,20 +1160,36 @@
     "status": "Delivered"
   },
   {
-    "country": "C\u00f4te d'Ivoire",
+    "country": "Côte d'Ivoire",
+    "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2026-07-16",
+    "doses": 495700,
+    "status": "Delivered"
+  },
+  {
+    "country": "Côte d'Ivoire",
     "vaccine": "R21",
     "financing": "Gavi",
-    "date": "2026-09-01",
+    "date": "2026-09-03",
     "doses": 562000,
+    "status": "Delivered"
+  },
+  {
+    "country": "Côte d'Ivoire",
+    "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2026-11-01",
+    "doses": 475400,
     "status": "Purchased"
   },
   {
-    "country": "DRC",
+    "country": "Côte d'Ivoire",
     "vaccine": "R21",
     "financing": "Co-financing",
-    "date": "2026-07-01",
-    "doses": 223300,
-    "status": "Purchased"
+    "date": "2026-12-01",
+    "doses": 900200,
+    "status": "Forecast"
   },
   {
     "country": "DRC",
@@ -1194,16 +1202,32 @@
   {
     "country": "DRC",
     "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2026-07-08",
+    "doses": 223300,
+    "status": "Delivered"
+  },
+  {
+    "country": "DRC",
+    "vaccine": "R21",
     "financing": "Gavi",
-    "date": "2026-09-01",
-    "doses": 2000000,
-    "status": "Purchased"
+    "date": "2026-07-21",
+    "doses": 1470628,
+    "status": "Delivered"
+  },
+  {
+    "country": "DRC",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-08-29",
+    "doses": 529372,
+    "status": "Delivered"
   },
   {
     "country": "DRC",
     "vaccine": "R21",
     "financing": "Co-financing",
-    "date": "2026-09-01",
+    "date": "2026-12-01",
     "doses": 405600,
     "status": "Forecast"
   },
@@ -1211,16 +1235,16 @@
     "country": "DRC",
     "vaccine": "R21",
     "financing": "Gavi",
-    "date": "2026-11-01",
+    "date": "2026-12-01",
     "doses": 2000000,
-    "status": "Forecast"
+    "status": "Purchased"
   },
   {
     "country": "DRC",
     "vaccine": "R21",
     "financing": "Gavi",
-    "date": "2026-10-01",
-    "doses": 2000000,
+    "date": "2026-12-01",
+    "doses": 1000000,
     "status": "Forecast"
   },
   {
@@ -1228,30 +1252,30 @@
     "vaccine": "R21",
     "financing": "Gavi",
     "date": "2027-01-01",
-    "doses": 1904500,
+    "doses": 2904500,
     "status": "Forecast"
-  },
-  {
-    "country": "Ethiopia",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-08-01",
-    "doses": 12800,
-    "status": "Purchased"
-  },
-  {
-    "country": "Ethiopia",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-11-01",
-    "doses": 124250,
-    "status": "Purchased"
   },
   {
     "country": "Ethiopia",
     "vaccine": "R21",
     "financing": "Gavi",
     "date": "2026-03-10",
+    "doses": 124250,
+    "status": "Delivered"
+  },
+  {
+    "country": "Ethiopia",
+    "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2026-07-08",
+    "doses": 12800,
+    "status": "Delivered"
+  },
+  {
+    "country": "Ethiopia",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-08-20",
     "doses": 124250,
     "status": "Delivered"
   },
@@ -1266,50 +1290,42 @@
   {
     "country": "Ghana",
     "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-09-01",
-    "doses": 500000,
-    "status": "Purchased"
-  },
-  {
-    "country": "Ghana",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-12-01",
-    "doses": 500000,
-    "status": "Purchased"
-  },
-  {
-    "country": "Ghana",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-12-01",
-    "doses": 349800,
-    "status": "Forecast"
-  },
-  {
-    "country": "Ghana",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-10-01",
-    "doses": 616900,
-    "status": "Forecast"
-  },
-  {
-    "country": "Ghana",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-07-01",
-    "doses": 263600,
-    "status": "Purchased"
-  },
-  {
-    "country": "Ghana",
-    "vaccine": "R21",
     "financing": "Gavi",
     "date": "2026-03-20",
     "doses": 859000,
     "status": "Delivered"
+  },
+  {
+    "country": "Ghana",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-07-07",
+    "doses": 263600,
+    "status": "Delivered"
+  },
+  {
+    "country": "Ghana",
+    "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2026-08-24",
+    "doses": 500000,
+    "status": "Delivered"
+  },
+  {
+    "country": "Ghana",
+    "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2026-12-01",
+    "doses": 966700,
+    "status": "Forecast"
+  },
+  {
+    "country": "Ghana",
+    "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2027-01-01",
+    "doses": 500000,
+    "status": "Forecast"
   },
   {
     "country": "Guinea",
@@ -1317,6 +1333,14 @@
     "financing": "Co-financing",
     "date": "2026-04-30",
     "doses": 5000,
+    "status": "Delivered"
+  },
+  {
+    "country": "Guinea",
+    "vaccine": "RTS,S",
+    "financing": "Gavi",
+    "date": "2026-08-31",
+    "doses": 130000,
     "status": "Delivered"
   },
   {
@@ -1331,24 +1355,24 @@
     "country": "Guinea",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2026-10-01",
-    "doses": 130000,
-    "status": "Purchased"
-  },
-  {
-    "country": "Guinea",
-    "vaccine": "RTS,S",
-    "financing": "Gavi",
     "date": "2027-01-01",
-    "doses": 200000,
+    "doses": 902300,
     "status": "Forecast"
   },
   {
-    "country": "Guinea",
+    "country": "Guinea-Bissau",
     "vaccine": "RTS,S",
     "financing": "Gavi",
+    "date": "2026-08-07",
+    "doses": 60000,
+    "status": "Delivered"
+  },
+  {
+    "country": "Guinea-Bissau",
+    "vaccine": "RTS,S",
+    "financing": "Co-financing",
     "date": "2027-01-01",
-    "doses": 336150,
+    "doses": 3000,
     "status": "Forecast"
   },
   {
@@ -1363,32 +1387,8 @@
     "country": "Guinea-Bissau",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2026-08-01",
-    "doses": 60000,
-    "status": "Forecast"
-  },
-  {
-    "country": "Guinea-Bissau",
-    "vaccine": "RTS,S",
-    "financing": "Gavi",
     "date": "2027-01-01",
     "doses": 111400,
-    "status": "Forecast"
-  },
-  {
-    "country": "Kenya",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-07-01",
-    "doses": 363000,
-    "status": "Purchased"
-  },
-  {
-    "country": "Kenya",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2027-01-01",
-    "doses": 520700,
     "status": "Forecast"
   },
   {
@@ -1400,11 +1400,19 @@
     "status": "Delivered"
   },
   {
-    "country": "Liberia",
-    "vaccine": "RTS,S",
+    "country": "Kenya",
+    "vaccine": "R21",
     "financing": "Co-financing",
-    "date": "2026-08-01",
-    "doses": 7300,
+    "date": "2026-07-13",
+    "doses": 363000,
+    "status": "Delivered"
+  },
+  {
+    "country": "Kenya",
+    "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2027-01-01",
+    "doses": 520700,
     "status": "Forecast"
   },
   {
@@ -1419,15 +1427,31 @@
     "country": "Liberia",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2026-06-01",
+    "date": "2026-07-28",
     "doses": 119400,
-    "status": "Forecast"
+    "status": "Delivered"
+  },
+  {
+    "country": "Liberia",
+    "vaccine": "RTS,S",
+    "financing": "Co-financing",
+    "date": "2026-08-03",
+    "doses": 7300,
+    "status": "Delivered"
+  },
+  {
+    "country": "Malawi",
+    "vaccine": "RTS,S",
+    "financing": "Gavi",
+    "date": "2026-08-19",
+    "doses": 350000,
+    "status": "Delivered"
   },
   {
     "country": "Malawi",
     "vaccine": "RTS,S",
     "financing": "Co-financing",
-    "date": "2026-09-01",
+    "date": "2027-01-01",
     "doses": 14000,
     "status": "Forecast"
   },
@@ -1435,33 +1459,9 @@
     "country": "Malawi",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2026-09-01",
-    "doses": 350000,
-    "status": "Forecast"
-  },
-  {
-    "country": "Malawi",
-    "vaccine": "RTS,S",
-    "financing": "Gavi",
     "date": "2027-01-01",
-    "doses": 453750,
+    "doses": 403750,
     "status": "Forecast"
-  },
-  {
-    "country": "Mali",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-09-01",
-    "doses": 44600,
-    "status": "Purchased"
-  },
-  {
-    "country": "Mali",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-08-01",
-    "doses": 268100,
-    "status": "Purchased"
   },
   {
     "country": "Mali",
@@ -1472,19 +1472,19 @@
     "status": "Delivered"
   },
   {
-    "country": "Mozambique",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-07-01",
-    "doses": 234700,
-    "status": "Purchased"
-  },
-  {
-    "country": "Mozambique",
+    "country": "Mali",
     "vaccine": "R21",
     "financing": "Gavi",
-    "date": "2026-02-05",
-    "doses": 362500,
+    "date": "2026-07-15",
+    "doses": 268100,
+    "status": "Delivered"
+  },
+  {
+    "country": "Mali",
+    "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2026-08-08",
+    "doses": 44600,
     "status": "Delivered"
   },
   {
@@ -1493,6 +1493,14 @@
     "financing": "Gavi",
     "date": "2026-02-04",
     "doses": 362100,
+    "status": "Delivered"
+  },
+  {
+    "country": "Mozambique",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-02-05",
+    "doses": 362500,
     "status": "Delivered"
   },
   {
@@ -1514,6 +1522,30 @@
   {
     "country": "Mozambique",
     "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-05-01",
+    "doses": 1234000,
+    "status": "Delivered"
+  },
+  {
+    "country": "Mozambique",
+    "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2026-09-01",
+    "doses": 234700,
+    "status": "Purchased"
+  },
+  {
+    "country": "Mozambique",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-10-01",
+    "doses": 1645276,
+    "status": "Purchased"
+  },
+  {
+    "country": "Mozambique",
+    "vaccine": "R21",
     "financing": "Co-financing",
     "date": "2026-12-01",
     "doses": 211300,
@@ -1523,17 +1555,9 @@
     "country": "Mozambique",
     "vaccine": "R21",
     "financing": "Gavi",
-    "date": "2026-07-01",
-    "doses": 2879200,
+    "date": "2027-03-01",
+    "doses": 1233920,
     "status": "Purchased"
-  },
-  {
-    "country": "Mozambique",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-05-01",
-    "doses": 1234000,
-    "status": "Delivered"
   },
   {
     "country": "Niger",
@@ -1542,14 +1566,6 @@
     "date": "2026-04-30",
     "doses": 18800,
     "status": "Delivered"
-  },
-  {
-    "country": "Niger",
-    "vaccine": "RTS,S",
-    "financing": "Co-financing",
-    "date": "2026-08-01",
-    "doses": 15000,
-    "status": "Forecast"
   },
   {
     "country": "Niger",
@@ -1570,6 +1586,14 @@
   {
     "country": "Niger",
     "vaccine": "RTS,S",
+    "financing": "Co-financing",
+    "date": "2027-01-01",
+    "doses": 15000,
+    "status": "Forecast"
+  },
+  {
+    "country": "Niger",
+    "vaccine": "RTS,S",
     "financing": "Gavi",
     "date": "2027-01-01",
     "doses": 531150,
@@ -1579,16 +1603,8 @@
     "country": "Nigeria",
     "vaccine": "R21",
     "financing": "Co-financing",
-    "date": "2026-10-01",
+    "date": "2026-12-01",
     "doses": 615200,
-    "status": "Forecast"
-  },
-  {
-    "country": "Sierra Leone",
-    "vaccine": "RTS,S",
-    "financing": "Co-financing",
-    "date": "2026-09-01",
-    "doses": 27300,
     "status": "Forecast"
   },
   {
@@ -1602,42 +1618,26 @@
   {
     "country": "Sierra Leone",
     "vaccine": "RTS,S",
-    "financing": "Gavi",
+    "financing": "Co-financing",
     "date": "2026-10-01",
-    "doses": 109900,
-    "status": "Forecast"
+    "doses": 27300,
+    "status": "Purchased"
+  },
+  {
+    "country": "Sierra Leone",
+    "vaccine": "RTS,S",
+    "financing": "Gavi",
+    "date": "2026-11-01",
+    "doses": 215900,
+    "status": "Purchased"
   },
   {
     "country": "Sierra Leone",
     "vaccine": "RTS,S",
     "financing": "Gavi",
     "date": "2027-01-01",
-    "doses": 674800,
+    "doses": 568800,
     "status": "Forecast"
-  },
-  {
-    "country": "South Sudan",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-10-01",
-    "doses": 80200,
-    "status": "Forecast"
-  },
-  {
-    "country": "South Sudan",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-09-01",
-    "doses": 641800,
-    "status": "Purchased"
-  },
-  {
-    "country": "South Sudan",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-07-01",
-    "doses": 319400,
-    "status": "Purchased"
   },
   {
     "country": "South Sudan",
@@ -1648,12 +1648,28 @@
     "status": "Delivered"
   },
   {
-    "country": "Sudan",
+    "country": "South Sudan",
     "vaccine": "R21",
     "financing": "Gavi",
-    "date": "2026-10-01",
-    "doses": 1002600,
+    "date": "2026-08-26",
+    "doses": 319400,
+    "status": "Delivered"
+  },
+  {
+    "country": "South Sudan",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-11-01",
+    "doses": 641800,
     "status": "Purchased"
+  },
+  {
+    "country": "South Sudan",
+    "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2026-12-01",
+    "doses": 80200,
+    "status": "Forecast"
   },
   {
     "country": "Sudan",
@@ -1661,7 +1677,23 @@
     "financing": "Gavi",
     "date": "2026-11-01",
     "doses": 1002600,
+    "status": "Purchased"
+  },
+  {
+    "country": "Sudan",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2027-01-01",
+    "doses": 1002500,
     "status": "Forecast"
+  },
+  {
+    "country": "Togo",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-01-19",
+    "doses": 372200,
+    "status": "Delivered"
   },
   {
     "country": "Togo",
@@ -1674,42 +1706,18 @@
   {
     "country": "Togo",
     "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-07-13",
+    "doses": 230200,
+    "status": "Delivered"
+  },
+  {
+    "country": "Togo",
+    "vaccine": "R21",
     "financing": "Co-financing",
-    "date": "2026-10-01",
+    "date": "2026-12-01",
     "doses": 31000,
     "status": "Forecast"
-  },
-  {
-    "country": "Togo",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-08-01",
-    "doses": 230200,
-    "status": "Purchased"
-  },
-  {
-    "country": "Togo",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-01-19",
-    "doses": 372200,
-    "status": "Delivered"
-  },
-  {
-    "country": "Uganda",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-07-01",
-    "doses": 980290,
-    "status": "Purchased"
-  },
-  {
-    "country": "Uganda",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-04-29",
-    "doses": 980270,
-    "status": "Delivered"
   },
   {
     "country": "Uganda",
@@ -1723,9 +1731,49 @@
     "country": "Uganda",
     "vaccine": "R21",
     "financing": "Gavi",
+    "date": "2026-04-29",
+    "doses": 980270,
+    "status": "Delivered"
+  },
+  {
+    "country": "Uganda",
+    "vaccine": "R21",
+    "financing": "Gavi",
     "date": "2026-05-08",
     "doses": 400000,
     "status": "Delivered"
+  },
+  {
+    "country": "Uganda",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-07-17",
+    "doses": 980290,
+    "status": "Delivered"
+  },
+  {
+    "country": "Uganda",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-07-17",
+    "doses": 813200,
+    "status": "Delivered"
+  },
+  {
+    "country": "Uganda",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-09-01",
+    "doses": 813200,
+    "status": "Purchased"
+  },
+  {
+    "country": "Uganda",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-11-01",
+    "doses": 772252,
+    "status": "Purchased"
   },
   {
     "country": "Uganda",
@@ -1739,32 +1787,8 @@
     "country": "Uganda",
     "vaccine": "R21",
     "financing": "Gavi",
-    "date": "2026-08-01",
-    "doses": 813200,
-    "status": "Purchased"
-  },
-  {
-    "country": "Uganda",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-10-01",
-    "doses": 813200,
-    "status": "Purchased"
-  },
-  {
-    "country": "Uganda",
-    "vaccine": "R21",
-    "financing": "Gavi",
     "date": "2026-12-01",
-    "doses": 813200,
-    "status": "Forecast"
-  },
-  {
-    "country": "Uganda",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-10-01",
-    "doses": 813200,
+    "doses": 854100,
     "status": "Forecast"
   },
   {
@@ -1772,32 +1796,8 @@
     "vaccine": "R21",
     "financing": "Gavi",
     "date": "2027-01-01",
-    "doses": 813300,
+    "doses": 813348,
     "status": "Forecast"
-  },
-  {
-    "country": "Zambia",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2026-12-01",
-    "doses": 112000,
-    "status": "Forecast"
-  },
-  {
-    "country": "Zambia",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-10-01",
-    "doses": 522200,
-    "status": "Purchased"
-  },
-  {
-    "country": "Zambia",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2026-02-05",
-    "doses": 261000,
-    "status": "Delivered"
   },
   {
     "country": "Zambia",
@@ -1811,8 +1811,32 @@
     "country": "Zambia",
     "vaccine": "R21",
     "financing": "Gavi",
+    "date": "2026-02-05",
+    "doses": 261000,
+    "status": "Delivered"
+  },
+  {
+    "country": "Zambia",
+    "vaccine": "R21",
+    "financing": "Gavi",
     "date": "2026-05-20",
     "doses": 522200,
     "status": "Delivered"
+  },
+  {
+    "country": "Zambia",
+    "vaccine": "R21",
+    "financing": "Gavi",
+    "date": "2026-09-01",
+    "doses": 522200,
+    "status": "Purchased"
+  },
+  {
+    "country": "Zambia",
+    "vaccine": "R21",
+    "financing": "Co-financing",
+    "date": "2027-01-01",
+    "doses": 112000,
+    "status": "Purchased"
   }
 ]

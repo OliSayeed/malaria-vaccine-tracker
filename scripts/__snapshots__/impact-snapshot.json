@@ -4,7 +4,7 @@
     "note": "Golden master. Regenerate intentionally after a data refresh: node scripts/snapshot-test.js --update",
     "dataFingerprint": {
       "countries": 45,
-      "shipments": 227,
+      "shipments": 230,
       "totalCases": 270787621,
       "totalDeaths": 594117
     }
