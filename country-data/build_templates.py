@@ -44,10 +44,6 @@ PRODUCTS = ["R21", "RTS,S"]
 # February 2027, so this includes the month the requests go out.
 END_MONTH = (2026, 12)
 
-# Date of the latest UNICEF shipment report in data/shipments.json. After it,
-# our data holds only plans, so the "our estimate" column is left blank
-# rather than showing planned shipments as received.
-REPORT_CUTOFF = "2026-08-31"
 
 
 HEAD = Font(bold=True, color="FFFFFF")
@@ -107,7 +103,6 @@ CONTEXT_QUESTIONS = [
     "How many children of eligible age live in the areas that give the vaccine? Please give the year and the source of this figure.",
     "How many doses are currently in stock (received but not yet given or discarded), and on what date was that counted?",
     "Does that stock figure include only the national store, or also regional and district stores and health facilities?",
-    "Have there been times when a store or health facility had no malaria vaccine left, so that children who came for a dose could not get it? If so, roughly when, where, and for how long?",
     "Have large numbers of doses been lost at once (for example a batch expiring, or a fridge failure)? If so, roughly when and how many?",
     "In your view, what are the main reasons children miss later doses?",
     "Are any of the figures in this workbook likely to be incomplete or unreliable? For example, months when not all facilities reported.",
@@ -206,13 +201,15 @@ def months_between(start, end):
             y, m = y + 1, 1
 
 
-def shipment_summary(country, shipments):
-    """Doses by (month, vaccine) for shipments up to the report cutoff, and
-    the vaccines this country has received."""
+def shipment_summary(country, shipments, end):
+    """Doses by (month, vaccine) for every shipment in our data up to `end`,
+    planned ones included: if a UNICEF report said doses were due that month,
+    our estimate is that they arrived. Respondents correct it."""
+    end_key = f"{end[0]:04d}-{end[1]:02d}"
     by = defaultdict(int)
     first = {}
     for s in shipments:
-        if s["country"] != country or s["date"] > REPORT_CUTOFF:
+        if s["country"] != country or s["date"][:7] > end_key:
             continue
         month = s["date"][:7]
         by[(month, s["vaccine"])] += s["doses"]
@@ -235,9 +232,8 @@ def build(country, shipments, end=END_MONTH):
         lists.cell(row=i, column=2, value=opt)
     lists.sheet_state = "veryHidden"   # not shown, and can't be unhidden from the menu
 
-    by, first = shipment_summary(country, shipments) if country else ({}, {})
+    by, first = shipment_summary(country, shipments, end) if country else ({}, {})
     end_label = f"{end[0]:04d}-{end[1]:02d}"
-    cutoff_month = REPORT_CUTOFF[:7]
 
     # --- Read me ---------------------------------------------------------
     lines = [
@@ -265,9 +261,9 @@ def build(country, shipments, end=END_MONTH):
         ("", None),
         ("Rules", "bold"),
         ("- Leave a cell blank if you do not know the figure. Enter 0 only if the true figure is zero.", None),
-        ("- The grey column shows the doses that UNICEF shipment reports suggest arrived each month (0 means our "
-         f"records show no delivery that month). Our records run to {cutoff_month}, so later months are blank. "
-         "These are our estimates: please give your own figures in the column next to them, even where they agree.", None),
+        ("- The grey column shows the doses that UNICEF shipment reports say were delivered or due to be delivered "
+         "each month (0 means our records show no delivery that month). These are our estimates: please give your "
+         "own figures in the column next to them, even where they agree.", None),
         (f"- There is one row for each month from the first shipment we know of to {end_label}. Fill in every "
          "month for which you have complete figures, and leave later months blank.", None),
         ("- If your country has used both R21 and RTS,S, each vaccine has its own rows.", None),
@@ -321,8 +317,7 @@ def build(country, shipments, end=END_MONTH):
                     continue
                 ws.cell(row=r, column=1, value=month)
                 ws.cell(row=r, column=2, value=prod)
-                est = by.get((month, prod), 0) if month <= cutoff_month else None
-                ws.cell(row=r, column=3, value=est)
+                ws.cell(row=r, column=3, value=by.get((month, prod), 0))
                 r += 1
     last = max(r - 1, 2)
     style_rows(ws, MONTHLY_COLS, 2, last)
