@@ -26,6 +26,9 @@
   draft" (Claude doc). Workbooks are in `country-data/templates/`.
 - [ ] Settle the payment route before the Ghana meeting.
 - [ ] Revise the workbook after Zach's answers and Ghana's feedback.
+- [ ] Before sending: get all the UNICEF shipment reports from Ollie and
+  re-check the pre-filled "doses received" estimates (and the older
+  ambiguities above, which feed them), then rebuild the workbooks.
 - [ ] French and Portuguese versions of the workbook.
 - [ ] Import script and a country-reported data view in the tracker.
 
