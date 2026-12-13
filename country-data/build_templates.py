@@ -20,15 +20,15 @@ Needs openpyxl (pip install openpyxl). Reads data/shipments.json.
 import json
 import sys
 from collections import defaultdict
-from datetime import date
 from pathlib import Path
 
 from openpyxl import Workbook
-from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Protection, Side
 from openpyxl.utils import get_column_letter
+from openpyxl.workbook.protection import WorkbookProtection
 from openpyxl.worksheet.datavalidation import DataValidation
 
-TEMPLATE_VERSION = "2"
+TEMPLATE_VERSION = "3"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent / "templates"
 
@@ -39,15 +39,15 @@ TARGETS = [
 ]
 
 PRODUCTS = ["R21", "RTS,S"]
-SPARE_ROWS = 24  # blank rows for months the respondent adds
 
+# The monthly sheet runs to this month. Collection is due to finish by
+# February 2027, so this includes the month the requests go out.
+END_MONTH = (2026, 12)
 
-def last_complete_month(today=None):
-    today = today or date.today()
-    y, m = today.year, today.month - 1
-    if m == 0:
-        y, m = y - 1, 12
-    return y, m
+# Date of the latest UNICEF shipment report in data/shipments.json. After it,
+# our data holds only plans, so the "our estimate" column is left blank
+# rather than showing planned shipments as received.
+REPORT_CUTOFF = "2026-08-31"
 
 
 HEAD = Font(bold=True, color="FFFFFF")
@@ -102,15 +102,15 @@ ABOUT_ROWS = [
 CONTEXT_QUESTIONS = [
     "On what date was the malaria vaccine first given to children in routine immunisation in your country?",
     "Which areas give the malaria vaccine, and on what date did each start? You may attach a separate list instead.",
-    "At what age is each dose given?",
-    "Is the vaccine given all year round, or only before the rainy season? If only before the rainy season, in which months?",
+    "At what age in months is each dose scheduled to be given? If the schedule allows a range of ages for a dose, please give the range.",
+    "Is the vaccine given all year round, or only in certain months (for example, before the rainy season)? If only in certain months, which months?",
     "How many children of eligible age live in the areas that give the vaccine? Please give the year and the source of this figure.",
-    "How many doses were in stock (received but not yet given or discarded) at the end of the last month in the 'Monthly (national)' sheet?",
+    "How many doses are currently in stock (received but not yet given or discarded), and on what date was that counted?",
     "Does that stock figure include only the national store, or also regional and district stores and health facilities?",
-    "Has any store or health facility completely run out of malaria vaccine? If so, roughly when and where?",
+    "Have there been times when a store or health facility had no malaria vaccine left, so that children who came for a dose could not get it? If so, roughly when, where, and for how long?",
     "Have large numbers of doses been lost at once (for example a batch expiring, or a fridge failure)? If so, roughly when and how many?",
     "In your view, what are the main reasons children miss later doses?",
-    "Are any of the figures in this workbook incomplete or unreliable? For example, months when not all facilities reported.",
+    "Are any of the figures in this workbook likely to be incomplete or unreliable? For example, months when not all facilities reported.",
 ]
 
 PUBLISH_OPTIONS = [
@@ -133,20 +133,34 @@ def header_row(ws, cols, freeze_col=3):
     ws.freeze_panes = ws.cell(row=2, column=freeze_col)
 
 
-def style_rows(ws, cols, first, last, spare_from=None):
-    """Borders and fills. Rows from spare_from on are open for additions, so
-    their key cells are yellow too."""
+UNLOCKED = Protection(locked=False)
+
+
+def style_rows(ws, cols, first, last, keys_editable=False):
+    """Borders and fills; yellow cells are unlocked for editing. With
+    keys_editable, the key columns (area, month, vaccine) are inputs too."""
     for r in range(first, last + 1):
-        spare = spare_from is not None and r >= spare_from
         for i, (_n, _w, kind) in enumerate(cols, start=1):
             c = ws.cell(row=r, column=i)
             c.border = BOX
-            if kind == "ref" and not spare:
+            if kind == "ref":
                 c.fill = REF_FILL
-            elif kind in ("num", "text") or (kind == "key" and spare):
+            elif kind in ("num", "text") or (kind == "key" and keys_editable):
                 c.fill = INPUT_FILL
+                c.protection = UNLOCKED
             if kind in ("num", "ref"):
                 c.number_format = "#,##0"
+
+
+def protect(ws):
+    """Lock the sheet so headings, questions and our figures can't be edited.
+    Unlocked (yellow) cells stay editable; columns and rows can still be
+    resized. No password: this prevents accidents, not determined edits."""
+    p = ws.protection
+    p.sheet = True
+    p.formatColumns = False
+    p.formatRows = False
+    p.formatCells = False
 
 
 def validate_numbers(ws, cols, first, last):
@@ -192,24 +206,22 @@ def months_between(start, end):
             y, m = y + 1, 1
 
 
-def shipment_summary(country, shipments, end):
-    """Doses by (month, vaccine) for shipments dated on or before `end`."""
-    end_key = f"{end[0]:04d}-{end[1]:02d}"
+def shipment_summary(country, shipments):
+    """Doses by (month, vaccine) for shipments up to the report cutoff, and
+    the vaccines this country has received."""
     by = defaultdict(int)
     first = {}
     for s in shipments:
-        if s["country"] != country:
+        if s["country"] != country or s["date"] > REPORT_CUTOFF:
             continue
         month = s["date"][:7]
-        if month > end_key:
-            continue
         by[(month, s["vaccine"])] += s["doses"]
         v = s["vaccine"]
         first[v] = min(first.get(v, month), month)
     return by, first
 
 
-def build(country, shipments, end):
+def build(country, shipments, end=END_MONTH):
     wb = Workbook()
     wb.properties.keywords = f"template_version={TEMPLATE_VERSION}"
     wb.properties.title = "Malaria vaccine programme data request"
@@ -223,8 +235,9 @@ def build(country, shipments, end):
         lists.cell(row=i, column=2, value=opt)
     lists.sheet_state = "veryHidden"   # not shown, and can't be unhidden from the menu
 
-    by, first = shipment_summary(country, shipments, end) if country else ({}, {})
+    by, first = shipment_summary(country, shipments) if country else ({}, {})
     end_label = f"{end[0]:04d}-{end[1]:02d}"
+    cutoff_month = REPORT_CUTOFF[:7]
 
     # --- Read me ---------------------------------------------------------
     lines = [
@@ -253,11 +266,13 @@ def build(country, shipments, end):
         ("Rules", "bold"),
         ("- Leave a cell blank if you do not know the figure. Enter 0 only if the true figure is zero.", None),
         ("- The grey column shows the doses that UNICEF shipment reports suggest arrived each month (0 means our "
-         "records show no delivery that month). These are our estimates: please give your own figures in the "
-         "column next to them, even where they agree.", None),
-        (f"- There is one row for each month from the first shipment we know of to {end_label}. If vaccination "
-         "started earlier, or you have figures for later months, add them in the empty rows at the bottom.", None),
-        ("- If your country has used both R21 and RTS,S, give each vaccine its own rows.", None),
+         f"records show no delivery that month). Our records run to {cutoff_month}, so later months are blank. "
+         "These are our estimates: please give your own figures in the column next to them, even where they agree.", None),
+        (f"- There is one row for each month from the first shipment we know of to {end_label}. Fill in every "
+         "month for which you have complete figures, and leave later months blank.", None),
+        ("- If your country has used both R21 and RTS,S, each vaccine has its own rows.", None),
+        ("- If you have figures for months or a vaccine not listed (for example from an earlier pilot), please "
+         "tell us in your email and we will send an extended workbook.", None),
         ("- Use the Notes column for anything unusual, such as a month when not all facilities reported.", None),
         ("- You are welcome to attach exports from your own systems as well, but please complete this workbook.", None),
         ("", None),
@@ -283,33 +298,36 @@ def build(country, shipments, end):
         about.cell(row=r, column=1, value=q).alignment = WRAP
         a = about.cell(row=r, column=2, value=country if kind == "country" else None)
         a.fill, a.border, a.alignment = INPUT_FILL, BOX, WRAP
+        if kind != "country":
+            a.protection = UNLOCKED
         if kind == "publish":
             dv = DataValidation(type="list", formula1=f"=Lists!$B$1:$B${len(PUBLISH_OPTIONS)}",
                                 allow_blank=True)
             dv.add(f"B{r}")
             about.add_data_validation(dv)
+    protect(about)
 
     # --- Monthly (national) ---------------------------------------------
     ws = wb.create_sheet("Monthly (national)")
     header_row(ws, MONTHLY_COLS)
     r = 2
     if first:
+        # Every month from the country's first shipment of any vaccine, for
+        # each vaccine it has received.
         start = min((int(m[:4]), int(m[5:7])) for m in first.values())
         for month in months_between(start, end):
             for prod in PRODUCTS:
-                # A vaccine's rows start from its own first shipment.
-                if prod not in first or month < first[prod]:
+                if prod not in first:
                     continue
                 ws.cell(row=r, column=1, value=month)
                 ws.cell(row=r, column=2, value=prod)
-                ws.cell(row=r, column=3, value=by.get((month, prod), 0))
+                est = by.get((month, prod), 0) if month <= cutoff_month else None
+                ws.cell(row=r, column=3, value=est)
                 r += 1
-    spare_from = r
-    last = r - 1 + SPARE_ROWS
-    style_rows(ws, MONTHLY_COLS, 2, last, spare_from=spare_from)
+    last = max(r - 1, 2)
+    style_rows(ws, MONTHLY_COLS, 2, last)
     validate_numbers(ws, MONTHLY_COLS, 2, last)
-    validate_month(ws, 1, 2, last)
-    validate_vaccine(ws, 2, 2, last)
+    protect(ws)
 
     # --- Context ---------------------------------------------------------
     cx = wb.create_sheet("Context")
@@ -324,18 +342,24 @@ def build(country, shipments, end):
         cx.cell(row=i + 1, column=2, value=q).alignment = WRAP
         a = cx.cell(row=i + 1, column=3)
         a.fill, a.border, a.alignment = INPUT_FILL, BOX, WRAP
+        a.protection = UNLOCKED
         cx.row_dimensions[i + 1].height = 45
+    protect(cx)
 
     # --- By area (optional) ------------------------------------------------
     rg = wb.create_sheet("By area (optional)")
     header_row(rg, REGION_COLS, freeze_col=4)
-    style_rows(rg, REGION_COLS, 2, 400, spare_from=2)
+    style_rows(rg, REGION_COLS, 2, 400, keys_editable=True)
     validate_numbers(rg, REGION_COLS, 2, 400)
     validate_month(rg, 2, 2, 400)
     validate_vaccine(rg, 3, 2, 400)
+    protect(rg)
+    protect(readme)
 
     wb.move_sheet("Lists", offset=len(wb.sheetnames))
     wb.active = 0
+    # Stops sheets being renamed, added, deleted, moved or unhidden.
+    wb.security = WorkbookProtection(lockStructure=True)
     return wb
 
 
@@ -347,11 +371,10 @@ def main(argv):
     shipments = json.loads((ROOT / "data" / "shipments.json").read_text())
     if isinstance(shipments, dict):
         shipments = shipments.get("shipments", [])
-    end = last_complete_month()
     OUT.mkdir(parents=True, exist_ok=True)
     names = [None] if "--blank" in argv else ([a for a in argv if not a.startswith("-")] or TARGETS)
     for name in names:
-        wb = build(name, shipments, end)
+        wb = build(name, shipments)
         path = OUT / f"malaria-vaccine-data-request_{slug(name)}.xlsx"
         wb.save(path)
         print(f"wrote {path.relative_to(ROOT)}")
