@@ -8,7 +8,8 @@ seven UNICEF reports (`reports/shipments-reconciliation-all-reports.md`);
 import-and-check script written (`country-data/import_returned.py`); French
 and Portuguese drafts built (`country-data/strings.py`).
 
-Decided: payment is in the covering email, not the workbook. Angola gets the
+Decided: a flat $600 for a complete workbook, with no bonus for the optional
+By area sheet. Payment is in the covering email, not the workbook. Angola gets the
 standard workbook with no shipment rows, and its email explains why. Headings
 stay unlocked in Google Sheets: the instructions are clear enough. The
 respondent gets two weeks once identified. Clarification questions are asked
