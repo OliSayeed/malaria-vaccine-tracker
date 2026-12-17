@@ -2,8 +2,12 @@
 """Check a returned country data-request workbook and convert it to JSON.
 
 Reads a completed workbook (as built by build_templates.py and filled in by a
-national programme), checks it, prints a list of follow-up questions, and
-writes data/country-reports/<country>.json.
+national programme, in English, French or Portuguese), checks it, prints a
+list of clarification questions, and writes data/country-reports/<country>.json.
+
+The clarification questions are for Zach to put to the respondent informally,
+alongside setting up payment. They are not a condition of payment: a
+respondent who has filled in the workbook has done what we asked.
 
 Usage:
     python3 country-data/import_returned.py country-data/returned/Ghana.xlsx
@@ -11,8 +15,9 @@ Usage:
 
 Exit status is 1 if the workbook's structure is broken (renamed sheets,
 changed headings, edited months), so it can't be loaded at all. Data problems
-(gaps, inconsistencies) are listed as follow-up questions but don't stop the
-import: someone needs to read them and decide.
+(gaps, inconsistencies) are listed as clarification questions but don't stop
+the import: someone needs to read them and decide what, if anything, to ask.
+The questions are printed in English; translate any you send.
 
 A workbook downloaded from Google Sheets (File > Download > .xlsx) works too.
 """
@@ -25,6 +30,7 @@ from openpyxl import load_workbook
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_templates as T  # noqa: E402
+from strings import STRINGS, detect_lang, internal_name  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "country-reports"
@@ -87,37 +93,47 @@ def check_headers(ws, cols, probs):
 
 def read_workbook(path, probs):
     wb = load_workbook(path, data_only=True)
-    needed = ["About", "Monthly (national)", "Context", "By area (optional)"]
-    missing = [n for n in needed if n not in wb.sheetnames]
-    if missing:
-        probs.fail(f"Missing or renamed sheets: {', '.join(missing)} (found: {', '.join(wb.sheetnames)}).")
+    lang = detect_lang(wb.sheetnames)
+    if lang is None:
+        probs.fail("Missing or renamed sheets: the sheet names don't match any language's template "
+                   f"(found: {', '.join(wb.sheetnames)}).")
         return None
+    S = STRINGS[lang]
+    sheet = S["sheets"]
 
     # About
-    about_ws = wb["About"]
+    about_ws = wb[sheet["about"]]
     about = {}
-    for i, (key, (question, _)) in enumerate(zip(ABOUT_KEYS, T.ABOUT_ROWS), start=2):
+    for i, (key, (question, _)) in enumerate(zip(ABOUT_KEYS, T.about_rows(lang)), start=2):
         if text(about_ws.cell(row=i, column=1).value) != question:
             probs.fail(f"About sheet, row {i}: question text changed.")
         about[key] = text(about_ws.cell(row=i, column=2).value)
-    country = about.get("country")
-    if country not in {s for s in T.TARGETS}:
+    about["country"] = internal_name(about.get("country"))
+    country = about["country"]
+    if country not in set(T.TARGETS):
         probs.fail(f"About sheet: country {country!r} is not one of the target countries.")
+    # Store the publication choice in English whatever the workbook's language.
+    pub = about.get("publication")
+    if pub in S["publish_options"]:
+        about["publication"] = STRINGS["en"]["publish_options"][S["publish_options"].index(pub)]
+    elif pub:
+        probs.ask(f"About sheet: publication answer {pub!r} is not one of the options. What did they mean?")
 
     # Context
-    cx = wb["Context"]
+    cx = wb[sheet["context"]]
     context = {}
-    for i, (key, q) in enumerate(zip(CONTEXT_KEYS, T.CONTEXT_QUESTIONS), start=2):
+    for i, (key, q) in enumerate(zip(CONTEXT_KEYS, S["context_questions"]), start=2):
         if text(cx.cell(row=i, column=2).value) != q:
             probs.fail(f"Context sheet, question {i - 1}: question text changed.")
         context[key] = text(cx.cell(row=i, column=3).value)
 
     # Monthly
-    ws = wb["Monthly (national)"]
-    check_headers(ws, T.MONTHLY_COLS, probs)
+    mcols = T.monthly_cols(lang)
+    ws = wb[sheet["monthly"]]
+    check_headers(ws, mcols, probs)
     monthly = []
     for r in range(2, ws.max_row + 1):
-        vals = [ws.cell(row=r, column=c).value for c in range(1, len(T.MONTHLY_COLS) + 1)]
+        vals = [ws.cell(row=r, column=c).value for c in range(1, len(mcols) + 1)]
         if all(v is None or str(v).strip() == "" for v in vals):
             continue
         row = {"month": text(vals[0]), "vaccine": text(vals[1])}
@@ -128,11 +144,12 @@ def read_workbook(path, probs):
         monthly.append(row)
 
     # By area
-    rg = wb["By area (optional)"]
-    check_headers(rg, T.REGION_COLS, probs)
+    rcols = T.region_cols(lang)
+    rg = wb[sheet["area"]]
+    check_headers(rg, rcols, probs)
     regions = []
     for r in range(2, rg.max_row + 1):
-        vals = [rg.cell(row=r, column=c).value for c in range(1, len(T.REGION_COLS) + 1)]
+        vals = [rg.cell(row=r, column=c).value for c in range(1, len(rcols) + 1)]
         if all(v is None or str(v).strip() == "" for v in vals):
             continue
         row = {"area": text(vals[0]), "month": text(vals[1]), "vaccine": text(vals[2])}
@@ -144,7 +161,7 @@ def read_workbook(path, probs):
             probs.ask(f"{where}: area, month or vaccine is missing or not recognised.")
         regions.append(row)
 
-    return {"about": about, "context": context, "monthly": monthly, "byArea": regions}
+    return {"about": about, "context": context, "monthly": monthly, "byArea": regions, "_lang": lang}
 
 
 def check_rows_unchanged(data, shipments, probs):
@@ -246,17 +263,20 @@ def main(argv):
         return 1
     check_consistency(data, probs)
     country = data["about"]["country"]
-    print(f"{country}: {len(data['monthly'])} monthly rows, {len(data['byArea'])} area rows.")
+    lang = data.pop("_lang")
+    print(f"{country} ({lang}): {len(data['monthly'])} monthly rows, {len(data['byArea'])} area rows.")
     if probs.questions:
-        print(f"\n{len(probs.questions)} follow-up question(s) before payment:")
+        print(f"\n{len(probs.questions)} clarification question(s) to raise informally "
+              "(not a condition of payment):")
         for i, q in enumerate(probs.questions, 1):
             print(f"  {i}. {q}")
     else:
-        print("No follow-up questions: complete and consistent.")
+        print("No clarification questions: complete and consistent.")
     if "--check-only" not in argv:
         OUT.mkdir(parents=True, exist_ok=True)
         data["source"] = {"file": path.name, "imported": date.today().isoformat(),
-                          "templateVersion": T.TEMPLATE_VERSION, "openQuestions": probs.questions}
+                          "templateVersion": T.TEMPLATE_VERSION, "language": lang,
+                          "clarificationQuestions": probs.questions}
         out = OUT / f"{T.slug(country)}.json"
         out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
         print(f"\nwrote {out.relative_to(ROOT)}")

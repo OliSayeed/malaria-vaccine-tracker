@@ -10,10 +10,15 @@ importer that turns returned workbooks into tracker data relies on them. If you
 change the layout, bump TEMPLATE_VERSION (stored in the workbook's document
 properties, not on any sheet).
 
+Every country gets an English workbook. Countries listed in
+strings.COUNTRY_LANG also get one in their language (file name ending _FR or
+_PT), which is the one to send; the English copy is for us to read alongside.
+All the text lives in strings.py.
+
 Usage:
     python3 country-data/build_templates.py                 # all target countries
     python3 country-data/build_templates.py Ghana Zambia    # just these
-    python3 country-data/build_templates.py --blank         # country-neutral copy
+    python3 country-data/build_templates.py --blank         # country-neutral copies, every language
 
 Needs openpyxl (pip install openpyxl). Reads data/shipments.json.
 """
@@ -27,6 +32,9 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Protection, Si
 from openpyxl.utils import get_column_letter
 from openpyxl.workbook.protection import WorkbookProtection
 from openpyxl.worksheet.datavalidation import DataValidation
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from strings import LANGS, STRINGS, display_name, lang_for  # noqa: E402
 
 TEMPLATE_VERSION = "3"
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,77 +62,49 @@ THIN = Side(style="thin", color="BBBBBB")
 BOX = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 WRAP = Alignment(wrap_text=True, vertical="top")
 
-MONTHLY_COLS = [
-    # (header, width, kind)  kind: key | ref | num | text
-    ("Month (YYYY-MM)", 12, "key"),
-    ("Vaccine (R21 or RTS,S)", 12, "key"),
-    ("Doses received: our estimate from UNICEF reports", 20, "ref"),
-    ("Doses received at national store: your records", 20, "num"),
-    ("Doses given: dose 1", 13, "num"),
-    ("Doses given: dose 2", 13, "num"),
-    ("Doses given: dose 3", 13, "num"),
-    ("Doses given: dose 4", 13, "num"),
-    ("Doses discarded: expired", 14, "num"),
-    ("Doses discarded: damaged before opening (heat, freezing, breakage)", 18, "num"),
-    ("Doses discarded: left over in opened vials (if recorded)", 16, "num"),
-    ("Notes", 40, "text"),
-]
+# (width, kind) per column; headings come from strings.py.
+# kind: key | ref | num | text
+MONTHLY_SPEC = [(12, "key"), (12, "key"), (20, "ref"), (20, "num"),
+                (13, "num"), (13, "num"), (13, "num"), (13, "num"),
+                (14, "num"), (18, "num"), (16, "num"), (40, "text")]
+REGION_SPEC = [(22, "key"), (12, "key"), (12, "key"), (16, "num"),
+               (13, "num"), (13, "num"), (13, "num"), (13, "num"),
+               (14, "num"), (40, "text")]
+# Which About row holds what: the country (filled in by us), the publication
+# dropdown, or a free answer.
+ABOUT_KINDS = ["country", "", "", "", "", "", "publish", "", ""]
 
-REGION_COLS = [
-    ("Area (region, province or state)", 22, "key"),
-    ("Month (YYYY-MM)", 12, "key"),
-    ("Vaccine (R21 or RTS,S)", 12, "key"),
-    ("Doses delivered to this area", 16, "num"),
-    ("Doses given: dose 1", 13, "num"),
-    ("Doses given: dose 2", 13, "num"),
-    ("Doses given: dose 3", 13, "num"),
-    ("Doses given: dose 4", 13, "num"),
-    ("Doses discarded: all reasons", 14, "num"),
-    ("Notes", 40, "text"),
-]
 
-ABOUT_ROWS = [
-    ("Country", "country"),
-    ("Name of person completing this workbook", ""),
-    ("Job title", ""),
-    ("Email address", ""),
-    ("Date completed (YYYY-MM-DD)", ""),
-    ("Which systems or records did the figures come from? (For example DHIS2, an electronic stock system, or paper registers.)", ""),
-    ("How may we publish this data?", "publish"),
-    ("Has everyone who needs to approve sharing this data approved it? (Yes / No / No approval needed)", ""),
-    ("Is there anything else we should know?", ""),
-]
+def monthly_cols(lang="en"):
+    return [(h, w, k) for h, (w, k) in zip(STRINGS[lang]["monthly_cols"], MONTHLY_SPEC, strict=True)]
 
-CONTEXT_QUESTIONS = [
-    "On what date was the malaria vaccine first given to children in routine immunisation in your country?",
-    "Which areas give the malaria vaccine, and on what date did each start? You may attach a separate list instead.",
-    "At what age in months is each dose scheduled to be given? If the schedule allows a range of ages for a dose, please give the range.",
-    "Is the vaccine given all year round, or only in certain months (for example, before the rainy season)? If only in certain months, which months?",
-    "How many children of eligible age live in the areas that give the vaccine? Please give the year and the source of this figure.",
-    "How many doses are currently in stock (received but not yet given or discarded), and on what date was that counted?",
-    "Does that stock figure include only the national store, or also regional and district stores and health facilities?",
-    "Have large numbers of doses been lost at once (for example a batch expiring, or a fridge failure)? If so, roughly when and how many?",
-    "In your view, what are the main reasons children miss later doses?",
-    "Are any of the figures in this workbook likely to be incomplete or unreliable? For example, months when not all facilities reported.",
-]
 
-PUBLISH_OPTIONS = [
-    "Publish, credited to our national immunisation programme",
-    "Publish only as part of totals across several countries",
-    "Do not publish: for the tracker team's internal use only",
-]
+def region_cols(lang="en"):
+    return [(h, w, k) for h, (w, k) in zip(STRINGS[lang]["area_cols"], REGION_SPEC, strict=True)]
+
+
+def about_rows(lang="en"):
+    return list(zip(STRINGS[lang]["about_rows"], ABOUT_KINDS, strict=True))
+
+
+# English versions, under the names older code used.
+MONTHLY_COLS = monthly_cols()
+REGION_COLS = region_cols()
+ABOUT_ROWS = about_rows()
+CONTEXT_QUESTIONS = STRINGS["en"]["context_questions"]
+PUBLISH_OPTIONS = STRINGS["en"]["publish_options"]
 
 # A month typed as YYYY-MM (text). Works in Excel, LibreOffice and Google Sheets.
 MONTH_RULE = ('AND(LEN({c})=7,MID({c},5,1)="-",ISNUMBER(VALUE(LEFT({c},4))),'
               'VALUE(RIGHT({c},2))>=1,VALUE(RIGHT({c},2))<=12)')
 
 
-def header_row(ws, cols, freeze_col=3):
+def header_row(ws, cols, freeze_col=3, height=62):
     for i, (name, width, _kind) in enumerate(cols, start=1):
         c = ws.cell(row=1, column=i, value=name)
         c.font, c.fill, c.alignment, c.border = HEAD, HEAD_FILL, WRAP, BOX
         ws.column_dimensions[get_column_letter(i)].width = width
-    ws.row_dimensions[1].height = 62
+    ws.row_dimensions[1].height = height
     ws.freeze_panes = ws.cell(row=2, column=freeze_col)
 
 
@@ -158,11 +138,11 @@ def protect(ws):
     p.formatCells = False
 
 
-def validate_numbers(ws, cols, first, last):
+def validate_numbers(ws, cols, first, last, lang="en"):
+    title, msg = STRINGS[lang]["err_number"]
     dv = DataValidation(type="whole", operator="greaterThanOrEqual", formula1="0",
                         allow_blank=True, showErrorMessage=True,
-                        errorTitle="Whole number",
-                        error="Please enter a whole number of doses (0 or more), or leave blank if unknown.")
+                        errorTitle=title, error=msg)
     for i, (_n, _w, kind) in enumerate(cols, start=1):
         if kind == "num":
             L = get_column_letter(i)
@@ -170,24 +150,26 @@ def validate_numbers(ws, cols, first, last):
     ws.add_data_validation(dv)
 
 
-def validate_month(ws, col, first, last):
+def validate_month(ws, col, first, last, lang="en"):
+    title, msg = STRINGS[lang]["err_month"]
     L = get_column_letter(col)
     # Text format, so Excel doesn't turn a typed "2023-10" into a date.
     for r in range(first, last + 1):
         ws.cell(row=r, column=col).number_format = "@"
     dv = DataValidation(type="custom", formula1=MONTH_RULE.format(c=f"{L}{first}"),
                         allow_blank=True, showErrorMessage=True,
-                        errorTitle="Month", error="Please type the month as YYYY-MM, for example 2023-10.")
+                        errorTitle=title, error=msg)
     dv.add(f"{L}{first}:{L}{last}")
     ws.add_data_validation(dv)
 
 
-def validate_vaccine(ws, col, first, last):
+def validate_vaccine(ws, col, first, last, lang="en"):
+    title, msg = STRINGS[lang]["err_vaccine"]
     # A typed-in list can't contain "RTS,S" (it has a comma), so the options
     # live on the hidden 'Lists' sheet.
     L = get_column_letter(col)
     dv = DataValidation(type="list", formula1="=Lists!$A$1:$A$2", allow_blank=True,
-                        showErrorMessage=True, errorTitle="Vaccine", error="Please choose R21 or RTS,S.")
+                        showErrorMessage=True, errorTitle=title, error=msg)
     dv.add(f"{L}{first}:{L}{last}")
     ws.add_data_validation(dv)
 
@@ -218,17 +200,21 @@ def shipment_summary(country, shipments, end):
     return by, first
 
 
-def build(country, shipments, end=END_MONTH):
+def build(country, shipments, end=END_MONTH, lang="en"):
+    S = STRINGS[lang]
+    sheet = S["sheets"]
+    # Longer headings in French and Portuguese need a taller heading row.
+    head_h = 62 if lang == "en" else 80
     wb = Workbook()
-    wb.properties.keywords = f"template_version={TEMPLATE_VERSION}"
-    wb.properties.title = "Malaria vaccine programme data request"
+    wb.properties.keywords = f"template_version={TEMPLATE_VERSION}" + ("" if lang == "en" else f";lang={lang}")
+    wb.properties.title = S["title"]
 
     readme = wb.active
-    readme.title = "Read me"
+    readme.title = sheet["readme"]
     lists = wb.create_sheet("Lists")
     for i, p in enumerate(PRODUCTS, start=1):
         lists.cell(row=i, column=1, value=p)
-    for i, opt in enumerate(PUBLISH_OPTIONS, start=1):
+    for i, opt in enumerate(S["publish_options"], start=1):
         lists.cell(row=i, column=2, value=opt)
     lists.sheet_state = "veryHidden"   # not shown, and can't be unhidden from the menu
 
@@ -236,44 +222,9 @@ def build(country, shipments, end=END_MONTH):
     end_label = f"{end[0]:04d}-{end[1]:02d}"
 
     # --- Read me ---------------------------------------------------------
-    lines = [
-        ("Malaria vaccine programme data request", "title"),
-        (f"Country: {country or '(blank template)'}", None),
-        ("", None),
-        ("Thank you for helping 1Day Africa's malaria vaccine impact tracker. This workbook asks for "
-         "figures that most immunisation programmes already record for routine reporting and stock "
-         "management. Please fill in the yellow cells.", None),
-        ("", None),
-        ("Sheets to complete", "bold"),
-        ("1. About: who completed the workbook, and how we may use the data.", None),
-        ("2. Monthly (national): national totals for each month since the vaccine was introduced.", None),
-        ("3. Context: short questions about how the programme runs.", None),
-        ("4. By area (optional): the same figures for each region, province or state.", None),
-        ("", None),
-        ("Terms used", "bold"),
-        ("Doses received: doses that arrived at the national vaccine store.", None),
-        ("Doses given: doses given to children, counted separately for each dose in the schedule (dose 1, 2, 3 and 4).", None),
-        ("Doses discarded: doses that were never given and had to be thrown away, for example because they expired, "
-         "were damaged, or were left over in a vial that had been opened.", None),
-        ("In stock: doses received but not yet given or discarded, wherever they are stored.", None),
-        ("Area: the largest administrative unit below national level (called a region, province or state, "
-         "depending on the country).", None),
-        ("", None),
-        ("Rules", "bold"),
-        ("- Leave a cell blank if you do not know the figure. Enter 0 only if the true figure is zero.", None),
-        ("- The grey column shows the doses that UNICEF shipment reports say were delivered or due to be delivered "
-         "each month (0 means our records show no delivery that month). These are our estimates: please give your "
-         "own figures in the column next to them, even where they agree.", None),
-        (f"- There is one row for each month from the first shipment we know of to {end_label}. Fill in every "
-         "month for which you have complete figures, and leave later months blank.", None),
-        ("- If your country has used both R21 and RTS,S, each vaccine has its own rows.", None),
-        ("- If you have figures for months or a vaccine not listed (for example from an earlier pilot), please "
-         "tell us in your email and we will send an extended workbook.", None),
-        ("- Use the Notes column for anything unusual, such as a month when not all facilities reported.", None),
-        ("- You are welcome to attach exports from your own systems as well, but please complete this workbook.", None),
-        ("", None),
-        ("Please do not rename sheets or change column headings: we read the workbook automatically.", "bold"),
-    ]
+    shown = display_name(country, lang) if country else S["blank_country"]
+    lines = [(text.format(title=S["title"], country=shown, end=end_label), style)
+             for text, style in S["readme"]]
     readme.column_dimensions["A"].width = 120
     for i, (text, style) in enumerate(lines, start=1):
         c = readme.cell(row=i, column=1, value=text)
@@ -284,28 +235,29 @@ def build(country, shipments, end=END_MONTH):
             c.font = Font(bold=True)
 
     # --- About -----------------------------------------------------------
-    about = wb.create_sheet("About")
+    about = wb.create_sheet(sheet["about"])
     about.column_dimensions["A"].width = 60
     about.column_dimensions["B"].width = 60
-    for cidx, h in enumerate(("Question", "Answer"), start=1):
+    for cidx, h in enumerate(S["about_head"], start=1):
         c = about.cell(row=1, column=cidx, value=h)
         c.font, c.fill, c.border = HEAD, HEAD_FILL, BOX
-    for r, (q, kind) in enumerate(ABOUT_ROWS, start=2):
+    for r, (q, kind) in enumerate(about_rows(lang), start=2):
         about.cell(row=r, column=1, value=q).alignment = WRAP
-        a = about.cell(row=r, column=2, value=country if kind == "country" else None)
+        a = about.cell(row=r, column=2, value=display_name(country, lang) if kind == "country" else None)
         a.fill, a.border, a.alignment = INPUT_FILL, BOX, WRAP
         if kind != "country":
             a.protection = UNLOCKED
         if kind == "publish":
-            dv = DataValidation(type="list", formula1=f"=Lists!$B$1:$B${len(PUBLISH_OPTIONS)}",
+            dv = DataValidation(type="list", formula1=f"=Lists!$B$1:$B${len(S['publish_options'])}",
                                 allow_blank=True)
             dv.add(f"B{r}")
             about.add_data_validation(dv)
     protect(about)
 
     # --- Monthly (national) ---------------------------------------------
-    ws = wb.create_sheet("Monthly (national)")
-    header_row(ws, MONTHLY_COLS)
+    mcols = monthly_cols(lang)
+    ws = wb.create_sheet(sheet["monthly"])
+    header_row(ws, mcols, height=head_h)
     r = 2
     if first:
         # Every month from the country's first shipment of any vaccine, for
@@ -320,34 +272,35 @@ def build(country, shipments, end=END_MONTH):
                 ws.cell(row=r, column=3, value=by.get((month, prod), 0))
                 r += 1
     last = max(r - 1, 2)
-    style_rows(ws, MONTHLY_COLS, 2, last)
-    validate_numbers(ws, MONTHLY_COLS, 2, last)
+    style_rows(ws, mcols, 2, last)
+    validate_numbers(ws, mcols, 2, last, lang)
     protect(ws)
 
     # --- Context ---------------------------------------------------------
-    cx = wb.create_sheet("Context")
+    cx = wb.create_sheet(sheet["context"])
     cx.column_dimensions["A"].width = 5
     cx.column_dimensions["B"].width = 70
     cx.column_dimensions["C"].width = 80
-    for cidx, h in enumerate(("#", "Question", "Answer"), start=1):
+    for cidx, h in enumerate(S["context_head"], start=1):
         c = cx.cell(row=1, column=cidx, value=h)
         c.font, c.fill, c.border = HEAD, HEAD_FILL, BOX
-    for i, q in enumerate(CONTEXT_QUESTIONS, start=1):
+    for i, q in enumerate(S["context_questions"], start=1):
         cx.cell(row=i + 1, column=1, value=i).alignment = WRAP
         cx.cell(row=i + 1, column=2, value=q).alignment = WRAP
         a = cx.cell(row=i + 1, column=3)
         a.fill, a.border, a.alignment = INPUT_FILL, BOX, WRAP
         a.protection = UNLOCKED
-        cx.row_dimensions[i + 1].height = 45
+        cx.row_dimensions[i + 1].height = 45 if lang == "en" else 60
     protect(cx)
 
     # --- By area (optional) ------------------------------------------------
-    rg = wb.create_sheet("By area (optional)")
-    header_row(rg, REGION_COLS, freeze_col=4)
-    style_rows(rg, REGION_COLS, 2, 400, keys_editable=True)
-    validate_numbers(rg, REGION_COLS, 2, 400)
-    validate_month(rg, 2, 2, 400)
-    validate_vaccine(rg, 3, 2, 400)
+    rcols = region_cols(lang)
+    rg = wb.create_sheet(sheet["area"])
+    header_row(rg, rcols, freeze_col=4, height=head_h)
+    style_rows(rg, rcols, 2, 400, keys_editable=True)
+    validate_numbers(rg, rcols, 2, 400, lang)
+    validate_month(rg, 2, 2, 400, lang)
+    validate_vaccine(rg, 3, 2, 400, lang)
     protect(rg)
     protect(readme)
 
@@ -362,6 +315,11 @@ def slug(name):
     return (name.replace("ô", "o").replace("'", "").replace(" ", "-")) if name else "blank"
 
 
+def filename(name, lang="en"):
+    suffix = "" if lang == "en" else f"_{lang.upper()}"
+    return f"malaria-vaccine-data-request_{slug(name)}{suffix}.xlsx"
+
+
 def main(argv):
     shipments = json.loads((ROOT / "data" / "shipments.json").read_text())
     if isinstance(shipments, dict):
@@ -369,10 +327,12 @@ def main(argv):
     OUT.mkdir(parents=True, exist_ok=True)
     names = [None] if "--blank" in argv else ([a for a in argv if not a.startswith("-")] or TARGETS)
     for name in names:
-        wb = build(name, shipments)
-        path = OUT / f"malaria-vaccine-data-request_{slug(name)}.xlsx"
-        wb.save(path)
-        print(f"wrote {path.relative_to(ROOT)}")
+        langs = LANGS if name is None else sorted({"en", lang_for(name)})
+        for lang in langs:
+            wb = build(name, shipments, lang=lang)
+            path = OUT / filename(name, lang)
+            wb.save(path)
+            print(f"wrote {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
