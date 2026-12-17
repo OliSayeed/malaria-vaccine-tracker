@@ -4,7 +4,7 @@
     "note": "Golden master. Regenerate intentionally after a data refresh: node scripts/snapshot-test.js --update",
     "dataFingerprint": {
       "countries": 45,
-      "shipments": 230,
+      "shipments": 227,
       "totalCases": 270787621,
       "totalDeaths": 594117
     }
@@ -12,8 +12,8 @@
   "scenarios": {
     "Optimistic": {
       "Africa (total)": {
-        "casesAverted": 1759906,
-        "livesSaved": 3587
+        "casesAverted": 1735916,
+        "livesSaved": 3533
       },
       "Nigeria": {
         "casesAverted": 120700,
@@ -30,8 +30,8 @@
     },
     "Average": {
       "Africa (total)": {
-        "casesAverted": 1299376,
-        "livesSaved": 2660
+        "casesAverted": 1283473,
+        "livesSaved": 2624
       },
       "Nigeria": {
         "casesAverted": 89568,
@@ -48,8 +48,8 @@
     },
     "Pessimistic": {
       "Africa (total)": {
-        "casesAverted": 1281404,
-        "livesSaved": 2604
+        "casesAverted": 1262781,
+        "livesSaved": 2563
       },
       "Nigeria": {
         "casesAverted": 88119,

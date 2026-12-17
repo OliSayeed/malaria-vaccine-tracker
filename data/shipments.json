@@ -155,7 +155,7 @@
     "country": "Côte d'Ivoire",
     "vaccine": "R21",
     "financing": "Gavi",
-    "date": "2024-06-26",
+    "date": "2024-06-27",
     "doses": 655600,
     "status": "Delivered"
   },
@@ -258,6 +258,14 @@
   {
     "country": "Liberia",
     "vaccine": "RTS,S",
+    "financing": "Co-financing",
+    "date": "2024-09-10",
+    "doses": 2500,
+    "status": "Delivered"
+  },
+  {
+    "country": "Liberia",
+    "vaccine": "RTS,S",
     "financing": "Gavi",
     "date": "2024-12-04",
     "doses": 114400,
@@ -332,7 +340,7 @@
     "vaccine": "R21",
     "financing": "Gavi",
     "date": "2024-10-02",
-    "doses": 186600,
+    "doses": 186000,
     "status": "Delivered"
   },
   {
@@ -408,18 +416,10 @@
     "status": "Delivered"
   },
   {
-    "country": "Benin",
-    "vaccine": "RTS,S",
-    "financing": "Co-financing",
-    "date": "2025-10-01",
-    "doses": 13100,
-    "status": "Forecast"
-  },
-  {
     "country": "Burundi",
     "vaccine": "RTS,S",
     "financing": "Co-financing",
-    "date": "2025-01-29",
+    "date": "2025-01-28",
     "doses": 11650,
     "status": "Delivered"
   },
@@ -445,15 +445,15 @@
     "financing": "Co-financing",
     "date": "2025-10-01",
     "doses": 19300,
-    "status": "Forecast"
+    "status": "Purchased"
   },
   {
     "country": "Cameroon",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2025-07-23",
+    "date": "2025-06-23",
     "doses": 408300,
-    "status": "Forecast"
+    "status": "Delivered"
   },
   {
     "country": "Cameroon",
@@ -523,7 +523,7 @@
     "country": "Ethiopia",
     "vaccine": "R21",
     "financing": "Co-financing",
-    "date": "2025-07-26",
+    "date": "2025-06-26",
     "doses": 9500,
     "status": "Delivered"
   },
@@ -566,14 +566,6 @@
     "date": "2025-03-17",
     "doses": 342300,
     "status": "Delivered"
-  },
-  {
-    "country": "Liberia",
-    "vaccine": "RTS,S",
-    "financing": "Co-financing",
-    "date": "2025-10-01",
-    "doses": 2550,
-    "status": "Forecast"
   },
   {
     "country": "Malawi",
@@ -702,22 +694,6 @@
     "date": "2025-04-08",
     "doses": 441100,
     "status": "Delivered"
-  },
-  {
-    "country": "South Sudan",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2025-07-01",
-    "doses": 1076900,
-    "status": "Forecast"
-  },
-  {
-    "country": "South Sudan",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2025-12-01",
-    "doses": 78100,
-    "status": "Forecast"
   },
   {
     "country": "Sudan",
