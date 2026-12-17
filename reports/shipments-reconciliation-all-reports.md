@@ -17,9 +17,8 @@ doses, due December 2025 and delivered 16 March 2026).
 
 ## Result
 
-All 227 records now match the reports. The four resized orders below are
-recorded as the latest report gives them, which is a looser match than the
-1% rule. Before this check, 8 discrepancies were fixed:
+All 229 records now match the reports, with the four resized orders below
+handled as decided. Before this check, 8 discrepancies were fixed:
 
 | Country | Change | Why |
 |---|---|---|
@@ -40,7 +39,7 @@ Net change: about 1.17M fewer doses, almost all from South Sudan's
 double-counted forecast. Model outputs fall slightly (Average scenario, all
 Africa: lives saved 2,660 → 2,624); the regression snapshot is updated.
 
-## Resized orders (no change made; awaiting Ollie's confirmation)
+## Resized orders (decided 17 December 2026)
 
 Four orders appear in the August 2025 report and then reappear in the 2026
 reports with a different amount. The match is by country, vaccine, financing
@@ -54,25 +53,27 @@ them simply vanished, and none was cut within the same month.
    2,940,830. That's about three quarters of the original order (perhaps three
    of four tranches of about 980,000, with one split into 580,270 + 400,000).
    No approval-2025 line in any 2026 report accounts for the rest.
-   **Recorded as the four 2026 deliveries.**
+   **The 2026 deliveries replace the original order.**
 2. **Mozambique, 1,649,300 R21 Gavi, approval 2025, On PO for Dec 2025.** No
    later report covers December 2025. The 2026 reports show four approval-2025
    Gavi deliveries on 4–13 Feb 2026, totalling 1,449,300 (200,000 fewer).
-   **Recorded as the four February 2026 deliveries.**
+   **The February 2026 deliveries replace the original order.**
 3. **Guinea, 10,700 RTS,S co-financing, approval 2025, forecast Dec 2025.** In
    the 2026 reports, a 5,000 approval-2025 co-financing line, delivered 30 Apr
-   2026. **Recorded as 5,000 in April 2026.**
+   2026. **Both recorded: 10,700 in Dec 2025 and 5,000 in Apr 2026.**
 4. **Guinea-Bissau, 2,000 RTS,S co-financing, approval 2025, forecast Dec
    2025.** Rescheduled in the April 2026 report to 3,000 in Nov 2026, then in
-   May and August 2026 to 3,000 in 2027 (larger, not smaller). **Recorded as
-   3,000 in 2027.**
+   May and August 2026 to 3,000 in 2027 (larger, not smaller). **Both
+   recorded: 2,000 in Dec 2025 and 3,000 in 2027.**
 
-In all four, the data uses the latest report's amount and date. Keeping the
-original line as well would count the order twice: Mozambique, for example,
-would get both 1,649,300 in Dec 2025 and 1,449,300 in Feb 2026. The same rule
-already handles exact matches, such as Mozambique's 234,700 co-financing
-order: due Nov 2025 in August 2025, then July and later September 2026 in the
-2026 reports, it is counted once, in September 2026.
+Uganda's and Mozambique's later lines replace the original orders. It seems
+implausible that Gavi would send a second shipment of that size without
+reporting it properly, so counting both would double-count. Guinea's and
+Guinea-Bissau's are small co-financing orders, so the later lines are
+counted in addition to the December 2025 ones (12,700 doses added back;
+Average scenario, all Africa: cases averted 1,283,473 → 1,283,505). The
+country workbooks should give better figures for Uganda and Mozambique.
+`scripts/shipments/reconcile.py` encodes this in `REPLACED`.
 
 To re-run after a new report: `pdftotext -layout` each PDF, then
 `scripts/shipments/parse_reports.py` (writes all malaria lines to JSON) and

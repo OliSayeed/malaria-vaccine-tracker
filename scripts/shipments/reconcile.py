@@ -18,6 +18,15 @@ for r in lines:
     exact = [x for x in later if abs(x["doses"] - r["doses"]) <= max(5, 0.01 * r["doses"])]
     if exact:
         exact[0]["_used"] = True; r["_carried"] = exact[0]; carried.append(r)
+# Orders that reappear in a later plan resized: the later lines replace the
+# earlier one (decided Dec 2026; see reports/shipments-reconciliation-all-reports.md).
+# Other resized orders (Guinea, Guinea-Bissau Dec 2025) are kept as well as
+# the later lines, which the default rule already does.
+REPLACED = {("Uganda", "R21", "Gavi", "2025", 3921100), ("Mozambique", "R21", "Gavi", "2025", 1649300)}
+for r in lines:
+    if (r["country"], r["vaccine"], r["financing"], r["approval"], r["doses"]) in REPLACED and r["status"] != "Delivered":
+        r["_carried"] = "replaced by resized later lines"
+        carried.append(r)
 expected = [r for r in lines if "_carried" not in r]
 key = lambda x: (x["country"], x["vaccine"], x["financing"], x["date"], x["doses"])
 E = Counter(key(x) for x in expected); D = Counter(key(x) for x in S)
@@ -27,7 +36,11 @@ status_diff = [(k, stat_e[k], next(s["status"] for s in S if key(s) == k)) for k
 print(f"report lines (latest per plan year): {len(lines)}; carried into a later plan: {len(carried)}; expected: {len(expected)}; tracker: {len(S)}")
 print("\nCARRIED OVER (earlier-plan line dropped in favour of later plan):")
 for r in carried:
-    c = r["_carried"]; print(f"  {r['country']:24} {r['vaccine']:5} {r['financing']:12} {r['doses']:>10,} {r['plan']} plan {r['date']} {r['status']:9} -> {c['plan']} plan {c['date']} {c['status']} ({c['doses']:,})")
+    c = r["_carried"]
+    if isinstance(c, str):
+        print(f"  {r['country']:24} {r['vaccine']:5} {r['financing']:12} {r['doses']:>10,} {r['plan']} plan {r['date']} -> {c}")
+        continue
+    print(f"  {r['country']:24} {r['vaccine']:5} {r['financing']:12} {r['doses']:>10,} {r['plan']} plan {r['date']} {r['status']:9} -> {c['plan']} plan {c['date']} {c['status']} ({c['doses']:,})")
 print("\nIN REPORTS (expected) BUT NOT IN TRACKER:")
 for k, n in sorted(only_e.items()): print(f"  {k[0]:24} {k[1]:5} {k[2]:12} {k[3]} {k[4]:>10,}  x{n}  [{stat_e[k]}]")
 print("\nIN TRACKER BUT NOT IN EXPECTED:")

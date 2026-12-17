@@ -912,6 +912,22 @@
     "status": "Delivered"
   },
   {
+    "country": "Guinea",
+    "vaccine": "RTS,S",
+    "financing": "Co-financing",
+    "date": "2025-12-01",
+    "doses": 10700,
+    "status": "Forecast"
+  },
+  {
+    "country": "Guinea-Bissau",
+    "vaccine": "RTS,S",
+    "financing": "Co-financing",
+    "date": "2025-12-01",
+    "doses": 2000,
+    "status": "Forecast"
+  },
+  {
     "country": "Benin",
     "vaccine": "RTS,S",
     "financing": "Gavi",

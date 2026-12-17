@@ -12,14 +12,12 @@ Decided: payment is in the covering email, not the workbook. Angola gets the
 standard workbook with no shipment rows, and its email explains why. Headings
 stay unlocked in Google Sheets: the instructions are clear enough. The
 respondent gets two weeks once identified. Clarification questions are asked
-informally, alongside payment, not as a condition of it.
+informally, alongside payment, not as a condition of it. Resized orders: later
+lines replace the originals for Uganda and Mozambique, and add to them for
+Guinea and Guinea-Bissau.
 
 Before the other 11 workbooks go out:
 
-- [ ] **Confirm the four resized orders** (Uganda, Mozambique, Guinea,
-  Guinea-Bissau) in `reports/shipments-reconciliation-all-reports.md`. Each
-  is recorded at the later report's amount. Uganda and Mozambique are target
-  countries, so this affects their pre-filled figures.
 - [ ] **Translation check.** A fluent French speaker should check the
   `_FR.xlsx` files (Burkina Faso, Côte d'Ivoire, DRC, Mali); a Portuguese
   speaker, ideally familiar with Mozambique or Angola, the `_PT.xlsx` files.
