@@ -44,9 +44,10 @@ Running the collection:
 - [ ] **Each returned workbook:** save it unchanged in the private Drive folder,
   run `import_returned.py`, and pass any clarification questions worth asking
   to Zach to raise informally while payment is set up.
-- [ ] **Private storage for returns.** This repo is public, so returned
-  workbooks can't go in it. Set up the private Google Drive folder (decided)
-  before the first workbook comes back, shared only with those who need it. See
+- [ ] **Private storage for returns.** Done: Drive folder "Malaria vaccine
+  survey returns (private)", with subfolders for returned workbooks and
+  processed data; currently only Ollie can open it. Decide who else gets
+  access (Zach?). See
   `docs/COUNTRY-DATA-TRACKER-DESIGN.md` §4.
 - [ ] **Country-reported view.** Design drafted in
   `docs/COUNTRY-DATA-TRACKER-DESIGN.md`. The fill rules for incomplete data,
