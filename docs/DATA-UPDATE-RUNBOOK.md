@@ -60,6 +60,11 @@ Tanzania`, `Sao Tome and Principe`).
 - In `index.html` (and `allocator.html`), update the matching "Data sources"
   line and any "20XX baseline demographics" wording.
 
+**Deliberate choice, not a bug:** impact applies the all-ages rate (cases or
+deaths per person at risk) to vaccinated children, although young children's
+risk is much higher. This keeps the estimates conservative. Don't "fix" it
+during a refresh.
+
 ### 4. Mind these gotchas (all seen in the 2024→2025 cycle)
 - **Baseline restatements.** WHO routinely *revises prior years* on new
   methodology (the 2023 global figure was restated +10M between WMR 2024 and

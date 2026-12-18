@@ -81,10 +81,3 @@ Running the collection:
   already read a per-year table (`demographics` in `countries.json`), but none
   is loaded. Filling it from UN WPP yearly estimates and projections would let
   the coverage denominator grow (about 3% a year) over the rollout.
-- [ ] **Decide: age-specific risk.** Impact applies the all-ages rate (cases or
-  deaths per person at risk) to vaccinated young children. Young children carry
-  far more than their share of malaria deaths: WHO puts children under 5 at
-  roughly three quarters of the African Region's deaths, and they're about a
-  sixth of the population. So this may understate lives saved several-fold,
-  far more than any of the year effects above. Check whether this was a
-  deliberate conservative choice before changing it.
