@@ -65,11 +65,8 @@ answer.
 
 The step that turns the importer's output into the series the engine and
 display use does no estimation. It marks each figure reported or not
-reported, and lists what's missing. Decisions to make once workbooks are in:
-
-- whether a minimum impact figure is worth showing for a country with many
-  blank months, or only past some threshold of reported months;
-- whether the "By area" sheets are filled in often enough to use.
+reported, and lists what's missing. Once workbooks are in, decide whether
+the "By area" sheets are filled in often enough to use.
 
 ## 3. On the public site
 
