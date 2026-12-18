@@ -8,7 +8,7 @@ The tracker's outputs are only as fresh as four moving inputs:
 
 | Input | Lives in | Source | Cadence |
 |---|---|---|---|
-| Malaria **cases, deaths, population at risk** | `data/countries.json` | WHO **World Malaria Report**, Annex 4-H | Annual (WMR drops ~December) |
+| Malaria **cases, deaths, population at risk** | `data/countries.json` | WHO **World Malaria Report**, Annex 3G (WMR 2026) | Annual (WMR drops ~December) |
 | **Demographics** (under-5 population, births/year) | `data/countries.json` | UN **World Population Prospects** (via Our World in Data) | Per WPP revision |
 | **Shipments** (doses delivered) | `data/shipments.json` | **UNICEF** Supply Division / Gavi shipment reports | Rolling (refresh whenever new reports appear) |
 | **Pricing & policy** (dose prices, co-financing, Gavi target %) | `data/config.json` | Gavi / UNICEF / manufacturer announcements | Event-driven |
@@ -27,10 +27,11 @@ burden, impact, and cost-effectiveness figure.
 
 ### 1. Get the source
 - Download the **World Malaria Report** annexes from WHO. The relevant file is
-  **Annex 4-H** — *"Population denominator for case incidence and mortality
-  rate, and estimated malaria cases and deaths, 2000–2024"* (filename pattern
-  `wmrYYYY_annex_4h.xlsx`). Commit it to the repo for traceability.
-- Sheet `ANNEX_H` is the human-readable layout (a `Long_Format` sheet also
+  **Annex 3G** in WMR 2026 (it was Annex 4-H in WMR 2025, and the letter
+  and number have moved before) — *"Population denominator for case incidence
+  and mortality rate, and estimated malaria cases and deaths, 2000–YYYY"*
+  (e.g. `wmr2026_annex_3g.xlsx`). Commit it to `sources/` for traceability.
+- The first sheet is the human-readable layout (a `Long_Format` sheet also
   exists and is easier to script against). Each country has rows per year and
   columns **Population at risk · Cases (Lower/Point/Upper) · Deaths
   (Lower/Point/Upper)**.
@@ -38,7 +39,7 @@ burden, impact, and cost-effectiveness figure.
 ### 2. Map the columns to JSON fields
 For each of the 45 countries, take the **most recent year's Point estimate**:
 
-| `countries.json` field | Annex 4-H column |
+| `countries.json` field | Annex column |
 |---|---|
 | `malariaCasesPerYear` | Cases → **Point** |
 | `malariaDeathsPerYear` | Deaths → **Point** |
@@ -47,8 +48,10 @@ For each of the 45 countries, take the **most recent year's Point estimate**:
 Leave all other fields (`gaviGroup`, `pmiFunding`, `populationUnderFive`,
 `birthsPerYear`, `annualGrowthRate`) untouched — those come from other sources
 (see §B). Watch the country-name mapping: the tracker uses short names
-(`DRC`, `Congo-Brazzaville`, `Côte d'Ivoire`, `The Gambia`,
-`São Tomé and Príncipe`) that differ from the annex's official names.
+(`DRC`, `Congo-Brazzaville`, `The Gambia`, `Tanzania`,
+`São Tomé and Príncipe`) that differ from the annex's names (WMR 2026:
+`Democratic Republic of the Congo`, `Congo`, `Gambia`, `United Republic of
+Tanzania`, `Sao Tome and Principe`).
 
 ### 3. Update provenance
 - In `data/sources.json`, bump every WMR citation from the old cycle to the new

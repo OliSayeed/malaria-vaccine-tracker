@@ -55,10 +55,8 @@ Running the collection:
   arriving in its planned month. The labels (`Forecast`, `Purchased`) are
   copied from UNICEF's tables and read oddly once the month has passed. Decide
   how to label or display them.
-- [ ] **World Malaria Report 2026.** Update cases, deaths and population at
-  risk in `data/countries.json` from the online Excel annex, now **Annex 3G**
-  (was 4-H), which covers 2000–2025. Needs the annex file from Ollie. Then
-  follow `docs/DATA-UPDATE-RUNBOOK.md` §A and update the runbook's annex name.
-  Consider the demographics refresh (§B) at the same time.
 - [ ] **Merge branch `claude/blissful-feynman-pw7hle` into `main`** so the site
-  shows the August 2026 shipments, the shipment fixes and the RTS,S price.
+  shows the August 2026 shipments, the shipment fixes, the RTS,S price and the
+  World Malaria Report 2026 burden data.
+- [ ] **Demographics refresh** (`docs/DATA-UPDATE-RUNBOOK.md` §B): under-5
+  population and births are still UN WPP 2024 figures for 2023.

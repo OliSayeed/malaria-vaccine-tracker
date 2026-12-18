@@ -5,63 +5,63 @@
     "dataFingerprint": {
       "countries": 45,
       "shipments": 229,
-      "totalCases": 270787621,
-      "totalDeaths": 594117
+      "totalCases": 276785327,
+      "totalDeaths": 619462
     }
   },
   "scenarios": {
     "Optimistic": {
       "Africa (total)": {
-        "casesAverted": 1735971,
-        "livesSaved": 3534
+        "casesAverted": 1699332,
+        "livesSaved": 3662
       },
       "Nigeria": {
         "casesAverted": 120700,
-        "livesSaved": 326
+        "livesSaved": 312
       },
       "DRC": {
-        "casesAverted": 341072,
-        "livesSaved": 656
+        "casesAverted": 319982,
+        "livesSaved": 1025
       },
       "Mozambique": {
-        "casesAverted": 132081,
-        "livesSaved": 232
+        "casesAverted": 137325,
+        "livesSaved": 205
       }
     },
     "Average": {
       "Africa (total)": {
-        "casesAverted": 1283505,
-        "livesSaved": 2624
+        "casesAverted": 1256426,
+        "livesSaved": 2708
       },
       "Nigeria": {
         "casesAverted": 89568,
-        "livesSaved": 242
+        "livesSaved": 231
       },
       "DRC": {
-        "casesAverted": 245536,
-        "livesSaved": 472
+        "casesAverted": 230354,
+        "livesSaved": 738
       },
       "Mozambique": {
-        "casesAverted": 94342,
-        "livesSaved": 166
+        "casesAverted": 98088,
+        "livesSaved": 146
       }
     },
     "Pessimistic": {
       "Africa (total)": {
-        "casesAverted": 1262825,
-        "livesSaved": 2563
+        "casesAverted": 1236087,
+        "livesSaved": 2664
       },
       "Nigeria": {
         "casesAverted": 88119,
-        "livesSaved": 238
+        "livesSaved": 227
       },
       "DRC": {
-        "casesAverted": 252625,
-        "livesSaved": 486
+        "casesAverted": 237004,
+        "livesSaved": 759
       },
       "Mozambique": {
-        "casesAverted": 97802,
-        "livesSaved": 172
+        "casesAverted": 101685,
+        "livesSaved": 152
       }
     }
   }
