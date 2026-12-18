@@ -62,8 +62,9 @@ Tanzania`, `Sao Tome and Principe`).
 
 **Deliberate choice, not a bug:** impact applies the all-ages rate (cases or
 deaths per person at risk) to vaccinated children, although young children's
-risk is much higher. This keeps the estimates conservative. Don't "fix" it
-during a refresh.
+risk is much higher. This keeps the estimates conservative, and the site's
+limitations list says so. Don't change it during a refresh; it's on
+`TODO.md` as something to revisit deliberately.
 
 ### 4. Mind these gotchas (all seen in the 2024→2025 cycle)
 - **Baseline restatements.** WHO routinely *revises prior years* on new

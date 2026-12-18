@@ -48,7 +48,7 @@ down a fixed list of fallbacks and record which step was used. Each figure
 carries one of five tags:
 
 - **reported**: from the workbook;
-- **interpolated**: a gap between reported months;
+- **interpolated**: a blank month between two reported months, estimated from them;
 - **derived**: from the country's own ratios;
 - **projected**: carried forward past the last reported month;
 - **modelled**: from the shipment model.
@@ -58,7 +58,7 @@ The tags drive both the display (§3) and a completeness score per country.
 | What's missing | Proposed rule |
 |---|---|
 | Doses received in a month | Use our UNICEF estimate (the grey column) for that month. Tag *modelled*. |
-| A few months of doses given, inside the reported range | Interpolate linearly between the neighbouring months. Tag *interpolated*. More than 3 consecutive missing months: treat as a reporting break and ask. |
+| Doses given left blank for a month or two between months that were filled in (e.g. figures for March and May, but April blank) | Estimate the blank month on a straight line between its neighbours: if March has 10,000 dose-1s and May 14,000, April gets 12,000. Done separately for each dose number. Tag *interpolated*. More than 3 blank months in a row: treat as a reporting break and ask rather than estimate. |
 | A whole dose column (often dose 2 or dose 4) | Use the country's own ratio from the doses it did report (e.g. dose 2 between dose 1 and dose 3). Failing that, use the average ratio of the other reporting countries, and failing that, the Average scenario. Tag *derived*. |
 | Recent months (figures stop before the current month) | Carry forward the average of the last 3 reported months for up to 6 months. Cap it so doses given never exceed doses received minus discarded. Tag *projected*. After 6 months, switch to the shipment model for that country's later shipments. |
 | Doses discarded | Assume zero, as now, and tag it. The stock check (received − given − discarded vs stock reported) flags a likely gap, but is not used to impute losses. |
