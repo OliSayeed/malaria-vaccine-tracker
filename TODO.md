@@ -6,7 +6,9 @@ Done: Ghana workbook shared (Google Sheet, 15 Dec 2026); payment agreed at
 $600 per complete workbook; every country's shipments checked against all
 seven UNICEF reports (`reports/shipments-reconciliation-all-reports.md`);
 import-and-check script written (`country-data/import_returned.py`); French
-and Portuguese drafts built (`country-data/strings.py`).
+and Portuguese drafts built (`country-data/strings.py`). Private Drive folder
+"Malaria vaccine survey returns (private)" set up for returns, shared with Zach
+(edit access) only; see `docs/COUNTRY-DATA-TRACKER-DESIGN.md` §4.
 
 Decided: a flat $600 for a complete workbook, with no bonus for the optional
 By area sheet. Payment is in the covering email, not the workbook. Angola gets the
@@ -30,7 +32,11 @@ Before the other 11 workbooks go out:
   answers, and doses given for every month up to the latest available).
   Angola's explains why its workbook has no shipment rows.
 - [ ] **Create the Google Sheets** for each country (Claude can upload them to
-  Drive). Send the `_FR`/`_PT` versions where they exist.
+  Drive). Send the `_FR`/`_PT` versions where they exist. Share each with named people,
+  not "anyone with the link": the filled-in sheets hold respondents' details.
+- [ ] **Ghana sheet access.** It's shared as "anyone with the link can edit".
+  Consider switching it to named people (Zach and the Ghana contact) before
+  it's filled in, after checking with the contact.
 
 Running the collection:
 
@@ -44,11 +50,6 @@ Running the collection:
 - [ ] **Each returned workbook:** save it unchanged in the private Drive folder,
   run `import_returned.py`, and pass any clarification questions worth asking
   to Zach to raise informally while payment is set up.
-- [ ] **Private storage for returns.** Done: Drive folder "Malaria vaccine
-  survey returns (private)", with subfolders for returned workbooks and
-  processed data; currently only Ollie can open it. Decide who else gets
-  access (Zach?). See
-  `docs/COUNTRY-DATA-TRACKER-DESIGN.md` §4.
 - [ ] **Country-reported view.** Design drafted in
   `docs/COUNTRY-DATA-TRACKER-DESIGN.md`. The fill rules for incomplete data,
   the engine function and the publication filter can be built on synthetic
