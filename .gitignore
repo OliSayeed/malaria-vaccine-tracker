@@ -15,3 +15,9 @@ venv/
 # Local temp / spreadsheet lock files
 ~$*.xlsx
 *.tmp
+
+# Country survey returns: never in this public repo. They hold respondents'
+# names and emails, and figures a country may not have agreed to publish.
+# Keep them in a private location (see docs/COUNTRY-DATA-TRACKER-DESIGN.md).
+country-data/returned/
+data/country-reports/

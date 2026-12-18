@@ -32,8 +32,13 @@ The shipment-based model stays as the systematic baseline.
   worth asking informally, alongside setting up payment. The questions print
   in English; translate any that go to French- or Portuguese-speaking
   respondents.
-- Keep returned workbooks unchanged in `returned/`. A Google Sheets copy can be
-  downloaded as .xlsx (File > Download) and imported the same way.
+- **Returned workbooks never go in this repo**, which is public. They contain
+  the respondent's name and email, and figures the country may not have agreed
+  to publish. Keep them, unchanged, in a private location (see
+  `docs/COUNTRY-DATA-TRACKER-DESIGN.md`). `returned/` and the importer's output
+  folder, `data/country-reports/`, are git-ignored so they can be used locally
+  without being committed. A Google Sheets copy can be downloaded as .xlsx
+  (File > Download) and imported the same way.
 - The sheet names, headings and question wording are a fixed contract between
   the two scripts. Don't change a language's text once workbooks in it have
   gone out. Bump `TEMPLATE_VERSION` if the layout changes.

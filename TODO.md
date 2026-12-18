@@ -41,12 +41,18 @@ Running the collection:
 - [ ] **Timeline.** Collection is due to end by February 2027. Each country
   has two weeks from when its respondent is identified; track those dates and
   send reminders.
-- [ ] **Each returned workbook:** save it unchanged in `country-data/returned/`,
+- [ ] **Each returned workbook:** save it unchanged in the private location,
   run `import_returned.py`, and pass any clarification questions worth asking
   to Zach to raise informally while payment is set up.
-- [ ] **Country-reported data view in the tracker.** Design once the first
-  workbook is back: coverage by dose, drop-off by country, wastage, and
-  comparison with the shipment-based estimates.
+- [ ] **Private storage for returns.** This repo is public, so returned
+  workbooks can't go in it. Set up a private repo (or a private Drive folder)
+  before the first workbook comes back. See
+  `docs/COUNTRY-DATA-TRACKER-DESIGN.md` §4.
+- [ ] **Country-reported view.** Design drafted in
+  `docs/COUNTRY-DATA-TRACKER-DESIGN.md`. The fill rules for incomplete data,
+  the engine function and the publication filter can be built on synthetic
+  data now; the display waits for real returns. Choose how to host the
+  private page once we know how many countries need it.
 
 ## Shipments tracker
 
