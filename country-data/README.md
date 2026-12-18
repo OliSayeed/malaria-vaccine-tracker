@@ -34,8 +34,8 @@ The shipment-based model stays as the systematic baseline.
   respondents.
 - **Returned workbooks never go in this repo**, which is public. They contain
   the respondent's name and email, and figures the country may not have agreed
-  to publish. Keep them, unchanged, in a private location (see
-  `docs/COUNTRY-DATA-TRACKER-DESIGN.md`). `returned/` and the importer's output
+  to publish. Keep them, unchanged, in the private Google Drive
+  folder (see `docs/COUNTRY-DATA-TRACKER-DESIGN.md` §4). `returned/` and the importer's output
   folder, `data/country-reports/`, are git-ignored so they can be used locally
   without being committed. A Google Sheets copy can be downloaded as .xlsx
   (File > Download) and imported the same way.

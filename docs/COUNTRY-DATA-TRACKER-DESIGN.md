@@ -116,14 +116,18 @@ must never be committed here: they hold respondents' names and emails, and
 figures not cleared for publication. `.gitignore` now excludes
 `country-data/returned/` and `data/country-reports/` as a safeguard.
 
-Proposed split:
+The split (decided 18 December 2026):
 
-- **A private GitHub repo**, e.g. `malaria-vaccine-country-data`, holding:
+- **A private Google Drive folder** holds:
   - the returned workbooks, unchanged;
   - the importer's full JSON;
   - the fill step's output for every country.
 
-  The scripts stay in this repo and read from there.
+  The scripts stay in this repo. To process a return, download it into
+  `country-data/returned/` and run the scripts locally. Their output lands in
+  `data/country-reports/`, and both folders are git-ignored. Then upload the
+  output back to the Drive folder. Drive is the record; local copies are
+  working files.
 - **Public output:** one file, `data/country-reported.json`, generated from the
   private data and committed here. It holds only figures cleared for
   publication, with personal details (the About sheet's name, job title and
@@ -169,9 +173,9 @@ and the no-hosted-page option may be enough.
 
 ## 5. Build plan (once data exists)
 
-1. Private repo set up; returned workbooks go there.
-2. `import_returned.py` reads from and writes to the private repo (a path
-   argument).
+1. Private Drive folder set up; returned workbooks go there.
+2. `import_returned.py` runs on local copies in the git-ignored folders, and its
+   output is uploaded back to Drive.
 3. The fill step (§2): a new script producing one complete monthly series per
    country, with tags. It also produces a per-country fill report, which
    doubles as the list of clarification questions.

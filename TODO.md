@@ -41,12 +41,12 @@ Running the collection:
 - [ ] **Timeline.** Collection is due to end by February 2027. Each country
   has two weeks from when its respondent is identified; track those dates and
   send reminders.
-- [ ] **Each returned workbook:** save it unchanged in the private location,
+- [ ] **Each returned workbook:** save it unchanged in the private Drive folder,
   run `import_returned.py`, and pass any clarification questions worth asking
   to Zach to raise informally while payment is set up.
 - [ ] **Private storage for returns.** This repo is public, so returned
-  workbooks can't go in it. Set up a private repo (or a private Drive folder)
-  before the first workbook comes back. See
+  workbooks can't go in it. Set up the private Google Drive folder (decided)
+  before the first workbook comes back, shared only with those who need it. See
   `docs/COUNTRY-DATA-TRACKER-DESIGN.md` §4.
 - [ ] **Country-reported view.** Design drafted in
   `docs/COUNTRY-DATA-TRACKER-DESIGN.md`. The fill rules for incomplete data,
