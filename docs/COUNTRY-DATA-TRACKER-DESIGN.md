@@ -6,10 +6,9 @@ workbooks are back and we can see what people actually send.
 
 The country-reported tracker is a second view of the same model. The existing
 shipment-based tracker stays as it is. For each surveyed country, observed
-figures replace the assumptions the shipment model has to make. Where a
-country's figures are missing, the gap is filled in fixed steps, falling back
-to the shipment model last, and every figure is labelled with where it came
-from. What can be shown publicly depends on each country's answer to "How may
+figures replace the assumptions the shipment model has to make. Only what
+countries report is used: a figure left blank stays unknown and is never
+estimated, so totals and impact from incomplete returns are minimums. What can be shown publicly depends on each country's answer to "How may
 we publish this data?", so the build has a public output and a private one.
 
 ## 1. What changes in the model
@@ -42,40 +41,34 @@ monthly series rather than a shipment; everything downstream is unchanged.
 
 ## 2. Incomplete data
 
-Fully complete workbooks will be rare. The approach: for each country, each
-quantity and each month, use the most direct figure available. Otherwise step
-down a fixed list of fallbacks and record which step was used. Each figure
-carries one of five tags:
+Fully complete workbooks will be rare. The rule: **use only what was reported,
+and never fill a blank with an estimate.** A blank month can mean no doses were
+given (seasonal schedules, stock-outs) or that nothing was recorded. The
+workbook tells respondents that blank means unknown, and we don't know which.
+Unreported doses add nothing, so every total, completion rate and impact
+figure from an incomplete return is a minimum and is labelled as one ("at
+least"). That fits the tracker's conservative approach elsewhere. Every blank
+also becomes a clarification question, so the best fix is the country's own
+answer.
 
-- **reported**: from the workbook;
-- **interpolated**: a blank month between two reported months, estimated from them;
-- **derived**: from the country's own ratios;
-- **projected**: carried forward past the last reported month;
-- **modelled**: from the shipment model.
-
-The tags drive both the display (§3) and a completeness score per country.
-
-| What's missing | Proposed rule |
+| What's missing | How it's handled |
 |---|---|
-| Doses received in a month | Use our UNICEF estimate (the grey column) for that month. Tag *modelled*. |
-| Doses given left blank for a month or two between months that were filled in (e.g. figures for March and May, but April blank) | Estimate the blank month on a straight line between its neighbours: if March has 10,000 dose-1s and May 14,000, April gets 12,000. Done separately for each dose number. Tag *interpolated*. More than 3 blank months in a row: treat as a reporting break and ask rather than estimate. |
-| A whole dose column (often dose 2 or dose 4) | Use the country's own ratio from the doses it did report (e.g. dose 2 between dose 1 and dose 3). Failing that, use the average ratio of the other reporting countries, and failing that, the Average scenario. Tag *derived*. |
-| Recent months (figures stop before the current month) | Carry forward the average of the last 3 reported months for up to 6 months. Cap it so doses given never exceed doses received minus discarded. Tag *projected*. After 6 months, switch to the shipment model for that country's later shipments. |
-| Doses discarded | Assume zero, as now, and tag it. The stock check (received − given − discarded vs stock reported) flags a likely gap, but is not used to impute losses. |
-| Only national totals, no monthly figures (the "contact us" case) | Use the totals for that country's completion ratios and wastage. Take timing from the shipment model. |
-| Months before our first row (e.g. Ghana's 2019–2023 pilot) | Include if provided in an extended workbook. These doses are not in the shipment model at all, so the country-reported totals will be higher. Say so in the comparison. |
-| Contradictions (dose 3 above dose 1 over the whole period; given + discarded above received) | Don't correct silently. Use the figures as reported, show a data-quality note, and raise them in the clarification questions. |
-| No workbook returned | The country stays on the shipment model. |
+| Doses given, for some months | Shown as not reported, as gaps in charts and tables. They add nothing to totals or impact, which are labelled as minimums with the number of months missing. |
+| A whole dose column | Dose 1 or 2 missing doesn't affect impact (protection starts at dose 3), but completion rates using that dose aren't shown. Dose 3 missing: no country-reported impact figure for that country, only its other reported figures. Dose 4 missing: every child counted at dose 3 is treated as a 3-dose child (the less protective curve), which gives a minimum. |
+| Months after the last reported month | Figures are shown up to that month ("figures to Oct 2026"). Children already vaccinated stay protected after it, following the efficacy curves, but doses given later aren't counted until reported. |
+| Doses received, for some months | Shown as not reported. The comparison shows our UNICEF estimate beside it, but never substitutes it. |
+| Doses discarded | Not reported, which is not the same as zero. Wastage is shown only where reported. |
+| Only national totals, no monthly figures (the "contact us" case) | The totals appear in the comparison (doses given, completion, wastage). No country-reported impact figure, because impact depends on when doses were given. |
+| Months before our first row (e.g. Ghana's 2019–2023 pilot) | Included if provided in an extended workbook. These doses aren't in the shipment model, so the comparison says so. |
+| Contradictions (dose 3 above dose 1 over the whole period; given + discarded above received) | Used as reported, with a data-quality note, and raised in the clarification questions. Never corrected silently. |
+| No workbook returned | Not in the country-reported view. The country stays in the shipment view as now. |
 
-The rules live in one module: a "fill" step between the importer's output and
-the engine. Changing a rule after the first returns means editing that module
-only. Decisions to revisit once workbooks are in:
+The step that turns the importer's output into the series the engine and
+display use does no estimation. It marks each figure reported or not
+reported, and lists what's missing. Decisions to make once workbooks are in:
 
-- the 3-month and 6-month windows in the projection rule;
-- whether to borrow ratios from other countries at all, or go straight to the
-  scenario;
-- how many reported months a country needs before its figures replace the
-  shipment model rather than sitting beside it;
+- whether a minimum impact figure is worth showing for a country with many
+  blank months, or only past some threshold of reported months;
 - whether the "By area" sheets are filled in often enough to use.
 
 ## 3. On the public site
@@ -96,17 +89,18 @@ shows the following, for countries that may be published:
 
   The differences are the main finding, and they also test the shipment model
   for the 33 countries we don't survey.
-- **Monthly charts** of doses given by dose number, with interpolated and
-  projected stretches drawn differently from reported ones.
+- **Monthly charts** of doses given by dose number, with unreported months
+  shown as gaps, not zeros.
 - **A completeness badge** for each country, e.g. "82% of dose-months reported,
-  figures to Oct 2026". It links to that country's list of fallbacks used.
-- **A total for the reporting countries.** Each country's figures are reported
-  where available and modelled otherwise, and it's labelled as such. There is
-  no mixed all-Africa total: that would blend the two methods in a way readers
-  can't see.
+  figures to Oct 2026". It links to the list of months and figures not
+  reported.
+- **A total for the reporting countries**, summing reported figures only and
+  labelled as a minimum where any are missing. There is no mixed all-Africa
+  total: it would blend reported figures with shipment-model estimates in a
+  way readers can't see.
 
-The methodology section gets a short addition explaining the fill rules and
-the tags.
+The methodology section gets a short addition explaining that blanks are
+never estimated, and why the figures are minimums.
 
 ## 4. Publication levels and privacy
 
@@ -121,7 +115,7 @@ The split (decided 18 December 2026):
 - **A private Google Drive folder** holds:
   - the returned workbooks, unchanged;
   - the importer's full JSON;
-  - the fill step's output for every country.
+  - the series built from each country's reported figures.
 
   The scripts stay in this repo. To process a return, download it into
   `country-data/returned/` and run the scripts locally. Their output lands in
@@ -176,9 +170,9 @@ and the no-hosted-page option may be enough.
 1. Private Drive folder set up; returned workbooks go there.
 2. `import_returned.py` runs on local copies in the git-ignored folders, and its
    output is uploaded back to Drive.
-3. The fill step (§2): a new script producing one complete monthly series per
-   country, with tags. It also produces a per-country fill report, which
-   doubles as the list of clarification questions.
+3. A script turning the importer's output into one monthly series per
+   country, each figure marked reported or not reported (§2), plus a list of
+   what's missing. That list doubles as the clarification questions.
 4. Engine: `calculateCohortImpact(country, series)` alongside
    `calculateShipmentImpact`, with a regression test on a synthetic series.
 5. Publication filter producing `data/country-reported.json` (§4), with a test

@@ -51,7 +51,8 @@ Running the collection:
   run `import_returned.py`, and pass any clarification questions worth asking
   to Zach to raise informally while payment is set up.
 - [ ] **Country-reported view.** Design drafted in
-  `docs/COUNTRY-DATA-TRACKER-DESIGN.md`. The fill rules for incomplete data,
+  `docs/COUNTRY-DATA-TRACKER-DESIGN.md`. Incomplete returns: reported figures
+  only, blanks never estimated, so figures are minimums. The series builder,
   the engine function and the publication filter can be built on synthetic
   data now; the display waits for real returns. Choose how to host the
   private page once we know how many countries need it.
