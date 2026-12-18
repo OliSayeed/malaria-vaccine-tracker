@@ -68,3 +68,23 @@ Running the collection:
   World Malaria Report 2026 burden data.
 - [ ] **Demographics refresh** (`docs/DATA-UPDATE-RUNBOOK.md` §B): under-5
   population and births are still UN WPP 2024 figures for 2023.
+- [ ] **Year-specific burden (low priority).** Impact uses one year's
+  incidence (2025 cases and deaths per person at risk) for every month of
+  protection since 2019. Annex 3G has every year from 2000, so each month could
+  use its own year's rate, carrying 2025 forward. Checked 18 Dec 2026: in the
+  vaccinating countries (weighted by doses), cases per 1,000 at risk went
+  272 → 269 → 268 over 2023–2025, and deaths per 100,000 went 58 → 57 → 56.
+  So past impact would rise by roughly 1–4%. Population growth doesn't affect
+  impact, since impact is per vaccinated child.
+- [ ] **Year-specific demographics for coverage and needs.** These pages use
+  2023 under-5 population and births throughout. `getDemographicData` can
+  already read a per-year table (`demographics` in `countries.json`), but none
+  is loaded. Filling it from UN WPP yearly estimates and projections would let
+  the coverage denominator grow (about 3% a year) over the rollout.
+- [ ] **Decide: age-specific risk.** Impact applies the all-ages rate (cases or
+  deaths per person at risk) to vaccinated young children. Young children carry
+  far more than their share of malaria deaths: WHO puts children under 5 at
+  roughly three quarters of the African Region's deaths, and they're about a
+  sixth of the population. So this may understate lives saved several-fold,
+  far more than any of the year effects above. Check whether this was a
+  deliberate conservative choice before changing it.
