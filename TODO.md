@@ -137,6 +137,15 @@ Running the collection:
   already read a per-year table (`demographics` in `countries.json`), but none
   is loaded. Filling it from UN WPP yearly estimates and projections would let
   the coverage denominator grow (about 3% a year) over the rollout.
+- [ ] **PMI funding figures.** `pmiFunding` comes from the April 2024 PMI
+  annual report (2023 figures). US malaria funding has changed a lot since
+  then; check for a newer report or other current figures.
+- [ ] **Gavi eligibility groups.** `gaviGroup` (e.g. "Preparatory
+  transition") predates Gavi 6.0, which began in 2026. Check each country
+  against Gavi's current eligibility and co-financing list.
+- [ ] **`sources/README.md` is out of date.** It still calls the WMR 2025
+  annex the current source, and doesn't list the WMR 2026 annex or the Gavi
+  shipment PDFs now in `sources/`.
 - [ ] **Revisit later: age-specific risk.** Impact applies the all-ages rate
   (cases or deaths per person at risk) to vaccinated young children. This was
   a deliberate conservative simplification, now stated in the site's
@@ -146,3 +155,44 @@ Running the collection:
   population), so lives saved may be understated several-fold. A correction
   would use under-5 deaths over under-5 population at risk, as noted in
   `reports/allocator-engine-refactor.md`.
+
+## Allocator
+
+- [ ] **Unify the allocator's cost-effectiveness metric (Option B in
+  `reports/allocator-engine-refactor.md`).** The allocator shares the
+  engine's data loading, doses per child and efficacy (Option A, done), but
+  still computes cost per death or case averted its own way, dividing by
+  births where the tracker uses population at risk. Switching changes the
+  allocator's numbers and possibly its rankings, so it needs a deliberate
+  decision.
+- [ ] **Keep or retire the allocator?** If it might be retired, the report
+  suggests a cheap guard instead (Option C): a test that fails if the
+  allocator's doses per child or efficacy drift from the engine's.
+
+## Drafts not yet on the site
+
+- [ ] **Seasonality.** The seasonal-adjustment work (prototype, per-country
+  comparison, sensitivity analyses, fallback profile) was merged into the
+  branch `claude/explore-malaria-data-AFeF9`, not into main (PR #98 targeted
+  that branch). The site doesn't model seasonality, as its limitations list
+  says. Decide whether to bring the work into main, or drop it.
+- [ ] **Gavi 6.0 cost model** (`drafts/gavi6-cost-model-draft.js`).
+  Bug-fixed but not wired into the site. Decide whether to integrate it.
+- [ ] **Narrower target population**
+  (`drafts/map-target-population-draft.js`). Counts only children in
+  moderate-to-high transmission areas, the Gavi/WHO measure, alongside the
+  current national 6–60-month figure. Blocked on district-level data from the
+  Malaria Atlas Project.
+
+## Recurring
+
+- **UNICEF shipment reports:** whenever a new one appears
+  (`docs/DATA-UPDATE-RUNBOOK.md` §C). Bump `lastUpdated` in
+  `data/config.json`, which drives the site's "shipment data current as of"
+  date.
+- **World Malaria Report:** each December; the next (WMR 2027, with 2026
+  figures) is due around December 2027 (runbook §A). Check the annex number,
+  which changed from 4-H to 3-G in 2026.
+- **UN World Population Prospects via OWID:** OWID lists its next update for
+  July 2027. If that brings estimates past 2023, refresh under-5 population
+  and births together (runbook §B), and recheck Togo.
