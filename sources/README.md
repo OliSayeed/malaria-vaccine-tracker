@@ -1,17 +1,45 @@
-# Source spreadsheets
+# Source files
 
 Reference material the tracker's `data/*.json` is derived from. **Not loaded by
-the site** — these live here only for traceability and reproducibility.
+the site**: these live here only for traceability and reproducibility.
 
-- `Malaria vaccine impact by country.xlsx` — original working spreadsheet behind
-  the per-country model (the precursor to `data/countries.json`).
-- `Seasonality_Dataset_Revised.xlsx` — malaria seasonality reference data (not
-  currently used by the model; seasonality is not modelled — see the
-  "Limitations" note in the About panel).
-- `wmr2025_annex_4h.xlsx` — WHO World Malaria Report 2025, Annex 4-H (2024 point
-  estimates for cases, deaths, population at risk). Source for the current
-  `malariaCasesPerYear` / `malariaDeathsPerYear` / `populationAtRisk` values.
-- `9789240117822-eng.pdf` — WHO World Malaria Report 2025 narrative PDF.
+## Malaria burden (WHO World Malaria Report)
+
+- `wmr2026_annex_3g.xlsx`: WMR 2026, Annex 3-G (2025 point estimates for
+  cases, deaths and population at risk). **Current source** for
+  `malariaCasesPerYear`, `malariaDeathsPerYear` and `populationAtRisk`. The
+  annex was numbered 4-H in WMR 2025. See
+  `reports/WMR-2026-data-comparison.md`.
+- `wmr2025_annex_4h.xlsx`: WMR 2025, Annex 4-H (2024 estimates). The previous
+  source, kept for comparison. See `reports/WMR-2025-data-comparison.md`.
+- `9789240117822-eng.pdf`: WMR 2025 narrative report.
+
+## Shipments (UNICEF Supply Division / Gavi)
+
+The shipment reports behind `data/shipments.json`, checked line by line in
+`reports/shipments-reconciliation-all-reports.md`. The latest report wins.
+
+- `Gavi-shipments-August-2026.pdf`: **latest**
+- `Gavi-shipments-May-2026.pdf`
+- `Gavi-shipments-April-2026.pdf`
+- `Gavi-shipments-August-2025.pdf`
+- `Gavi-shipments-January-2025.pdf`
+- `Gavi-shipments-2024.pdf`
+- `Gavi-shipments-2023.pdf`
+
+## Other
+
+- `Malaria vaccine impact by country.xlsx`: the original working spreadsheet
+  behind the per-country model (the precursor to `data/countries.json`). Its
+  under-5 population figures are the ones still in use.
+- `Seasonality_Dataset_Revised.xlsx`: malaria seasonality reference data. Not
+  used by the model, which doesn't model seasonality (see the limitations list
+  in the About panel, and the seasonality item in `TODO.md`).
+
+Demographics (under-5 population and births) come from UN World Population
+Prospects via Our World in Data and aren't stored here:
+`scripts/fetch-owid-births.py` and `scripts/fetch-wpp-under5.py` fetch them
+(runbook §B).
 
 When refreshing data, commit the source file you worked from alongside the JSON
 change (see [`../docs/DATA-UPDATE-RUNBOOK.md`](../docs/DATA-UPDATE-RUNBOOK.md)).

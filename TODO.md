@@ -143,9 +143,6 @@ Running the collection:
 - [ ] **Gavi eligibility groups.** `gaviGroup` (e.g. "Preparatory
   transition") predates Gavi 6.0, which began in 2026. Check each country
   against Gavi's current eligibility and co-financing list.
-- [ ] **`sources/README.md` is out of date.** It still calls the WMR 2025
-  annex the current source, and doesn't list the WMR 2026 annex or the Gavi
-  shipment PDFs now in `sources/`.
 - [ ] **Revisit later: age-specific risk.** Impact applies the all-ages rate
   (cases or deaths per person at risk) to vaccinated young children. This was
   a deliberate conservative simplification, now stated in the site's
