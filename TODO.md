@@ -2,6 +2,56 @@
 
 ## Country data collection (Zach's proposal)
 
+### Background
+
+Zach (1Day Africa) has given Ollie a contract, starting December 2026, to
+collect malaria vaccine data directly from national immunisation (EPI)
+programmes, in place of relying only on UNICEF shipment reports. Contacts in
+12 countries (Nigeria, DRC, Uganda, Burkina Faso, Ghana, Sierra Leone, Zambia,
+Ethiopia, Mozambique, Angola, Côte d'Ivoire, Mali) are each asked to fill in a
+fixed workbook:
+
+- doses received at the national store, by month;
+- doses given by dose number (1–4), by month;
+- doses discarded, by reason;
+- short context questions (schedule, areas covered, eligible population,
+  current stock);
+- how the data may be published.
+
+Each workbook arrives pre-filled with our UNICEF-based estimate of doses
+received. Respondents get two weeks once someone has been identified to fill
+it in, and a flat $600 for a complete workbook. Collection should finish by
+February 2027. Ghana's went out first, as a Google Sheet, on 15 December 2026.
+
+The aim is a second, country-reported view on the same site, alongside the
+existing shipment-based tracker, which stays as it is. Its centrepiece is a
+country-by-country comparison of shipment-based estimates with reported
+figures. Ollie processes returned workbooks by hand. Respondents never touch
+the site.
+
+Where things are:
+
+- workbook builder, translations and importer: `country-data/` (see its
+  README);
+- design for the country-reported view: `docs/COUNTRY-DATA-TRACKER-DESIGN.md`;
+- shipment checks against every UNICEF report:
+  `reports/shipments-reconciliation-all-reports.md`.
+
+Rules that came out of the work so far:
+
+- **Never estimate a blank.** Use only reported figures, so incomplete returns
+  give minimums. Never interpolate, borrow other countries' ratios or carry
+  figures forward.
+- **Shipments.** Every line in a UNICEF report counts, including planned ones,
+  and a planned shipment counts as arriving in its planned month. The latest
+  report wins.
+- **Privacy.** Returned workbooks and the importer's output never go in this
+  public repo. They live in a private Google Drive folder.
+- **Shared sheets.** Don't edit the shared Ghana sheet, or any sheet already
+  sent to a country.
+
+### Status
+
 Done: Ghana workbook shared (Google Sheet, 15 Dec 2026); payment agreed at
 $600 per complete workbook; every country's shipments checked against all
 seven UNICEF reports (`reports/shipments-reconciliation-all-reports.md`);
