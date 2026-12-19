@@ -73,11 +73,14 @@ for c in countries:
     for field in REQUIRED_COUNTRY_FIELDS:
         if field not in c:
             fail(f"{n}: missing field '{field}'")
-    # demographic sanity: births are defined as under-5 / 5
+    # demographic sanity: births are UN WPP figures (via OWID), not derived from
+    # the under-5 population. Five years of births normally exceed the under-5
+    # population a little (child deaths, growing cohorts): about 1.0-1.2x in 2023.
     u5, births = c.get("populationUnderFive"), c.get("birthsPerYear")
     if isinstance(u5, (int, float)) and isinstance(births, (int, float)) and u5:
-        if abs(births - u5 / 5) / (u5 / 5) > 0.02:
-            notes.append(f"{n}: births/year not ~under-5/5 (got {births}, ~{round(u5/5)})")
+        ratio = 5 * births / u5
+        if not 0.9 <= ratio <= 1.35:
+            notes.append(f"{n}: 5 x births / under-5 = {ratio:.2f}, outside 0.9-1.35; check the demographics")
 
 # --- shipments ---
 for i, s in enumerate(shipments):

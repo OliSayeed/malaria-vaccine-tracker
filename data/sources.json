@@ -53,8 +53,8 @@
       "note": "Over a period of a year, using the R21 efficacy at one year and the national annual death rate"
     },
     "AS1": {
-      "header": "Births per year",
-      "note": "For simplicity, calculated by dividing the current under-five population by five"
+      "header": "Births per year (2023)",
+      "note": "2023 UN data, World Population Prospects (2024), via Our World in Data:\n\nhttps://ourworldindata.org/grapher/births-and-deaths-projected-to-2100"
     },
     "AR35": {
       "header": "Cost to save one life, R21",

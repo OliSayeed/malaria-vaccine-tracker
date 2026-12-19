@@ -115,7 +115,15 @@ Running the collection:
   copied from UNICEF's tables and read oddly once the month has passed. Decide
   how to label or display them.
 - [ ] **Demographics refresh** (`docs/DATA-UPDATE-RUNBOOK.md` §B): under-5
-  population and births are still UN WPP 2024 figures for 2023.
+  population and births are still UN WPP 2024 figures for 2023, against 2025
+  burden. OWID has no estimates past 2023 until WPP's next revision (OWID
+  lists July 2027); newer years would mean switching to WPP projections.
+  Births became actual WPP births (via OWID) on 19 Dec 2026, replacing
+  under-5 ÷ 5: about 10% more births, so annual vaccination needs rise by
+  about 10%. Impact figures are unaffected.
+- [ ] **Togo under-5 population.** The tracker's 1,342,219 matches the UN's
+  WPP 2024 data package, but OWID shows 1,134,787 for 2023. Every other
+  country agrees. Find out which is right.
 - [ ] **Year-specific burden (low priority).** Impact uses one year's
   incidence (2025 cases and deaths per person at risk) for every month of
   protection since 2019. Annex 3G has every year from 2000, so each month could
