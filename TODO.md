@@ -114,9 +114,6 @@ Running the collection:
   arriving in its planned month. The labels (`Forecast`, `Purchased`) are
   copied from UNICEF's tables and read oddly once the month has passed. Decide
   how to label or display them.
-- [ ] **Merge branch `claude/blissful-feynman-pw7hle` into `main`** so the site
-  shows the August 2026 shipments, the shipment fixes, the RTS,S price and the
-  World Malaria Report 2026 burden data.
 - [ ] **Demographics refresh** (`docs/DATA-UPDATE-RUNBOOK.md` §B): under-5
   population and births are still UN WPP 2024 figures for 2023.
 - [ ] **Year-specific burden (low priority).** Impact uses one year's
