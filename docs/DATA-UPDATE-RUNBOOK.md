@@ -94,16 +94,27 @@ This is the artefact that makes next year's refresh fast.
 ## B. Demographics refresh (under-5 population & births)
 
 `populationUnderFive` and `birthsPerYear` come from **UN World Population
-Prospects** (via Our World in Data's "Under 5 years" population table), *not*
-from the WMR. `birthsPerYear` is currently approximated as
-`populationUnderFive / 5`.
+Prospects** (via Our World in Data), *not* from the WMR:
+
+- `populationUnderFive`: OWID's population table, age group "Under 5 years"
+  (WPP estimates, 1 July).
+- `birthsPerYear`: OWID's births series (WPP estimates), fetched with
+  `python3 scripts/fetch-owid-births.py YEAR --apply`. Until December 2026 this
+  field was approximated as `populationUnderFive / 5`, which understated births
+  by a median of about 8% (child deaths and growing cohorts mean five years of
+  births exceed the under-5 population). Keep both fields on the same year.
 
 These should be refreshed from the WPP revision that **matches the WMR burden
 year**, so demographics and burden line up.
 
-**Status:** as of the WMR 2025 refresh this is the one outstanding loose end —
-burden is on 2024 but demographics are still on 2023, so the tool is
-mixed-vintage.
+**Status:** burden is on 2025 (WMR 2026) but demographics are on 2023, so the
+tool is mixed-vintage. As of December 2026 OWID still carries WPP 2024, whose
+estimates stop at 2023 (its next update is due July 2027).
+
+**Togo's under-5 figure.** The tracker has 1,342,219, which matches the UN's own
+WPP 2024 data package (`PPgp/wpp2024`), but OWID shows 1,134,787 for 2023. The
+two sources agree to within one person for every other country. Unresolved;
+check it at the next refresh.
 
 **Source note / gotcha:** OWID (the cited source) only carries WPP through 2023,
 because **2023 is WPP 2024's last *estimate* year — 2024 is a projection.** The
@@ -116,8 +127,8 @@ GitHub data package and sums single ages 0–4); `python3 scripts/fetch-wpp-unde
 When you apply it, the full edit set is:
 
 1. `data/countries.json` — for all 45 countries, update **`populationUnderFive`**
-   to the new year's figure and **`birthsPerYear`** (currently defined as
-   `populationUnderFive / 5`).
+   and **`birthsPerYear`** to the new year's figures (`fetch-owid-births.py`
+   for births; for a projection year, take births from WPP's medium variant).
 2. `engine.js` — bump **`DEMOGRAPHIC_BASE_YEAR`** (currently `2023`) and
    re-check `DEMOGRAPHIC_MAX_YEAR` and the projection maths around it.
 3. `index.html` — update the **"2023 baseline demographics"** wording in all
@@ -125,8 +136,9 @@ When you apply it, the full edit set is:
    coverage note) and the "UN World Population Prospects (20XX)" citation line.
 4. `data/sources.json` — bump the under-5/births provenance notes to the new
    year.
-5. Re-run `scripts/validate-data.py` (the births≈under-5/5 check guards the
-   relationship) and regenerate the snapshot.
+5. Re-run `scripts/validate-data.py` (it flags any country where five years of
+   births fall outside 0.9–1.35× the under-5 population) and regenerate the
+   snapshot.
 
 ---
 
