@@ -13,6 +13,15 @@ reachable; the GitHub-hosted package is.)
 
 Under-five = sum of single ages 0–4 (popM + popF), reported in thousands.
 
+Timing: the package's single-age tables give population at 31 December of
+each year, not 1 July, the date WPP's headline figures (and OWID) use. So the
+figure for 1 July of YEAR is the average of the 31 December figures for YEAR-1
+and YEAR. Checked against OWID for 2023: within 2 people for 44 countries.
+
+Togo: the UN revised Togo alone on 19 January 2026 (an interim update to WPP
+2024). The package doesn't have it, so its Togo figure is the original release
+and is not used; take Togo from OWID or the UN's own downloads instead.
+
 Requires: pip install pyreadr
 Usage:
     python3 scripts/fetch-wpp-under5.py [YEAR]   # default 2024
@@ -28,7 +37,11 @@ import sys
 import tempfile
 import urllib.request
 
-RDA_URL = "https://raw.githubusercontent.com/PPgp/wpp2024/master/data/popprojAge1dt.rda"
+BASE_URL = "https://raw.githubusercontent.com/PPgp/wpp2024/master/data/"
+ESTIMATES = "popAge1dt"        # estimates, to 31 Dec 2023
+PROJECTIONS = "popprojAge1dt"  # medium variant, from 31 Dec 2024
+LAST_ESTIMATE_YEAR = 2023
+REVISED_SINCE_RELEASE = {"Togo"}  # UN interim update, 19 Jan 2026; not in the package
 
 # Tracker country name -> UN M49 numeric code.
 M49 = {
@@ -59,20 +72,28 @@ def main():
     if "--json" in args:
         out_path = args[args.index("--json") + 1]
 
-    with tempfile.NamedTemporaryFile(suffix=".rda", delete=False) as tmp:
-        urllib.request.urlretrieve(RDA_URL, tmp.name)
-        df = pyreadr.read_r(tmp.name)["popprojAge1dt"]
-    os.unlink(tmp.name)
+    def year_end_under5(table, yr):
+        """Under-five population at 31 December of yr, by country code."""
+        with tempfile.NamedTemporaryFile(suffix=".rda", delete=False) as tmp:
+            urllib.request.urlretrieve(BASE_URL + table + ".rda", tmp.name)
+            df = pyreadr.read_r(tmp.name)[table]
+        os.unlink(tmp.name)
+        # Year may be stored as a string or an integer; population is in thousands.
+        sub = df[(df["year"].astype(int) == yr) & (df["age"] <= 4)].copy()
+        sub["p"] = (sub["popM"] + sub["popF"]) * 1000.0
+        return {int(k): v for k, v in sub.groupby("country_code")["p"].sum().items()}
 
-    # NB: in this dataset `year` is stored as a string and population is in thousands.
-    sub = df[(df["year"] == str(year)) & (df["age"] <= 4)].copy()
-    sub["p"] = (sub["popM"] + sub["popF"]) * 1000.0
-    by_code = {int(k): int(round(v)) for k, v in sub.groupby("country_code")["p"].sum().items()}
+    yr = int(year)
+    table_for = lambda y: ESTIMATES if y <= LAST_ESTIMATE_YEAR else PROJECTIONS
+    start, end = year_end_under5(table_for(yr - 1), yr - 1), year_end_under5(table_for(yr), yr)
+    by_code = {k: int(round((start[k] + end[k]) / 2)) for k in end if k in start}
 
     result = {}
-    print(f"Under-five population, {year} (WPP 2024 medium variant):")
+    print(f"Under-five population, 1 July {year} (WPP 2024; medium variant after {LAST_ESTIMATE_YEAR}):")
     for name, code in M49.items():
-        if code in by_code:
+        if name in REVISED_SINCE_RELEASE:
+            print(f"  {name:<26}{'skipped: revised by the UN since this package':>13}")
+        elif code in by_code:
             result[name] = by_code[code]
             print(f"  {name:<26}{by_code[code]:>13,}")
         else:

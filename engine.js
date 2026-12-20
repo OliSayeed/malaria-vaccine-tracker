@@ -554,6 +554,118 @@ const VaccineEngine = (function() {
     return result;
   }
 
+  // ===== Country-reported data: impact from monthly dose counts =====
+  //
+  // The country-reported view (docs/COUNTRY-DATA-TRACKER-DESIGN.md §1) replaces
+  // the shipment model's assumptions with what the country reported. Children
+  // reaching dose 3 in month m form a cohort, protected from the middle of m
+  // along the same efficacy curves and burden rates as the shipment model.
+  //
+  // Splitting each cohort into 4-dose and 3-dose children uses dose-4 counts
+  // `dose3to4` months later (12 in config), pooled over a window of months
+  // around m to smooth out timing noise. Only reported pairs are used. If a
+  // cohort's dose 4 isn't due yet, or wasn't reported, its children count as
+  // 3-dose children (the less protective curve), so the result is a minimum.
+  //
+  // Blank figures are never estimated: a month with dose 3 blank adds nothing.
+  // `series` is the per-country object from country-data/build_series.py:
+  //   { figuresTo: 'YYYY-MM', vaccines: { R21: { months: [{ month, dose3, dose4, ... }] } } }
+
+  function monthKey(month) {
+    return parseInt(month.slice(0, 4), 10) * 12 + parseInt(month.slice(5, 7), 10) - 1;
+  }
+
+  // Time-integral of efficacy from 0 to `years` after dose 3, in efficacy-years.
+  function integrateEfficacy(vaccine, years, doses) {
+    if (years <= 0) return 0;
+    const steps = Math.max(12, Math.ceil(years * 52));  // about weekly
+    const dt = years / steps;
+    let sum = 0;
+    for (let i = 0; i <= steps; i++) {
+      const w = (i === 0 || i === steps) ? 0.5 : 1;
+      sum += w * getEfficacy(vaccine, i * dt, doses);
+    }
+    return sum * dt;
+  }
+
+  function calculateCohortImpact(countryName, series, now = new Date(), options = {}) {
+    const country = countries[countryName];
+    const none = (reason) => ({ available: false, reason, casesAverted: 0, livesSaved: 0 });
+    if (!country) return none(`Unknown country: ${countryName}`);
+    if (!series || !series.vaccines) return none('No monthly figures');
+
+    const window = options.ratioWindowMonths ?? 2;  // ± months pooled for the dose-4 share
+    const lag = (config.doseTimingMonths && config.doseTimingMonths.dose3to4) || 12;
+    const casesRate = getCasesPerMillion(country) / 1e6;
+    const deathsRate = getDeathsPerMillion(country) / 1e6;
+
+    let cases = 0, lives = 0, children3 = 0, children4 = 0;
+    let anyDose3 = false, isMinimum = false, firstStart = null;
+    const byVaccine = {};
+
+    for (const [vaccine, v] of Object.entries(series.vaccines)) {
+      const rows = new Map((v.months || []).map(r => [monthKey(r.month), r]));
+      const months = [...rows.keys()].sort((a, b) => a - b);
+      if (!months.length) continue;
+      const last = series.figuresTo ? monthKey(series.figuresTo) : months[months.length - 1];
+      const reported = (k, f) => rows.has(k) && rows.get(k)[f] !== null && rows.get(k)[f] !== undefined;
+
+      // Share of a cohort that went on to dose 4, from reported pairs only.
+      const dose4Share = (m) => {
+        let s3 = 0, s4 = 0;
+        for (let j = m - window; j <= m + window; j++) {
+          if (j + lag > last || !reported(j, 'dose3') || !reported(j + lag, 'dose4')) continue;
+          s3 += rows.get(j).dose3;
+          s4 += rows.get(j + lag).dose4;
+        }
+        return s3 > 0 ? Math.min(1, s4 / s3) : 0;
+      };
+
+      let vCases = 0, vLives = 0, v3 = 0, v4 = 0;
+      for (const m of months) {
+        if (m > last) break;
+        const r = rows.get(m);
+        if (!reported(m, 'dose3')) { isMinimum = true; continue; }
+        if (m + lag <= last && !reported(m + lag, 'dose4')) isMinimum = true;
+        anyDose3 = true;
+        if (!r.dose3) continue;
+        const start = new Date(Date.UTC(Math.floor(m / 12), m % 12, 15));
+        if (start >= now) continue;
+        if (!firstStart || start < firstStart) firstStart = start;
+        const years = yearsBetween(start, now);
+        const share4 = dose4Share(m);
+        const n4 = r.dose3 * share4;
+        const n3 = r.dose3 - n4;
+        const protectionYears = n4 * integrateEfficacy(vaccine, years, 4) + n3 * integrateEfficacy(vaccine, years, 3);
+        vCases += protectionYears * casesRate;
+        vLives += protectionYears * deathsRate;
+        v3 += r.dose3;
+        v4 += n4;
+      }
+      byVaccine[vaccine] = { casesAverted: vCases, livesSaved: vLives, childrenWithDose3: v3, childrenWithDose4: v4 };
+      cases += vCases; lives += vLives; children3 += v3; children4 += v4;
+    }
+
+    if (!anyDose3) return none('No dose 3 figures reported');
+
+    // Same sanity cap as the shipment model: no more than the country's burden.
+    const yearsElapsed = firstStart ? yearsBetween(firstStart, now) : 0;
+    cases = Math.min(cases, (country.malariaCasesPerYear || 0) * yearsElapsed);
+    lives = Math.min(lives, (country.malariaDeathsPerYear || 0) * yearsElapsed);
+
+    return {
+      available: true,
+      casesAverted: cases,
+      livesSaved: lives,
+      childrenWithDose3: children3,
+      childrenWithDose4: children4,
+      isMinimum,
+      figuresTo: series.figuresTo || null,
+      asOf: now.toISOString().slice(0, 10),
+      byVaccine
+    };
+  }
+
   // ===== Aggregations =====
 
   // Get totals for Africa or a specific country
@@ -1276,6 +1388,7 @@ const VaccineEngine = (function() {
     getEfficacy,
     getEfficacy3Dose,
     calculateShipmentImpact,
+    calculateCohortImpact,
     seriesAdmin,
     seriesDelivered,
     seriesChildren,

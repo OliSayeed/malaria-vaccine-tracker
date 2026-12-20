@@ -111,16 +111,23 @@ year**, so demographics and burden line up.
 tool is mixed-vintage. As of December 2026 OWID still carries WPP 2024, whose
 estimates stop at 2023 (its next update is due July 2027).
 
-**Togo's under-5 figure.** The tracker has 1,342,219, which matches the UN's own
-WPP 2024 data package (`PPgp/wpp2024`), but OWID shows 1,134,787 for 2023. The
-two sources agree to within one person for every other country. Unresolved;
-check it at the next refresh.
+**Togo uses the UN's January 2026 revision.** On 19 January 2026 the UN
+Population Division issued an interim update to WPP 2024 for Togo alone,
+revising its population down (2023 total about 8.2 million, against 9.4
+million in the July 2024 release). OWID applies it, so OWID's Togo figures
+(under-5 1,134,787 and births 268,455 for 2023) are the revised ones. The
+`PPgp/wpp2024` R package is not updated and still carries the original
+figures, so don't take Togo from it. The tracker switched to the revised
+under-5 figure on 20 December 2026; before that it held the original release's
+1,342,219. WMR 2026's population at risk for Togo (9.7 million) follows the original
+release, so it now exceeds the revised total population. Impact uses cases
+and deaths per person at risk, both from the WMR, so it isn't affected.
 
 **Source note / gotcha:** OWID (the cited source) only carries WPP through 2023,
 because **2023 is WPP 2024's last *estimate* year — 2024 is a projection.** The
 matching 2024 under-five figure is the WPP 2024 *medium-variant projection*. Use
-`scripts/fetch-wpp-under5.py` (pulls `popprojAge1dt` from the `PPgp/wpp2024`
-GitHub data package and sums single ages 0–4); `python3 scripts/fetch-wpp-under5.py
+`scripts/fetch-wpp-under5.py` (pulls the single-age tables from the
+`PPgp/wpp2024` GitHub data package, sums ages 0–4 and converts to 1 July); `python3 scripts/fetch-wpp-under5.py
 2024 --json out.json` writes the per-country figures. Re-cite the source as "WPP
 2024 (medium variant), 2024" rather than OWID.
 

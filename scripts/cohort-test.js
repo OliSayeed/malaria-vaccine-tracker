@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+/**
+ * Tests for Engine.calculateCohortImpact (impact from country-reported monthly
+ * dose counts), on synthetic series. No real country returns are used.
+ *
+ *   node scripts/cohort-test.js
+ *
+ * Hand-checkable cases first, then a fixed synthetic series whose result is
+ * locked in (GOLDEN): if that changes, the cohort model's behaviour changed.
+ */
+const { loadEngine } = require("./lib/load-engine");
+
+const YEAR_MS = 365.25 * 24 * 3600 * 1000;
+let failures = 0;
+
+function check(name, ok, detail = "") {
+  console.log(`${ok ? "ok  " : "FAIL"} ${name}${detail ? ` (${detail})` : ""}`);
+  if (!ok) failures++;
+}
+const close = (a, b, rel = 1e-6) => Math.abs(a - b) <= rel * Math.max(1, Math.abs(b));
+
+function months(from, n) {
+  const out = [];
+  let [y, m] = from.split("-").map(Number);
+  for (let i = 0; i < n; i++) {
+    out.push(`${y}-${String(m).padStart(2, "0")}`);
+    m++; if (m > 12) { m = 1; y++; }
+  }
+  return out;
+}
+
+// A series with every month reported as zero, then specific values set.
+function series(start, n, set = {}, figuresTo = null) {
+  const rows = months(start, n).map(month => ({ month, dose1: 0, dose2: 0, dose3: 0, dose4: 0, ...(set[month] || {}) }));
+  return { figuresTo: figuresTo || rows[rows.length - 1].month, vaccines: { R21: { months: rows } } };
+}
+
+(async () => {
+  const E = await loadEngine();
+  const c = E.countries["Ghana"];
+  const casesRate = c.malariaCasesPerYear / c.populationAtRisk;
+  const deathsRate = c.malariaDeathsPerYear / c.populationAtRisk;
+  const r21Initial = E.config.efficacy.R21.points[0].efficacy;
+
+  // 1. One cohort, exactly one year of protection: efficacy is flat in year one.
+  const start = Date.UTC(2024, 0, 15);
+  const oneYear = new Date(start + YEAR_MS);
+  const s1 = series("2024-01", 12, { "2024-01": { dose3: 1000 } });
+  const r1 = E.calculateCohortImpact("Ghana", s1, oneYear);
+  check("one cohort, one year: cases = children x initial efficacy x rate",
+    close(r1.casesAverted, 1000 * r21Initial * casesRate), `${r1.casesAverted.toFixed(3)}`);
+  check("one cohort, one year: lives likewise", close(r1.livesSaved, 1000 * r21Initial * deathsRate));
+  check("complete series is not a minimum", r1.available && r1.isMinimum === false);
+
+  // 2. Dose 4 reported 12 months later raises later impact, never lowers it.
+  const later = new Date(start + 3 * YEAR_MS);
+  const no4 = series("2024-01", 36, { "2024-01": { dose3: 1000 } });
+  const with4 = series("2024-01", 36, { "2024-01": { dose3: 1000 }, "2025-01": { dose4: 800 } });
+  const a = E.calculateCohortImpact("Ghana", no4, later), b = E.calculateCohortImpact("Ghana", with4, later);
+  check("dose 4 counts raise impact after year one", b.casesAverted > a.casesAverted,
+    `${a.casesAverted.toFixed(1)} -> ${b.casesAverted.toFixed(1)}`);
+  check("dose-4 share taken from reported pairs", close(b.childrenWithDose4, 800));
+  const capped = series("2024-01", 36, { "2024-01": { dose3: 1000 }, "2025-01": { dose4: 5000 } });
+  check("dose-4 share capped at 100%", close(E.calculateCohortImpact("Ghana", capped, later).childrenWithDose4, 1000));
+
+  // 3. Blanks are never estimated.
+  const gap = series("2024-01", 12, { "2024-01": { dose3: 1000 }, "2024-02": { dose3: null } });
+  const rg = E.calculateCohortImpact("Ghana", gap, oneYear);
+  check("a blank dose-3 month adds nothing", close(rg.casesAverted, r1.casesAverted));
+  check("a blank dose-3 month marks the result as a minimum", rg.isMinimum === true);
+  const gap4 = series("2024-01", 36, { "2024-01": { dose3: 1000 }, "2025-01": { dose4: null } });
+  const r4 = E.calculateCohortImpact("Ghana", gap4, later);
+  check("blank dose 4 counts as 3-dose children (minimum)",
+    close(r4.casesAverted, a.casesAverted) && r4.isMinimum === true);
+
+  // 4. Dose 4 not yet due: 3-dose curve, and not a minimum.
+  const notDue = series("2024-01", 6, { "2024-01": { dose3: 1000 } });
+  check("dose 4 not yet due is not flagged as missing", E.calculateCohortImpact("Ghana", notDue, later).isMinimum === false);
+
+  // 5. Months after figuresTo aren't counted, but earlier cohorts stay protected.
+  const cut = series("2024-01", 12, { "2024-01": { dose3: 1000 }, "2024-06": { dose3: 500 } }, "2024-03");
+  const rc = E.calculateCohortImpact("Ghana", cut, oneYear);
+  check("doses after figuresTo not counted", close(rc.casesAverted, r1.casesAverted) && rc.childrenWithDose3 === 1000);
+
+  // 6. Nothing to work with.
+  check("no dose 3 column: no impact figure",
+    E.calculateCohortImpact("Ghana", series("2024-01", 6, Object.fromEntries(months("2024-01", 6).map(m => [m, { dose3: null }]))), oneYear).available === false);
+  check("unknown country: no impact figure", E.calculateCohortImpact("Atlantis", s1, oneYear).available === false);
+  check("cohorts after `now` add nothing",
+    E.calculateCohortImpact("Ghana", series("2024-01", 12, { "2024-06": { dose3: 1000 } }), new Date(Date.UTC(2024, 2, 1))).casesAverted === 0);
+
+  // 7. Regression lock: three years of steady roll-out with typical drop-off.
+  const set = {};
+  months("2024-01", 36).forEach((m, i) => {
+    const d1 = 20000 + 500 * i;
+    set[m] = { dose1: d1, dose2: Math.round(d1 * 0.9), dose3: Math.round(d1 * 0.8), dose4: i >= 12 ? Math.round(d1 * 0.5) : 0 };
+  });
+  const g = E.calculateCohortImpact("Ghana", series("2024-01", 36, set), new Date(Date.UTC(2027, 0, 1)));
+  const GOLDEN = { casesAverted: 153157, livesSaved: 244 };
+  const got = { casesAverted: Math.round(g.casesAverted), livesSaved: Math.round(g.livesSaved) };
+  check("synthetic three-year series matches the locked result",
+    got.casesAverted === GOLDEN.casesAverted && got.livesSaved === GOLDEN.livesSaved, JSON.stringify(got));
+
+  console.log(failures ? `\n${failures} test(s) failed.` : "\nAll cohort tests passed.");
+  process.exit(failures ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

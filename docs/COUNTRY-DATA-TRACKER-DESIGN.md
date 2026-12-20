@@ -1,6 +1,7 @@
 # Country-reported tracker: design
 
-**Status:** draft, 18 December 2026. Nothing here is built yet. The rules for
+**Status:** draft, 18 December 2026. Steps 3–5 of the build plan (§5) were
+built on synthetic data on 20 December 2026; the display isn't built yet. The rules for
 incomplete data (§2) are a starting point, to be revised once the first
 workbooks are back and we can see what people actually send.
 
@@ -129,7 +130,7 @@ How each publication answer maps:
 | Answer in the workbook | Public site | Private page |
 |---|---|---|
 | Publish, credited to the national programme | Full per-country figures, credited | Everything |
-| Publish only as part of totals across several countries | Only inside multi-country totals, with no per-country figures | Everything |
+| Publish only as part of totals across several countries | Only inside multi-country totals, with no per-country figures. The country is named among those in the total. | Everything |
 | Do not publish | Nothing | Everything |
 | Blank or unclear | Nothing until confirmed | Everything |
 
@@ -179,6 +180,28 @@ and the no-hosted-page option may be enough.
 
 Steps 3–5 can be built and tested on synthetic workbooks before real ones
 arrive. Steps 6–7 are better left until we know what the data looks like.
+
+**Built (20 December 2026):** step 3 is `country-data/build_series.py`, step 4
+is `calculateCohortImpact` in `engine.js` (tests: `scripts/cohort-test.js`),
+and step 5 is `country-data/publish.js`. `country-data/test_pipeline.py` runs
+all three on synthetic returns. Choices made while building, to revisit once
+real returns are in:
+
+- A dose-3 cohort's protection starts in the middle of its month.
+- Each cohort's dose-4 share pools reported pairs over ±2 months (dose 3 in
+  month *j*, dose 4 in *j* + 12). A cohort whose dose 4 isn't due yet, or
+  wasn't reported, counts as 3-dose children.
+- Completion rates compare dose *k* given up to the last reported month with
+  dose 1 given up to the scheduled gap before it (2 months for dose 3, 14 for
+  dose 4). They're left out wherever a figure they use is blank, since a
+  ratio of two minimums could be too high or too low.
+- **Decided (20 Dec 2026):** the public total names the countries it
+  includes, "totals only" ones among them, but never shows their individual
+  figures. The covering emails say so.
+- Free text (notes, context answers, data sources) is never published: it
+  could hold names, and it hasn't been cleared.
+- The multi-country total's impact is computed as of the publish date, so
+  it's regenerated whenever the file is.
 
 ## Open questions
 

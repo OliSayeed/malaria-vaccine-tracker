@@ -279,7 +279,7 @@ def main(argv):
                           "clarificationQuestions": probs.questions}
         out = OUT / f"{T.slug(country)}.json"
         out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
-        print(f"\nwrote {out.relative_to(ROOT)}")
+        print(f"\nwrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
     return 0
 
 

@@ -27,6 +27,24 @@ The shipment-based model stays as the systematic baseline.
   given exceeding doses received, and a stock figure that doesn't match
   received − given − discarded. Use `--check-only` to see the questions
   without writing JSON.
+- **After importing**, two more steps turn returns into what the site uses:
+  - `build_series.py` turns each imported return into a monthly series
+    (`<country>.series.json`, beside the importer's output). Blanks stay null
+    and are never estimated; totals are marked as minimums where anything is
+    missing; it lists every figure not reported and works out the
+    completeness badge ("82% of dose-months reported, figures to 2026-10").
+    Completion rates are lag-adjusted, and shown only when every figure they
+    use was reported.
+  - `publish.js` (Node) writes `data/country-reported.json`, the only
+    country-reported file that may be committed. Credited countries appear
+    individually with their impact (from the engine's
+    `calculateCohortImpact`). "Totals only" countries appear only in the
+    multi-country total, and only once there are at least two of them.
+    "Do not publish" and unanswered countries appear nowhere. No personal
+    details or free text are copied, and the script refuses to write if a
+    respondent's name, job title or email turns up in the output.
+  - `test_pipeline.py` runs the whole chain on synthetic workbooks in a
+    temporary folder, and checks these rules.
 - The clarification questions are **not a condition of payment**. Someone who
   fills in the workbook has done what we asked. Zach raises any questions
   worth asking informally, alongside setting up payment. The questions print

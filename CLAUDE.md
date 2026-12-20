@@ -8,6 +8,7 @@ Keep it up to date as work is done or decided.
 - This repo, and the GitHub Pages site served from it, are public. Never
   commit personal details (names, email addresses), survey returns, or data a
   country hasn't cleared for publication.
-- After changing data or model code, run `python3 scripts/validate-data.py`
-  and `node scripts/snapshot-test.js`. Use `--update` on the snapshot only for
+- After changing data or model code, run `python3 scripts/validate-data.py`,
+  `node scripts/snapshot-test.js` and `node scripts/cohort-test.js`. After
+  changing anything in `country-data/`, run `python3 country-data/test_pipeline.py`. Use `--update` on the snapshot only for
   intended changes, and say why in the commit.
