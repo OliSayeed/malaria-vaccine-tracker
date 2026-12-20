@@ -130,7 +130,7 @@ How each publication answer maps:
 | Answer in the workbook | Public site | Private page |
 |---|---|---|
 | Publish, credited to the national programme | Full per-country figures, credited | Everything |
-| Publish only as part of totals across several countries | Only inside multi-country totals, with no per-country figures | Everything |
+| Publish only as part of totals across several countries | Only inside multi-country totals, with no per-country figures. The country is named among those in the total. | Everything |
 | Do not publish | Nothing | Everything |
 | Blank or unclear | Nothing until confirmed | Everything |
 
@@ -195,8 +195,9 @@ real returns are in:
   dose 1 given up to the scheduled gap before it (2 months for dose 3, 14 for
   dose 4). They're left out wherever a figure they use is blank, since a
   ratio of two minimums could be too high or too low.
-- The public total names the countries it includes, "totals only" ones
-  among them (but never their individual figures).
+- **Decided (20 Dec 2026):** the public total names the countries it
+  includes, "totals only" ones among them, but never shows their individual
+  figures. The covering emails say so.
 - Free text (notes, context answers, data sources) is never published: it
   could hold names, and it hasn't been cleared.
 - The multi-country total's impact is computed as of the publish date, so

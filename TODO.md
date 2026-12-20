@@ -80,6 +80,8 @@ Before the other 11 workbooks go out:
   for a complete workbook, the two-week turnaround once someone is
   identified, and a definition of complete (e.g. all About and Context
   answers, and doses given for every month up to the latest available).
+  Explain the publication options: "totals only" means the country is named
+  among those in a multi-country total, but its own figures are never shown.
   Angola's explains why its workbook has no shipment rows.
 - [ ] **Create the Google Sheets** for each country (Claude can upload them to
   Drive). Send the `_FR`/`_PT` versions where they exist. Share each with named people,
