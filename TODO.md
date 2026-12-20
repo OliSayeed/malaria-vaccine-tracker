@@ -121,9 +121,6 @@ Running the collection:
   Births became actual WPP births (via OWID) on 19 Dec 2026, replacing
   under-5 ÷ 5: about 10% more births, so annual vaccination needs rise by
   about 10%. Impact figures are unaffected.
-- [ ] **Togo under-5 population.** The tracker's 1,342,219 matches the UN's
-  WPP 2024 data package, but OWID shows 1,134,787 for 2023. Every other
-  country agrees. Find out which is right.
 - [ ] **Year-specific burden (low priority).** Impact uses one year's
   incidence (2025 cases and deaths per person at risk) for every month of
   protection since 2019. Annex 3G has every year from 2000, so each month could
@@ -192,4 +189,5 @@ Running the collection:
   which changed from 4-H to 3-G in 2026.
 - **UN World Population Prospects via OWID:** OWID lists its next update for
   July 2027. If that brings estimates past 2023, refresh under-5 population
-  and births together (runbook §B), and recheck Togo.
+  and births together (runbook §B). Togo comes from the UN's January 2026
+  interim revision (OWID has it, the `PPgp/wpp2024` package doesn't).
