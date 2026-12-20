@@ -103,8 +103,9 @@ Running the collection:
 - [ ] **Country-reported view.** Design drafted in
   `docs/COUNTRY-DATA-TRACKER-DESIGN.md`. Incomplete returns: reported figures
   only, blanks never estimated, so figures are minimums. The series builder,
-  the engine function and the publication filter can be built on synthetic
-  data now; the display waits for real returns. Choose how to host the
+  engine function and publication filter were built and tested on synthetic
+  data on 20 Dec 2026 (design doc §5 lists the choices made). The display
+  waits for real returns. Choose how to host the
   private page once we know how many countries need it.
 
 ## Shipments tracker
