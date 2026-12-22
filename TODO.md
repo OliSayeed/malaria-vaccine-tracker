@@ -137,28 +137,10 @@ Running the collection:
   already read a per-year table (`demographics` in `countries.json`), but none
   is loaded. Filling it from UN WPP yearly estimates and projections would let
   the coverage denominator grow (about 3% a year) over the rollout.
-- [ ] **PMI funding figures.** `pmiFunding` holds 2023 figures from the April
-  2024 PMI annual report. Researched 22 Dec 2026: no newer per-country PMI
-  allocations found. ForeignAssistance.gov has actual spending by country
-  (`https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_complete.csv`,
-  3.75 GB, dated 2 Sep 2026): US Sector "Malaria", disbursements by fiscal
-  year. Exclude "Working Capital Fund" deposits ($211M in FY2024, $283M in
-  FY2025), which are USAID paying itself. Without them, worldwide: $757M
-  FY2023, $693M FY2024, $455M FY2025, $385M for October 2025 to June 2026
-  (FY2026 is incomplete). Decide whether to switch to
-  this source and which year to show; it measures spending, not the planned
-  budgets now shown, so relabel the field if so.
-- [ ] **Gavi eligibility groups.** Checked 22 Dec 2026 against Gavi's 2026
-  list (https://www.gavi.org/partner-countries/programmatic-policies/eligibility-policy).
-  The phases still apply under Gavi 6.0. Three countries need changing, all to
-  "Preparatory transition": Angola (now Fully self-financing), Guinea (now
-  Initial self-financing) and Kenya (now Accelerated transition). The rest
-  match.
-- [ ] **Gavi co-financing text** (About panel, `data/sources.json`, and
-  `drafts/gavi6-cost-model-draft.js`). For malaria vaccines in preparatory
-  transition, the $0.20 per dose rises 30% a year, not 15%, capped at 80%
-  (Gavi 6.0 funding guidelines). Accelerated transition doesn't start at a flat
-  35%: it rises from the country's existing share to 100% over eight years.
+- [ ] **US malaria spending: move to FY2026.** Since 22 Dec 2026 `pmiFunding`
+  shows actual US spending in fiscal 2025 (ForeignAssistance.gov), a heavily
+  disrupted year, in place of PMI's 2023 figures. The latest release only runs
+  to June 2026. Refresh once all of FY2026 is published (runbook §B2).
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
   limits support to up to 70% of moderate- and high-transmission areas. The
   engine's `gavi` mode uses it, but the site doesn't offer that mode.
@@ -202,6 +184,8 @@ Running the collection:
 
 ## Recurring
 
+- **Gavi groups:** each January, check `gaviGroup` against Gavi's list for the
+  year (runbook §B2). Last checked 22 Dec 2026, against the 2026 list.
 - **UNICEF shipment reports:** whenever a new one appears
   (`docs/DATA-UPDATE-RUNBOOK.md` §C). Bump `lastUpdated` in
   `data/config.json`, which drives the site's "shipment data current as of"

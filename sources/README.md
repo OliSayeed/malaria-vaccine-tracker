@@ -27,6 +27,14 @@ The shipment reports behind `data/shipments.json`, checked line by line in
 - `Gavi-shipments-2024.pdf`
 - `Gavi-shipments-2023.pdf`
 
+## US malaria spending (ForeignAssistance.gov)
+
+- `us-malaria-disbursements.csv`: US malaria disbursements by country and US
+  fiscal year, from the release of 2 September 2026. Source for `pmiFunding`,
+  which shows 2025. Fiscal 2026 is incomplete (to June). Made by
+  `scripts/fetch-us-malaria-funding.py`; the full file is about 4 GB, so it
+  isn't kept here.
+
 ## Other
 
 - `Malaria vaccine impact by country.xlsx`: the original working spreadsheet

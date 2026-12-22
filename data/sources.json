@@ -2,11 +2,11 @@
   "Countries": {
     "H1": {
       "header": "Gavi income group",
-      "note": "From here: \n\nhttps://www.gavi.org/types-support/sustainability/eligibility"
+      "note": "Gavi eligibility phases for 2026:\n\nhttps://www.gavi.org/partner-countries/programmatic-policies/eligibility-policy"
     },
     "I1": {
-      "header": "PMI funding, USD (2023)",
-      "note": "PMI annual report, April 2024:\n\nhttps://stacks.cdc.gov/view/cdc/154755"
+      "header": "US malaria spending, USD (US fiscal year 2025)",
+      "note": "The pmiFunding field. Disbursements in the US sector \"Malaria\", October 2024 to September 2025, from the ForeignAssistance.gov release of 2 September 2026. Excludes deposits into USAID's Working Capital Fund (USAID paying itself), regional and worldwide programs, and US contributions to the Global Fund. Until December 2026 this field held 2023 figures from the PMI annual report of April 2024, so the two aren't directly comparable.\n\nhttps://foreignassistance.gov/data\n\nBy country and year: sources/us-malaria-disbursements.csv"
     },
     "J1": {
       "header": "Population at risk (2025)",
@@ -38,7 +38,7 @@
     },
     "AO1": {
       "header": "Co-financing cost of current stock of further doses required, R21 (6-60 months, USD)",
-      "note": "Multiplies the number of required doses for each country by the estimated co-financing cost per dose, which is a function of the length of time a country has spent in its current co-financing phase:\n\n– 100% for fully self-financing countries\n– a flat $0.20 per dose for initial self-financing countries\n– $0.20 per dose increasing by 15% per year (compounding) for preparatory transition countries, capped at 80% of the dose price (Gavi 6.0 policy, updated Jan 2025)\n– 35% of the dose price increasing linearly to 100% over 8 years for accelerated transition countries\n\nGavi 6.0 co-financing policy summary: https://immunizationeconomics.org/recent-activity/2025/1/16/updated-eligibility-and-transition-and-co-financing-policies-for-gavi-6-0-and-new-cash-grant-policies/\n\nBackground from 1Day Africa: https://www.1daysooner.org/how-are-vaccines-distributed-through-gavi/"
+      "note": "Multiplies the number of required doses for each country by the estimated co-financing cost per dose, which is a function of the length of time a country has spent in its current co-financing phase:\n\n– 100% for fully self-financing countries\n– a flat $0.20 per dose for initial self-financing countries\n– $0.20 per dose increasing by 30% per year (compounding) for preparatory transition countries, capped at 80% of the dose price (the malaria-specific rule; other vaccines increase by 15%)\n– the country's existing share of the dose price, increasing linearly to 100% over 8 years, for accelerated transition countries\n\nGavi 6.0 funding guidelines: https://www.gavi.org/sites/default/files/support/guidelines-2026/gavi-60-funding-guidelines-annexes.pdf\n\nBackground from 1Day Africa: https://www.1daysooner.org/how-are-vaccines-distributed-through-gavi/"
     },
     "AP1": {
       "header": "Average GNI per capita (2021-2023)",

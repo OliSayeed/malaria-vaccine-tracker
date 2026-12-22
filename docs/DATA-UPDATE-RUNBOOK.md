@@ -149,6 +149,20 @@ When you apply it, the full edit set is:
 
 ---
 
+## B2. US malaria spending and Gavi groups
+
+- **`pmiFunding`** is US malaria spending in one complete US fiscal year
+  (October to September), from ForeignAssistance.gov. Run
+  `python3 scripts/fetch-us-malaria-funding.py --year YEAR` to check, then add
+  `--write`. If the year changes, update "FY2025" in `app.js` and `index.html`,
+  the "Data sources" line in `index.html`, and the note in `data/sources.json`.
+  FY2026 ended in September 2026, but the September 2026 release only reached
+  June.
+- **`gaviGroup`**: check each January against Gavi's list for the year
+  (https://www.gavi.org/partner-countries/programmatic-policies/eligibility-policy).
+
+---
+
 ## C. Shipments refresh
 
 `data/shipments.json` is a flat list of records:
@@ -220,7 +234,7 @@ After any data change:
 
 - WHO World Malaria Report (+ annexes): https://www.who.int/teams/global-malaria-programme/reports
 - UN World Population Prospects (via OWID): https://ourworldindata.org/explorers/population-and-demography
-- Gavi eligibility / co-financing: https://www.gavi.org/types-support/sustainability/eligibility
-- PMI annual report: https://www.pmi.gov
+- Gavi eligibility / co-financing: https://www.gavi.org/partner-countries/programmatic-policies/eligibility-policy
+- US malaria spending: https://foreignassistance.gov/data
 - Malaria Atlas Project (for the moderate/high-transmission eligible-population
   work, still outstanding): https://malariaatlas.org

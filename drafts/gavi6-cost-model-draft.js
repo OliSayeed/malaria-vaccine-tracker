@@ -122,10 +122,12 @@ function resolveCountryPhase(country, year, defaultPhase) {
 /**
  * Approximate domestic co-financing share by phase.
  *
- * Sources: Gavi 6.0 co-financing policy (updated Jan 2025, immunizationeconomics.org summary)
+ * Source: Gavi 6.0 funding guidelines (2026), malaria-specific rules
  * - ISF: flat $0.20/dose floor
- * - PT:  15%/year compounding ramp on the $0.20 base, capped at 80% of dose price
- * - AT:  starts at 35% (PT exit threshold), reaches 100% over 8 years
+ * - PT:  30%/year compounding ramp on the $0.20 base, capped at 80% of dose price
+ *        (15% applies to other vaccines)
+ * - AT:  rises from the country's existing share to 100% over 8 years. The 35%
+ *        start is an assumption (the minimum share for entering AT), not a rule
  */
 function getDomesticShare({ phase, yearsInPhase = 0, pricePerDose }) {
   const y = Math.max(0, Number.isFinite(Number(yearsInPhase)) ? Number(yearsInPhase) : 0);
@@ -134,7 +136,7 @@ function getDomesticShare({ phase, yearsInPhase = 0, pricePerDose }) {
 
   if (phase === 'Fully self-financing') return 1;
   if (phase === 'Initial self-financing') return Math.min(1, 0.20 / p);
-  if (phase === 'Preparatory transition') return Math.min(0.80, (0.20 * Math.pow(1.15, y)) / p);
+  if (phase === 'Preparatory transition') return Math.min(0.80, (0.20 * Math.pow(1.30, y)) / p);
   if (phase === 'Accelerated transition') return Math.min(1, 0.35 + (0.65 / 8) * y);
 
   return 0;

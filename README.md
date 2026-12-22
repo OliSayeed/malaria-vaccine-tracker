@@ -51,7 +51,7 @@ No dependencies, no `npm install`, no compilation. Edit a file, refresh the page
 ### The data files (`data/`)
 
 - **`countries.json`** — one object per country (45 total): Gavi income group,
-  PMI funding, population at risk, under-5 population, malaria cases/deaths per
+  US malaria spending, population at risk, under-5 population, malaria cases/deaths per
   year, births/year (UN WPP via OWID), and a population-growth fallback. These epidemiological
   fields drive every burden, impact, and cost output.
 - **`shipments.json`** — one record per vaccine shipment (`country`, `vaccine`,
@@ -122,7 +122,7 @@ under the same terms — please respect the distinction:
   third-party sources that retain their own licences, including the **WHO World
   Malaria Report** (WHO content is generally CC BY-NC-SA 3.0 IGO — note the
   **non-commercial** term), **UNICEF Supply Division** shipment reports,
-  **Gavi**, **PMI**, **UN World Population Prospects**, and clinical-trial
+  **Gavi**, **ForeignAssistance.gov**, **UN World Population Prospects**, and clinical-trial
   publications. See `data/sources.json` for per-field provenance. The original
   *curation and compilation* in this repo (the structuring into JSON) may be
   reused under **CC BY 4.0**, but the underlying figures remain governed by
