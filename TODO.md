@@ -75,7 +75,10 @@ Before the other 11 workbooks go out:
   `_FR.xlsx` files (Burkina Faso, Côte d'Ivoire, DRC, Mali); a Portuguese
   speaker, ideally familiar with Mozambique or Angola, the `_PT.xlsx` files.
   Edit `country-data/strings.py` and rebuild; don't edit the workbooks by
-  hand. Check the covering emails too.
+  hand. Check the covering emails too. Side-by-side review files (English
+  next to French, and next to Portuguese) went to Zach on 20 Dec 2026, for
+  him to find reviewers: 1Day Africa has people in Burkina Faso and the DRC,
+  but Portuguese will probably need someone found.
 - [ ] **Covering emails.** One per country, in its language. Include the $600
   for a complete workbook, the two-week turnaround once someone is
   identified, and a definition of complete (e.g. all About and Context
