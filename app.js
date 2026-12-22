@@ -945,7 +945,7 @@ function metricTitle(v){
        : v==='children' ? 'Children vaccinated'
        : v==='cases' ? 'Cases averted'
        : v==='lives' ? 'Lives saved'
-       : v==='pmi_funding' ? 'PMI funding (USD)'
+       : v==='pmi_funding' ? 'US malaria spending (USD, FY2025)'
        : v==='malaria_cases' ? 'Malaria cases per year'
        : v==='malaria_deaths' ? 'Malaria deaths per year'
        : v==='coverage_pct' ? 'Coverage %'

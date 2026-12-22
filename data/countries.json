@@ -1,8 +1,8 @@
 [
   {
     "name": "Angola",
-    "gaviGroup": "Fully self-financing",
-    "pmiFunding": 19000000.0,
+    "gaviGroup": "Preparatory transition",
+    "pmiFunding": 4788966,
     "populationAtRisk": 39040038.0,
     "populationUnderFive": 6219256.0,
     "malariaCasesPerYear": 8942654.0,
@@ -13,7 +13,7 @@
   {
     "name": "Benin",
     "gaviGroup": "Preparatory transition",
-    "pmiFunding": 17000000.0,
+    "pmiFunding": 6230862,
     "populationAtRisk": 14814459.0,
     "populationUnderFive": 2176442.0,
     "malariaCasesPerYear": 4956456.0,
@@ -35,7 +35,7 @@
   {
     "name": "Burkina Faso",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 26000000.0,
+    "pmiFunding": 22704833,
     "populationAtRisk": 24074580.0,
     "populationUnderFive": 3351139.0,
     "malariaCasesPerYear": 8510095.0,
@@ -46,7 +46,7 @@
   {
     "name": "Burundi",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 15000000.0,
+    "pmiFunding": 5231209,
     "populationAtRisk": 14390002.0,
     "populationUnderFive": 2167233.0,
     "malariaCasesPerYear": 4711451.0,
@@ -57,7 +57,7 @@
   {
     "name": "Cameroon",
     "gaviGroup": "Preparatory transition",
-    "pmiFunding": 23500000.0,
+    "pmiFunding": 11074691,
     "populationAtRisk": 29879337.0,
     "populationUnderFive": 4393101.0,
     "malariaCasesPerYear": 7471241.0,
@@ -112,7 +112,7 @@
   {
     "name": "Côte d'Ivoire",
     "gaviGroup": "Accelerated transition",
-    "pmiFunding": 25000000.0,
+    "pmiFunding": 11516286,
     "populationAtRisk": 32711546.0,
     "populationUnderFive": 4593840.0,
     "malariaCasesPerYear": 8784582.0,
@@ -134,7 +134,7 @@
   {
     "name": "DRC",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 54500000.0,
+    "pmiFunding": 21977004,
     "populationAtRisk": 112832473.0,
     "populationUnderFive": 19275876.0,
     "malariaCasesPerYear": 34074197.0,
@@ -178,7 +178,7 @@
   {
     "name": "Ethiopia",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 36000000.0,
+    "pmiFunding": 24384399,
     "populationAtRisk": 92120994.0,
     "populationUnderFive": 19066529.0,
     "malariaCasesPerYear": 21507098.0,
@@ -200,7 +200,7 @@
   {
     "name": "The Gambia",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 0,
+    "pmiFunding": 424327,
     "populationAtRisk": 2822093.0,
     "populationUnderFive": 383559.0,
     "malariaCasesPerYear": 111929.0,
@@ -211,7 +211,7 @@
   {
     "name": "Ghana",
     "gaviGroup": "Accelerated transition",
-    "pmiFunding": 28000000.0,
+    "pmiFunding": 13350232,
     "populationAtRisk": 35064272.0,
     "populationUnderFive": 4225767.0,
     "malariaCasesPerYear": 6715311.0,
@@ -221,8 +221,8 @@
   },
   {
     "name": "Guinea",
-    "gaviGroup": "Initial self-financing",
-    "pmiFunding": 17000000.0,
+    "gaviGroup": "Preparatory transition",
+    "pmiFunding": 10943592,
     "populationAtRisk": 15099727.0,
     "populationUnderFive": 2194570.0,
     "malariaCasesPerYear": 4315591.0,
@@ -243,8 +243,8 @@
   },
   {
     "name": "Kenya",
-    "gaviGroup": "Accelerated transition",
-    "pmiFunding": 33500000.0,
+    "gaviGroup": "Preparatory transition",
+    "pmiFunding": 18256142,
     "populationAtRisk": 57532492.0,
     "populationUnderFive": 7036696.0,
     "malariaCasesPerYear": 4298930.0,
@@ -255,7 +255,7 @@
   {
     "name": "Liberia",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 15000000.0,
+    "pmiFunding": 9856859,
     "populationAtRisk": 5731206.0,
     "populationUnderFive": 772932.0,
     "malariaCasesPerYear": 996421.0,
@@ -266,7 +266,7 @@
   {
     "name": "Madagascar",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 26000000.0,
+    "pmiFunding": 8860794,
     "populationAtRisk": 32740678.0,
     "populationUnderFive": 4588132.0,
     "malariaCasesPerYear": 3838500.0,
@@ -277,7 +277,7 @@
   {
     "name": "Malawi",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 24000000.0,
+    "pmiFunding": 10374893,
     "populationAtRisk": 22216119.0,
     "populationUnderFive": 3079812.0,
     "malariaCasesPerYear": 6351837.0,
@@ -288,7 +288,7 @@
   {
     "name": "Mali",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 25000000.0,
+    "pmiFunding": 13792804,
     "populationAtRisk": 25198821.0,
     "populationUnderFive": 4158173.0,
     "malariaCasesPerYear": 8724325.0,
@@ -310,7 +310,7 @@
   {
     "name": "Mozambique",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 29000000.0,
+    "pmiFunding": 16149828,
     "populationAtRisk": 35631653.0,
     "populationUnderFive": 5668611.0,
     "malariaCasesPerYear": 10932252.0,
@@ -332,7 +332,7 @@
   {
     "name": "Niger",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 20000000.0,
+    "pmiFunding": 18274214,
     "populationAtRisk": 27917831.0,
     "populationUnderFive": 4667152.0,
     "malariaCasesPerYear": 8518948.0,
@@ -343,7 +343,7 @@
   {
     "name": "Nigeria",
     "gaviGroup": "Preparatory transition",
-    "pmiFunding": 73000000.0,
+    "pmiFunding": 53379786,
     "populationAtRisk": 237527781.0,
     "populationUnderFive": 33526624.0,
     "malariaCasesPerYear": 69892975.0,
@@ -354,7 +354,7 @@
   {
     "name": "Rwanda",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 19000000.0,
+    "pmiFunding": 10417940,
     "populationAtRisk": 14569340.0,
     "populationUnderFive": 1878434.0,
     "malariaCasesPerYear": 1509453.0,
@@ -376,7 +376,7 @@
   {
     "name": "Senegal",
     "gaviGroup": "Preparatory transition",
-    "pmiFunding": 24000000.0,
+    "pmiFunding": 20964080,
     "populationAtRisk": 18931966.0,
     "populationUnderFive": 2451638.0,
     "malariaCasesPerYear": 293979.0,
@@ -387,7 +387,7 @@
   {
     "name": "Sierra Leone",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 16000000.0,
+    "pmiFunding": 15510035,
     "populationAtRisk": 8819794.0,
     "populationUnderFive": 1163736.0,
     "malariaCasesPerYear": 2489037.0,
@@ -409,7 +409,7 @@
   {
     "name": "South Africa",
     "gaviGroup": "N/A",
-    "pmiFunding": 0,
+    "pmiFunding": 4164,
     "populationAtRisk": 6474731.0,
     "populationUnderFive": 5887777.0,
     "malariaCasesPerYear": 794.0,
@@ -442,7 +442,7 @@
   {
     "name": "Tanzania",
     "gaviGroup": "Preparatory transition",
-    "pmiFunding": 44000000.0,
+    "pmiFunding": 19250311,
     "populationAtRisk": 70545865.0,
     "populationUnderFive": 10810400.0,
     "malariaCasesPerYear": 9393769.0,
@@ -453,7 +453,7 @@
   {
     "name": "Togo",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 12000000.0,
+    "pmiFunding": 4567679,
     "populationAtRisk": 9721607.0,
     "populationUnderFive": 1134787.0,
     "malariaCasesPerYear": 2428306.0,
@@ -464,7 +464,7 @@
   {
     "name": "Uganda",
     "gaviGroup": "Initial self-financing",
-    "pmiFunding": 34000000.0,
+    "pmiFunding": 17004392,
     "populationAtRisk": 51384894.0,
     "populationUnderFive": 7938350.0,
     "malariaCasesPerYear": 12222740.0,
@@ -475,7 +475,7 @@
   {
     "name": "Zambia",
     "gaviGroup": "Preparatory transition",
-    "pmiFunding": 30000000.0,
+    "pmiFunding": 23534288,
     "populationAtRisk": 21913874.0,
     "populationUnderFive": 3151672.0,
     "malariaCasesPerYear": 5872048.0,
@@ -486,7 +486,7 @@
   {
     "name": "Zimbabwe",
     "gaviGroup": "Preparatory transition",
-    "pmiFunding": 15000000.0,
+    "pmiFunding": 10420088,
     "populationAtRisk": 13347513.0,
     "populationUnderFive": 2306986.0,
     "malariaCasesPerYear": 481873.0,

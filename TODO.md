@@ -140,12 +140,13 @@ Running the collection:
   already read a per-year table (`demographics` in `countries.json`), but none
   is loaded. Filling it from UN WPP yearly estimates and projections would let
   the coverage denominator grow (about 3% a year) over the rollout.
-- [ ] **PMI funding figures.** `pmiFunding` comes from the April 2024 PMI
-  annual report (2023 figures). US malaria funding has changed a lot since
-  then; check for a newer report or other current figures.
-- [ ] **Gavi eligibility groups.** `gaviGroup` (e.g. "Preparatory
-  transition") predates Gavi 6.0, which began in 2026. Check each country
-  against Gavi's current eligibility and co-financing list.
+- [ ] **US malaria spending: move to FY2026.** Since 22 Dec 2026 `pmiFunding`
+  shows actual US spending in fiscal 2025 (ForeignAssistance.gov), a heavily
+  disrupted year, in place of PMI's 2023 figures. The latest release only runs
+  to June 2026. Refresh once all of FY2026 is published (runbook §B2).
+- [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
+  limits support to up to 70% of moderate- and high-transmission areas. The
+  engine's `gavi` mode uses it, but the site doesn't offer that mode.
 - [ ] **Revisit later: age-specific risk.** Impact applies the all-ages rate
   (cases or deaths per person at risk) to vaccinated young children. This was
   a deliberate conservative simplification, now stated in the site's
@@ -186,6 +187,8 @@ Running the collection:
 
 ## Recurring
 
+- **Gavi groups:** each January, check `gaviGroup` against Gavi's list for the
+  year (runbook §B2). Last checked 22 Dec 2026, against the 2026 list.
 - **UNICEF shipment reports:** whenever a new one appears
   (`docs/DATA-UPDATE-RUNBOOK.md` §C). Bump `lastUpdated` in
   `data/config.json`, which drives the site's "shipment data current as of"
