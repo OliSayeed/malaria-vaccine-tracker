@@ -19,10 +19,18 @@ Usage:
     python3 country-data/build_templates.py                 # all target countries
     python3 country-data/build_templates.py Ghana Zambia    # just these
     python3 country-data/build_templates.py --blank         # country-neutral copies, every language
+    python3 country-data/build_templates.py Ghana --extend "RTS,S=2019-05"
+
+--extend adds rows for months before our first shipment, or for a vaccine we
+have no shipments of, when a country says it has figures for them (for example
+from a pilot). Give the vaccine and its first month; repeat the option for a
+second vaccine. The file name ends in _extended, and the standard workbook is
+left alone. Our estimate is blank in the added rows.
 
 Needs openpyxl (pip install openpyxl). Reads data/shipments.json.
 """
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -200,7 +208,31 @@ def shipment_summary(country, shipments, end):
     return by, first
 
 
-def build(country, shipments, end=END_MONTH, lang="en"):
+def is_month(s):
+    return bool(re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])", s or ""))
+
+
+def monthly_rows(country, shipments, end=END_MONTH, extend=None):
+    """The (month, vaccine, our estimate) rows of a country's monthly sheet.
+
+    Standard rows run from the country's first shipment of any vaccine, for
+    each vaccine it has received. `extend` ({vaccine: first month}) adds
+    earlier months, or another vaccine; the estimate in those rows is None,
+    since our records don't cover them."""
+    by, first = shipment_summary(country, shipments, end) if country else ({}, {})
+    start = min(first.values(), default=None)
+    starts = {p: start for p in first}
+    for prod, month in (extend or {}).items():
+        starts[prod] = min(month, starts.get(prod, month))
+    if not starts:
+        return []
+    begin = min(starts.values())
+    return [(month, prod, by.get((month, prod), 0) if prod in first and month >= start else None)
+            for month in months_between((int(begin[:4]), int(begin[5:7])), end)
+            for prod in PRODUCTS if prod in starts and month >= starts[prod]]
+
+
+def build(country, shipments, end=END_MONTH, lang="en", extend=None):
     S = STRINGS[lang]
     sheet = S["sheets"]
     # Longer headings in French and Portuguese need a taller heading row.
@@ -218,13 +250,12 @@ def build(country, shipments, end=END_MONTH, lang="en"):
         lists.cell(row=i, column=2, value=opt)
     lists.sheet_state = "veryHidden"   # not shown, and can't be unhidden from the menu
 
-    by, first = shipment_summary(country, shipments, end) if country else ({}, {})
     end_label = f"{end[0]:04d}-{end[1]:02d}"
 
     # --- Read me ---------------------------------------------------------
     shown = display_name(country, lang) if country else S["blank_country"]
     lines = [(text.format(title=S["title"], country=shown, end=end_label), style)
-             for text, style in S["readme"]]
+             for text, style in readme_lines(S, extend)]
     readme.column_dimensions["A"].width = 120
     for i, (text, style) in enumerate(lines, start=1):
         c = readme.cell(row=i, column=1, value=text)
@@ -259,18 +290,11 @@ def build(country, shipments, end=END_MONTH, lang="en"):
     ws = wb.create_sheet(sheet["monthly"])
     header_row(ws, mcols, height=head_h)
     r = 2
-    if first:
-        # Every month from the country's first shipment of any vaccine, for
-        # each vaccine it has received.
-        start = min((int(m[:4]), int(m[5:7])) for m in first.values())
-        for month in months_between(start, end):
-            for prod in PRODUCTS:
-                if prod not in first:
-                    continue
-                ws.cell(row=r, column=1, value=month)
-                ws.cell(row=r, column=2, value=prod)
-                ws.cell(row=r, column=3, value=by.get((month, prod), 0))
-                r += 1
+    for month, prod, estimate in monthly_rows(country, shipments, end, extend):
+        ws.cell(row=r, column=1, value=month)
+        ws.cell(row=r, column=2, value=prod)
+        ws.cell(row=r, column=3, value=estimate)
+        r += 1
     last = max(r - 1, 2)
     style_rows(ws, mcols, 2, last)
     validate_numbers(ws, mcols, 2, last, lang)
@@ -311,26 +335,58 @@ def build(country, shipments, end=END_MONTH, lang="en"):
     return wb
 
 
+def readme_lines(S, extend):
+    """The Read me text; an extended workbook has its own rule about rows."""
+    if not extend:
+        return S["readme"]
+    i = next(i for i, (text, _) in enumerate(S["readme"]) if "{end}" in text)
+    return S["readme"][:i] + S["readme_extended"] + S["readme"][i + 1:]
+
+
 def slug(name):
     return (name.replace("ô", "o").replace("'", "").replace(" ", "-")) if name else "blank"
 
 
-def filename(name, lang="en"):
-    suffix = "" if lang == "en" else f"_{lang.upper()}"
+def filename(name, lang="en", extended=False):
+    suffix = ("" if lang == "en" else f"_{lang.upper()}") + ("_extended" if extended else "")
     return f"malaria-vaccine-data-request_{slug(name)}{suffix}.xlsx"
+
+
+def parse_extend(argv, shipments):
+    """Take the --extend options out of argv. Returns (the other arguments, {vaccine: first month})."""
+    rest, extend, args = [], {}, iter(argv)
+    for a in args:
+        if a != "--extend":
+            rest.append(a)
+            continue
+        vaccine, _, month = next(args, "").partition("=")
+        if vaccine not in PRODUCTS or not is_month(month):
+            sys.exit('--extend needs a vaccine (R21 or RTS,S) and its first month, e.g. --extend "RTS,S=2019-05"')
+        if vaccine in extend:
+            sys.exit(f"--extend was given twice for {vaccine}")
+        extend[vaccine] = month
+    if extend:
+        if len(rest) != 1 or rest[0] not in TARGETS:
+            sys.exit(f"--extend works on one country at a time: {', '.join(TARGETS)}")
+        standard = {(m, v) for m, v, _ in monthly_rows(rest[0], shipments)}
+        for vaccine, month in extend.items():
+            if month > f"{END_MONTH[0]:04d}-{END_MONTH[1]:02d}" or (month, vaccine) in standard:
+                sys.exit(f"--extend {vaccine}={month} adds nothing to {rest[0]}'s standard workbook")
+    return rest, extend
 
 
 def main(argv):
     shipments = json.loads((ROOT / "data" / "shipments.json").read_text())
     if isinstance(shipments, dict):
         shipments = shipments.get("shipments", [])
+    argv, extend = parse_extend(argv, shipments)
     OUT.mkdir(parents=True, exist_ok=True)
     names = [None] if "--blank" in argv else ([a for a in argv if not a.startswith("-")] or TARGETS)
     for name in names:
         langs = LANGS if name is None else sorted({"en", lang_for(name)})
         for lang in langs:
-            wb = build(name, shipments, lang=lang)
-            path = OUT / filename(name, lang)
+            wb = build(name, shipments, lang=lang, extend=extend)
+            path = OUT / filename(name, lang, bool(extend))
             wb.save(path)
             print(f"wrote {path.relative_to(ROOT)}")
 

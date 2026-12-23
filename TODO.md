@@ -79,6 +79,10 @@ Before the other 11 workbooks go out:
   next to French, and next to Portuguese) went to Zach on 20 Dec 2026, for
   him to find reviewers: 1Day Africa has people in Burkina Faso and the DRC,
   but Portuguese will probably need someone found.
+- [ ] **Waiting on Zach (23 Dec 2026).** Ollie is asking him about the
+  definition of a complete workbook, whether Ghana's contact has been given
+  one, Angola's payment, the payment route, translation reviewers, and who
+  sends the emails.
 - [ ] **Covering emails.** Drafted 23 Dec 2026 in
   `country-data/covering-emails.md` (English, French, Portuguese, and a
   separate one for Angola), with a proposed definition of a complete workbook.
@@ -97,6 +101,11 @@ Before the other 11 workbooks go out:
 
 Running the collection:
 
+- [ ] **Extended workbooks, if asked for.** Support built 23 Dec 2026
+  (`build_templates.py --extend`, see `country-data/README.md`). Ghana may ask
+  (2019–2023 pilot), and Angola would need one if it has used the vaccine. Ask
+  for the vaccine and the first month they have figures for. Send a new sheet;
+  don't edit one already shared.
 - [ ] **Payment route and compliance.** Ghana's contact doesn't know who will
   fill the form in, so the payee may be someone else. Decide how payment works
   (personal honorarium approved by a supervisor, or payment to the programme)

@@ -60,7 +60,7 @@ answer.
 | Doses received, for some months | Shown as not reported. The comparison shows our UNICEF estimate beside it, but never substitutes it. |
 | Doses discarded | Not reported, which is not the same as zero. Wastage is shown only where reported. |
 | Only national totals, no monthly figures (the "contact us" case) | The totals appear in the comparison (doses given, completion, wastage). No country-reported impact figure, because impact depends on when doses were given. |
-| Months before our first row (e.g. Ghana's 2019–2023 pilot) | Included if provided in an extended workbook. These doses aren't in the shipment model, so the comparison says so. |
+| Months before our first row (e.g. Ghana's 2019–2023 pilot) | Included if provided in an extended workbook. These doses aren't in the shipment model, so compare our estimate with `receivedWhereEstimated` in the series (receipts in months we have an estimate for), not with all receipts, and say so. |
 | Contradictions (dose 3 above dose 1 over the whole period; given + discarded above received) | Used as reported, with a data-quality note, and raised in the clarification questions. Never corrected silently. |
 | No workbook returned | Not in the country-reported view. The country stays in the shipment view as now. |
 
