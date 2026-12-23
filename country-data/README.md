@@ -19,6 +19,8 @@ The shipment-based model stays as the systematic baseline.
   its workbook has no monthly rows. The covering email explains this and asks
   for whatever Angola has (for example a pilot or domestically funded doses),
   using the Context sheet and Notes.
+- `covering-emails.md` has draft emails to send with the workbooks, including
+  what counts as complete for payment.
 - `import_returned.py` checks a returned workbook in any of the three
   languages and converts it to `data/country-reports/<country>.json`. It
   refuses a workbook whose sheets, headings or month rows were changed.
