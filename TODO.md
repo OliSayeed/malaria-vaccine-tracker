@@ -79,13 +79,15 @@ Before the other 11 workbooks go out:
   next to French, and next to Portuguese) went to Zach on 20 Dec 2026, for
   him to find reviewers: 1Day Africa has people in Burkina Faso and the DRC,
   but Portuguese will probably need someone found.
-- [ ] **Covering emails.** One per country, in its language. Include the $600
-  for a complete workbook, the two-week turnaround once someone is
-  identified, and a definition of complete (e.g. all About and Context
-  answers, and doses given for every month up to the latest available).
-  Explain the publication options: "totals only" means the country is named
-  among those in a multi-country total, but its own figures are never shown.
-  Angola's explains why its workbook has no shipment rows.
+- [ ] **Covering emails.** Drafted 23 Dec 2026 in
+  `country-data/covering-emails.md` (English, French, Portuguese, and a
+  separate one for Angola), with a proposed definition of a complete workbook.
+  Zach may send his own instead; if so, the definition of complete and the
+  publication wording still need to reach respondents. To do: agree the
+  definition with Zach, settle the payment route, get the French and
+  Portuguese checked, and decide whether Angola gets the full $600 if it only
+  has questions to answer. Ghana's contact needs the definition too, if they
+  haven't had one.
 - [ ] **Create the Google Sheets** for each country (Claude can upload them to
   Drive). Send the `_FR`/`_PT` versions where they exist. Share each with named people,
   not "anyone with the link": the filled-in sheets hold respondents' details.
