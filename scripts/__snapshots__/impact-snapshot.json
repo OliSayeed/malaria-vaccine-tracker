@@ -64,5 +64,51 @@
         "livesSaved": 152
       }
     }
+  },
+  "riskMethods": {
+    "all-ages": {
+      "Africa (total)": {
+        "casesAverted": 1256426,
+        "livesSaved": 2708
+      },
+      "Nigeria": {
+        "casesAverted": 89568,
+        "livesSaved": 231
+      },
+      "DRC": {
+        "casesAverted": 230354,
+        "livesSaved": 738
+      },
+      "Mozambique": {
+        "casesAverted": 98088,
+        "livesSaved": 146
+      },
+      "Ghana": {
+        "casesAverted": 85244,
+        "livesSaved": 136
+      }
+    },
+    "under-5": {
+      "Africa (total)": {
+        "casesAverted": 2836259,
+        "livesSaved": 12542
+      },
+      "Nigeria": {
+        "casesAverted": 213112,
+        "livesSaved": 1440
+      },
+      "DRC": {
+        "casesAverted": 442502,
+        "livesSaved": 3838
+      },
+      "Mozambique": {
+        "casesAverted": 203743,
+        "livesSaved": 549
+      },
+      "Ghana": {
+        "casesAverted": 238493,
+        "livesSaved": 140
+      }
+    }
   }
 }

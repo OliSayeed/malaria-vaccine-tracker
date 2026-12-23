@@ -73,6 +73,12 @@ for c in countries:
     for field in REQUIRED_COUNTRY_FIELDS:
         if field not in c:
             fail(f"{n}: missing field '{field}'")
+    # used by the "under-5" malaria risk setting (scripts/build-under5-risk.py)
+    sd, sp = c.get("under5ShareOfDeaths"), c.get("under5ShareOfPopulation")
+    if not (isinstance(sd, (int, float)) and 0 < sd <= 1):
+        fail(f"{n}: under5ShareOfDeaths must be above 0 and at most 1, got {sd!r}")
+    if not (isinstance(sp, (int, float)) and 0.05 < sp < 0.25):
+        fail(f"{n}: under5ShareOfPopulation should be 0.05-0.25, got {sp!r}")
     # demographic sanity: births are UN WPP figures (via OWID), not derived from
     # the under-5 population. Five years of births normally exceed the under-5
     # population a little (child deaths, growing cohorts): about 1.0-1.2x in 2023.
@@ -99,6 +105,12 @@ for i, s in enumerate(shipments):
 for key in ("pricing", "completionRates", "efficacy", "gaviTargetPct"):
     if key not in config:
         fail(f"config.json: missing '{key}'")
+
+risk = config.get("childRisk") or {}
+if risk.get("default") not in ("all-ages", "under-5"):
+    fail("config.json: childRisk.default must be 'all-ages' or 'under-5'")
+if not 0 < risk.get("under5ShareOfCases", 0) < 1:
+    fail("config.json: childRisk.under5ShareOfCases must be between 0 and 1")
 
 # lastUpdated drives the user-visible "data current as of …" label; keep it valid.
 lu = config.get("lastUpdated")

@@ -80,6 +80,22 @@ async function compute() {
       };
     }
   }
+  // The same under both risk methods. `scenarios` above is whichever one the site
+  // shows by default; these two don't move when that default is switched.
+  result.riskMethods = {};
+  Engine.setCompletionScenario("Average");
+  for (const method of ["all-ages", "under-5"]) {
+    Engine.setRiskMethod(method);
+    result.riskMethods[method] = {};
+    for (const region of [...REGIONS, "Ghana"]) {
+      const t = Engine.getTotals(region, NOW);
+      result.riskMethods[method][region] = {
+        casesAverted: round(t.casesAvertedTotal),
+        livesSaved: round(t.livesSavedTotal),
+      };
+    }
+  }
+  Engine.setRiskMethod(null);
   return result;
 }
 
@@ -114,7 +130,8 @@ function diff(expected, actual, pathStr = "", out = []) {
 
   // Surface a data change distinctly from a code regression.
   const fpDiffs = diff(expected.meta.dataFingerprint, actual.meta.dataFingerprint, "dataFingerprint");
-  const valueDiffs = diff(expected.scenarios, actual.scenarios, "scenarios");
+  const valueDiffs = diff(expected.scenarios, actual.scenarios, "scenarios")
+    .concat(diff(expected.riskMethods, actual.riskMethods, "riskMethods"));
 
   if (fpDiffs.length) {
     console.log("Data inputs changed (fingerprint mismatch):");
@@ -130,7 +147,7 @@ function diff(expected, actual, pathStr = "", out = []) {
     process.exit(1);
   }
 
-  console.log("OK — model outputs match the snapshot (3 scenarios x 4 regions).");
+  console.log("OK — model outputs match the snapshot (3 scenarios x 4 regions, and both risk methods).");
   process.exit(0);
 })().catch((e) => {
   console.error("snapshot-test error:", e);

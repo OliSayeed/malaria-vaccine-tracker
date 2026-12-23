@@ -53,6 +53,10 @@ const dom = {
   // tracker controls
   trackerCompletion: document.getElementById('trackerCompletion'),
   rolloutPeriod: document.getElementById('rolloutPeriod'),
+  riskMethod: document.getElementById('riskMethod'),
+  riskNote: document.getElementById('riskNote'),
+  riskNoteText: document.getElementById('riskNoteText'),
+  riskNoteReset: document.getElementById('riskNoteReset'),
 
   // tracker metric DOM
   cTot: document.getElementById('caseTotal'),
@@ -392,6 +396,10 @@ function updateHashFromState() {
   if (dom.trackerCompletion) params.set('trackerCompletion', dom.trackerCompletion.value);
   if (dom.rolloutPeriod) params.set('rollout', dom.rolloutPeriod.value);
   if (dom.chartRollout) params.set('chartRollout', dom.chartRollout.value);
+  // Only when changed, so ordinary links follow the default if that changes
+  if (VaccineEngine.getRiskMethod() !== VaccineEngine.getDefaultRiskMethod()) {
+    params.set('risk', VaccineEngine.getRiskMethod());
+  }
   if (trendSelectedCountries.length) params.set('trend', trendSelectedCountries.join(','));
   if (rankingSelectedCountries.length) params.set('ranking', rankingSelectedCountries.join(','));
   if (needsSelectedCountries.length) params.set('needsCompare', needsSelectedCountries.join(','));
@@ -424,11 +432,27 @@ async function copyCurrentShareLink() {
   }
 }
 
+// Set whose malaria risk is used, and show a note on every view when it isn't the default
+function applyRiskMethod(method) {
+  const valid = method === 'all-ages' || method === 'under-5';
+  VaccineEngine.setRiskMethod(valid ? method : null);
+  seriesCache.clear();
+  const current = VaccineEngine.getRiskMethod();
+  if (dom.riskMethod) dom.riskMethod.value = current;
+  if (dom.riskNote) {
+    dom.riskNote.classList.toggle('hidden', current === VaccineEngine.getDefaultRiskMethod());
+    dom.riskNoteText.textContent = current === 'under-5'
+      ? "Using under-5s' own malaria risk, not the all-ages average. Impact figures are higher as a result."
+      : "Using the all-ages average malaria risk, not under-5s' own. Impact figures are lower as a result.";
+  }
+}
+
 function applyStateFromHash() {
   const hash = window.location.hash.replace(/^#/, '');
   if (!hash) return;
   const params = new URLSearchParams(hash);
   isApplyingHash = true;
+  applyRiskMethod(params.get('risk'));
 
   const setValue = (el, key) => {
     const value = params.get(key);
@@ -2856,6 +2880,15 @@ function wire(){
     });
   }
 
+  // Malaria risk toggle: affects every view
+  const changeRiskMethod = async (method) => {
+    applyRiskMethod(method);
+    await renderCurrentView();
+    scheduleHashUpdate();
+  };
+  if (dom.riskMethod) dom.riskMethod.addEventListener('change', () => changeRiskMethod(dom.riskMethod.value));
+  if (dom.riskNoteReset) dom.riskNoteReset.addEventListener('click', () => changeRiskMethod(null));
+
   // Needs view controls
   if (dom.ageGroup) {
     dom.ageGroup.addEventListener('change', ()=>{
@@ -3229,6 +3262,7 @@ function renderDataCurrency(){
     renderDataCurrency();
     await populateCountries();
     wire();
+    applyRiskMethod(null);
     applyStateFromHash();
     syncSelectionButtons();
     updateControlsVisibility();

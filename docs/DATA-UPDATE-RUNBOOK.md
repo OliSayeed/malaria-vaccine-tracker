@@ -60,11 +60,14 @@ Tanzania`, `Sao Tome and Principe`).
 - In `index.html` (and `allocator.html`), update the matching "Data sources"
   line and any "20XX baseline demographics" wording.
 
-**Deliberate choice, not a bug:** impact applies the all-ages rate (cases or
-deaths per person at risk) to vaccinated children, although young children's
-risk is much higher. This keeps the estimates conservative, and the site's
-limitations list says so. Don't change it during a refresh; it's on
-`TODO.md` as something to revisit deliberately.
+**Under-5s' share of deaths.** `under5ShareOfDeaths` and `under5ShareOfPopulation`
+drive the "Malaria risk: Under-5s" setting. After a WMR refresh, run
+`python3 scripts/fetch-who-under5-malaria.py YEAR` (the latest year WHO has), set `YEAR`
+in `scripts/build-under5-risk.py` to match, and run it with `--write`. Check
+`childRisk.under5ShareOfCases` in `data/config.json` against the report's subregional
+profiles too. The default method is still the all-ages rate, which is deliberately
+conservative; changing it is a decision in `TODO.md`, not part of a refresh. See
+`reports/age-specific-risk.md`.
 
 ### 4. Mind these gotchas (all seen in the 2024→2025 cycle)
 - **Baseline restatements.** WHO routinely *revises prior years* on new

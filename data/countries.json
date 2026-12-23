@@ -8,7 +8,9 @@
     "malariaCasesPerYear": 8942654.0,
     "malariaDeathsPerYear": 15223.0,
     "birthsPerYear": 1381370,
-    "annualGrowthRate": 0.03135
+    "annualGrowthRate": 0.03135,
+    "under5ShareOfDeaths": 0.3206,
+    "under5ShareOfPopulation": 0.1692
   },
   {
     "name": "Benin",
@@ -19,7 +21,9 @@
     "malariaCasesPerYear": 4956456.0,
     "malariaDeathsPerYear": 7463.0,
     "birthsPerYear": 478062,
-    "annualGrowthRate": 0.025542
+    "annualGrowthRate": 0.025542,
+    "under5ShareOfDeaths": 0.9014,
+    "under5ShareOfPopulation": 0.1542
   },
   {
     "name": "Botswana",
@@ -30,7 +34,9 @@
     "malariaCasesPerYear": 3326.0,
     "malariaDeathsPerYear": 13.0,
     "birthsPerYear": 61294,
-    "annualGrowthRate": 0.015734
+    "annualGrowthRate": 0.015734,
+    "under5ShareOfDeaths": 0.7500,
+    "under5ShareOfPopulation": 0.1184
   },
   {
     "name": "Burkina Faso",
@@ -41,7 +47,9 @@
     "malariaCasesPerYear": 8510095.0,
     "malariaDeathsPerYear": 11678.0,
     "birthsPerYear": 728612,
-    "annualGrowthRate": 0.023184
+    "annualGrowthRate": 0.023184,
+    "under5ShareOfDeaths": 0.6761,
+    "under5ShareOfPopulation": 0.1455
   },
   {
     "name": "Burundi",
@@ -52,7 +60,9 @@
     "malariaCasesPerYear": 4711451.0,
     "malariaDeathsPerYear": 5850.0,
     "birthsPerYear": 460882,
-    "annualGrowthRate": 0.027192
+    "annualGrowthRate": 0.027192,
+    "under5ShareOfDeaths": 0.6128,
+    "under5ShareOfPopulation": 0.1583
   },
   {
     "name": "Cameroon",
@@ -63,7 +73,9 @@
     "malariaCasesPerYear": 7471241.0,
     "malariaDeathsPerYear": 11977.0,
     "birthsPerYear": 957392,
-    "annualGrowthRate": 0.026422
+    "annualGrowthRate": 0.026422,
+    "under5ShareOfDeaths": 0.5236,
+    "under5ShareOfPopulation": 0.1548
   },
   {
     "name": "Central African Republic",
@@ -74,7 +86,9 @@
     "malariaCasesPerYear": 1793867.0,
     "malariaDeathsPerYear": 5677.0,
     "birthsPerYear": 238858,
-    "annualGrowthRate": 0.008239
+    "annualGrowthRate": 0.008239,
+    "under5ShareOfDeaths": 0.9433,
+    "under5ShareOfPopulation": 0.1826
   },
   {
     "name": "Chad",
@@ -85,7 +99,9 @@
     "malariaCasesPerYear": 4330186.0,
     "malariaDeathsPerYear": 16965.0,
     "birthsPerYear": 819054,
-    "annualGrowthRate": 0.03825
+    "annualGrowthRate": 0.03825,
+    "under5ShareOfDeaths": 0.8487,
+    "under5ShareOfPopulation": 0.1836
   },
   {
     "name": "Comoros",
@@ -96,7 +112,9 @@
     "malariaCasesPerYear": 49096.0,
     "malariaDeathsPerYear": 125.0,
     "birthsPerYear": 24366,
-    "annualGrowthRate": 0.01946
+    "annualGrowthRate": 0.01946,
+    "under5ShareOfDeaths": 0.3500,
+    "under5ShareOfPopulation": 0.1342
   },
   {
     "name": "Congo-Brazzaville",
@@ -107,7 +125,9 @@
     "malariaCasesPerYear": 1461500.0,
     "malariaDeathsPerYear": 2159.0,
     "birthsPerYear": 189365,
-    "annualGrowthRate": 0.024033
+    "annualGrowthRate": 0.024033,
+    "under5ShareOfDeaths": 0.2569,
+    "under5ShareOfPopulation": 0.1432
   },
   {
     "name": "Côte d'Ivoire",
@@ -118,7 +138,9 @@
     "malariaCasesPerYear": 8784582.0,
     "malariaDeathsPerYear": 7913.0,
     "birthsPerYear": 997001,
-    "annualGrowthRate": 0.02498
+    "annualGrowthRate": 0.02498,
+    "under5ShareOfDeaths": 0.7205,
+    "under5ShareOfPopulation": 0.1474
   },
   {
     "name": "Djibouti",
@@ -129,7 +151,9 @@
     "malariaCasesPerYear": 16423.0,
     "malariaDeathsPerYear": 30.0,
     "birthsPerYear": 23946,
-    "annualGrowthRate": 0.014101
+    "annualGrowthRate": 0.014101,
+    "under5ShareOfDeaths": 0.2900,
+    "under5ShareOfPopulation": 0.0993
   },
   {
     "name": "DRC",
@@ -140,7 +164,9 @@
     "malariaCasesPerYear": 34074197.0,
     "malariaDeathsPerYear": 109123.0,
     "birthsPerYear": 4369683,
-    "annualGrowthRate": 0.032403
+    "annualGrowthRate": 0.032403,
+    "under5ShareOfDeaths": 0.9480,
+    "under5ShareOfPopulation": 0.1822
   },
   {
     "name": "Equatorial Guinea",
@@ -151,7 +177,9 @@
     "malariaCasesPerYear": 445686.0,
     "malariaDeathsPerYear": 206.0,
     "birthsPerYear": 54694,
-    "annualGrowthRate": 0.02453
+    "annualGrowthRate": 0.02453,
+    "under5ShareOfDeaths": 0.4498,
+    "under5ShareOfPopulation": 0.1366
   },
   {
     "name": "Eritrea",
@@ -162,7 +190,9 @@
     "malariaCasesPerYear": 188048.0,
     "malariaDeathsPerYear": 407.0,
     "birthsPerYear": 99058,
-    "annualGrowthRate": 0.017664
+    "annualGrowthRate": 0.017664,
+    "under5ShareOfDeaths": 0.3342,
+    "under5ShareOfPopulation": 0.1329
   },
   {
     "name": "Eswatini",
@@ -173,7 +203,9 @@
     "malariaCasesPerYear": 244.0,
     "malariaDeathsPerYear": 2.0,
     "birthsPerYear": 29622,
-    "annualGrowthRate": 0.010394
+    "annualGrowthRate": 0.010394,
+    "under5ShareOfDeaths": 0.7500,
+    "under5ShareOfPopulation": 0.1155
   },
   {
     "name": "Ethiopia",
@@ -184,7 +216,9 @@
     "malariaCasesPerYear": 21507098.0,
     "malariaDeathsPerYear": 39080.0,
     "birthsPerYear": 4105685,
-    "annualGrowthRate": 0.026329
+    "annualGrowthRate": 0.026329,
+    "under5ShareOfDeaths": 0.4280,
+    "under5ShareOfPopulation": 0.1482
   },
   {
     "name": "Gabon",
@@ -195,7 +229,9 @@
     "malariaCasesPerYear": 505910.0,
     "malariaDeathsPerYear": 127.0,
     "birthsPerYear": 68745,
-    "annualGrowthRate": 0.022509
+    "annualGrowthRate": 0.022509,
+    "under5ShareOfDeaths": 0.2344,
+    "under5ShareOfPopulation": 0.1333
   },
   {
     "name": "The Gambia",
@@ -206,7 +242,9 @@
     "malariaCasesPerYear": 111929.0,
     "malariaDeathsPerYear": 286.0,
     "birthsPerYear": 82092,
-    "annualGrowthRate": 0.023296
+    "annualGrowthRate": 0.023296,
+    "under5ShareOfDeaths": 0.3133,
+    "under5ShareOfPopulation": 0.1422
   },
   {
     "name": "Ghana",
@@ -217,7 +255,9 @@
     "malariaCasesPerYear": 6715311.0,
     "malariaDeathsPerYear": 10686.0,
     "birthsPerYear": 888947,
-    "annualGrowthRate": 0.019293
+    "annualGrowthRate": 0.019293,
+    "under5ShareOfDeaths": 0.1295,
+    "under5ShareOfPopulation": 0.1251
   },
   {
     "name": "Guinea",
@@ -228,7 +268,9 @@
     "malariaCasesPerYear": 4315591.0,
     "malariaDeathsPerYear": 9919.0,
     "birthsPerYear": 487595,
-    "annualGrowthRate": 0.024835
+    "annualGrowthRate": 0.024835,
+    "under5ShareOfDeaths": 0.6828,
+    "under5ShareOfPopulation": 0.1523
   },
   {
     "name": "Guinea-Bissau",
@@ -239,7 +281,9 @@
     "malariaCasesPerYear": 236412.0,
     "malariaDeathsPerYear": 925.0,
     "birthsPerYear": 64679,
-    "annualGrowthRate": 0.022422
+    "annualGrowthRate": 0.022422,
+    "under5ShareOfDeaths": 0.3670,
+    "under5ShareOfPopulation": 0.1381
   },
   {
     "name": "Kenya",
@@ -250,7 +294,9 @@
     "malariaCasesPerYear": 4298930.0,
     "malariaDeathsPerYear": 12780.0,
     "birthsPerYear": 1499998,
-    "annualGrowthRate": 0.019354
+    "annualGrowthRate": 0.019354,
+    "under5ShareOfDeaths": 0.1737,
+    "under5ShareOfPopulation": 0.1272
   },
   {
     "name": "Liberia",
@@ -261,7 +307,9 @@
     "malariaCasesPerYear": 996421.0,
     "malariaDeathsPerYear": 4561.0,
     "birthsPerYear": 170065,
-    "annualGrowthRate": 0.021529
+    "annualGrowthRate": 0.021529,
+    "under5ShareOfDeaths": 0.7736,
+    "under5ShareOfPopulation": 0.1407
   },
   {
     "name": "Madagascar",
@@ -272,7 +320,9 @@
     "malariaCasesPerYear": 3838500.0,
     "malariaDeathsPerYear": 9826.0,
     "birthsPerYear": 1001244,
-    "annualGrowthRate": 0.024865
+    "annualGrowthRate": 0.024865,
+    "under5ShareOfDeaths": 0.4444,
+    "under5ShareOfPopulation": 0.1471
   },
   {
     "name": "Malawi",
@@ -283,7 +333,9 @@
     "malariaCasesPerYear": 6351837.0,
     "malariaDeathsPerYear": 7709.0,
     "birthsPerYear": 662289,
-    "annualGrowthRate": 0.025778
+    "annualGrowthRate": 0.025778,
+    "under5ShareOfDeaths": 0.4018,
+    "under5ShareOfPopulation": 0.1459
   },
   {
     "name": "Mali",
@@ -294,7 +346,9 @@
     "malariaCasesPerYear": 8724325.0,
     "malariaDeathsPerYear": 12021.0,
     "birthsPerYear": 951445,
-    "annualGrowthRate": 0.030146
+    "annualGrowthRate": 0.030146,
+    "under5ShareOfDeaths": 0.5708,
+    "under5ShareOfPopulation": 0.1749
   },
   {
     "name": "Mauritania",
@@ -305,7 +359,9 @@
     "malariaCasesPerYear": 234338.0,
     "malariaDeathsPerYear": 599.0,
     "birthsPerYear": 172885,
-    "annualGrowthRate": 0.029277
+    "annualGrowthRate": 0.029277,
+    "under5ShareOfDeaths": 0.2097,
+    "under5ShareOfPopulation": 0.1593
   },
   {
     "name": "Mozambique",
@@ -316,7 +372,9 @@
     "malariaCasesPerYear": 10932252.0,
     "malariaDeathsPerYear": 16308.0,
     "birthsPerYear": 1260855,
-    "annualGrowthRate": 0.029529
+    "annualGrowthRate": 0.029529,
+    "under5ShareOfDeaths": 0.6320,
+    "under5ShareOfPopulation": 0.1685
   },
   {
     "name": "Namibia",
@@ -327,7 +385,9 @@
     "malariaCasesPerYear": 132419.0,
     "malariaDeathsPerYear": 92.0,
     "birthsPerYear": 76715,
-    "annualGrowthRate": 0.027462
+    "annualGrowthRate": 0.027462,
+    "under5ShareOfDeaths": 1.0000,
+    "under5ShareOfPopulation": 0.1382
   },
   {
     "name": "Niger",
@@ -338,7 +398,9 @@
     "malariaCasesPerYear": 8518948.0,
     "malariaDeathsPerYear": 26305.0,
     "birthsPerYear": 1095892,
-    "annualGrowthRate": 0.03267
+    "annualGrowthRate": 0.03267,
+    "under5ShareOfDeaths": 0.9104,
+    "under5ShareOfPopulation": 0.1784
   },
   {
     "name": "Nigeria",
@@ -349,7 +411,9 @@
     "malariaCasesPerYear": 69892975.0,
     "malariaDeathsPerYear": 180429.0,
     "birthsPerYear": 7509758,
-    "annualGrowthRate": 0.020958
+    "annualGrowthRate": 0.020958,
+    "under5ShareOfDeaths": 0.9164,
+    "under5ShareOfPopulation": 0.1471
   },
   {
     "name": "Rwanda",
@@ -360,7 +424,9 @@
     "malariaCasesPerYear": 1509453.0,
     "malariaDeathsPerYear": 3862.0,
     "birthsPerYear": 395578,
-    "annualGrowthRate": 0.021933
+    "annualGrowthRate": 0.021933,
+    "under5ShareOfDeaths": 0.2720,
+    "under5ShareOfPopulation": 0.1346
   },
   {
     "name": "São Tomé and Príncipe",
@@ -371,7 +437,9 @@
     "malariaCasesPerYear": 4656.0,
     "malariaDeathsPerYear": 0.0,
     "birthsPerYear": 6507,
-    "annualGrowthRate": 0.019986
+    "annualGrowthRate": 0.019986,
+    "under5ShareOfDeaths": 0.7500,
+    "under5ShareOfPopulation": 0.1328
   },
   {
     "name": "Senegal",
@@ -382,7 +450,9 @@
     "malariaCasesPerYear": 293979.0,
     "malariaDeathsPerYear": 752.0,
     "birthsPerYear": 531890,
-    "annualGrowthRate": 0.024645
+    "annualGrowthRate": 0.024645,
+    "under5ShareOfDeaths": 0.4297,
+    "under5ShareOfPopulation": 0.1356
   },
   {
     "name": "Sierra Leone",
@@ -393,7 +463,9 @@
     "malariaCasesPerYear": 2489037.0,
     "malariaDeathsPerYear": 7192.0,
     "birthsPerYear": 258903,
-    "annualGrowthRate": 0.02232
+    "annualGrowthRate": 0.02232,
+    "under5ShareOfDeaths": 0.9308,
+    "under5ShareOfPopulation": 0.1375
   },
   {
     "name": "Somalia",
@@ -404,7 +476,9 @@
     "malariaCasesPerYear": 1008178.0,
     "malariaDeathsPerYear": 2580.0,
     "birthsPerYear": 788763,
-    "annualGrowthRate": 0.032539
+    "annualGrowthRate": 0.032539,
+    "under5ShareOfDeaths": 0.3462,
+    "under5ShareOfPopulation": 0.1858
   },
   {
     "name": "South Africa",
@@ -415,7 +489,9 @@
     "malariaCasesPerYear": 794.0,
     "malariaDeathsPerYear": 9.0,
     "birthsPerYear": 1186793,
-    "annualGrowthRate": 0.014275
+    "annualGrowthRate": 0.014275,
+    "under5ShareOfDeaths": 1.0000,
+    "under5ShareOfPopulation": 0.0931
   },
   {
     "name": "South Sudan",
@@ -426,7 +502,9 @@
     "malariaCasesPerYear": 3030451.0,
     "malariaDeathsPerYear": 7836.0,
     "birthsPerYear": 328308,
-    "annualGrowthRate": 0.0236
+    "annualGrowthRate": 0.0236,
+    "under5ShareOfDeaths": 0.5240,
+    "under5ShareOfPopulation": 0.1292
   },
   {
     "name": "Sudan",
@@ -437,7 +515,9 @@
     "malariaCasesPerYear": 4997795.0,
     "malariaDeathsPerYear": 12794.0,
     "birthsPerYear": 1682049,
-    "annualGrowthRate": 0.022408
+    "annualGrowthRate": 0.022408,
+    "under5ShareOfDeaths": 0.3451,
+    "under5ShareOfPopulation": 0.1528
   },
   {
     "name": "Tanzania",
@@ -448,7 +528,9 @@
     "malariaCasesPerYear": 9393769.0,
     "malariaDeathsPerYear": 25501.0,
     "birthsPerYear": 2346391,
-    "annualGrowthRate": 0.029514
+    "annualGrowthRate": 0.029514,
+    "under5ShareOfDeaths": 0.2905,
+    "under5ShareOfPopulation": 0.1623
   },
   {
     "name": "Togo",
@@ -459,7 +541,9 @@
     "malariaCasesPerYear": 2428306.0,
     "malariaDeathsPerYear": 3630.0,
     "birthsPerYear": 268455,
-    "annualGrowthRate": 0.023548
+    "annualGrowthRate": 0.023548,
+    "under5ShareOfDeaths": 0.5760,
+    "under5ShareOfPopulation": 0.1380
   },
   {
     "name": "Uganda",
@@ -470,7 +554,9 @@
     "malariaCasesPerYear": 12222740.0,
     "malariaDeathsPerYear": 19170.0,
     "birthsPerYear": 1712750,
-    "annualGrowthRate": 0.030087
+    "annualGrowthRate": 0.030087,
+    "under5ShareOfDeaths": 0.6477,
+    "under5ShareOfPopulation": 0.1632
   },
   {
     "name": "Zambia",
@@ -481,7 +567,9 @@
     "malariaCasesPerYear": 5872048.0,
     "malariaDeathsPerYear": 8439.0,
     "birthsPerYear": 685565,
-    "annualGrowthRate": 0.02791
+    "annualGrowthRate": 0.02791,
+    "under5ShareOfDeaths": 0.3127,
+    "under5ShareOfPopulation": 0.1521
   },
   {
     "name": "Zimbabwe",
@@ -492,6 +580,8 @@
     "malariaCasesPerYear": 481873.0,
     "malariaDeathsPerYear": 1233.0,
     "birthsPerYear": 496917,
-    "annualGrowthRate": 0.017031
+    "annualGrowthRate": 0.017031,
+    "under5ShareOfDeaths": 1.0000,
+    "under5ShareOfPopulation": 0.1412
   }
 ]

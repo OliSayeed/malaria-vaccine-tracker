@@ -4,8 +4,8 @@
 Source: WHO Global Health Observatory, indicator MORT_100 (number of deaths in
 children aged under 5, by cause), cause CHILDCAUSE_CH8 (malaria). Writes the
 tracker's countries and the global total to sources/who-under5-malaria-deaths.csv.
-Countries WHO doesn't publish are left blank. Behind reports/age-specific-risk.md;
-the site doesn't use this file.
+Countries WHO doesn't publish are left blank. scripts/build-under5-risk.py
+turns them into the shares the site uses.
 
     python3 scripts/fetch-who-under5-malaria.py [YEAR]     # default 2024
 

@@ -21,6 +21,10 @@ const VaccineEngine = (function() {
   let currentRolloutMonths = 6;  // Can be set to 6 or 12
   let currentEligibilityMode = 'all';  // 'all' = all children in malaria areas; 'gavi' = Gavi target (85% of moderate/high transmission)
 
+  // Whose malaria risk vaccinated children carry: 'all-ages' = the average for everyone
+  // at risk; 'under-5' = under-5s' own. null = the default in config.json.
+  let currentRiskMethod = null;
+
   // Cache for getTotals results (cleared when settings change)
   const totalsCache = new Map();
 
@@ -84,6 +88,24 @@ const VaccineEngine = (function() {
   function setEligibilityMode(mode) {
     if (mode === 'all' || mode === 'gavi') {
       currentEligibilityMode = mode;
+      totalsCache.clear();
+      impactCache.clear();
+      seriesCache.clear();
+    }
+  }
+
+  function getDefaultRiskMethod() {
+    return config.childRisk?.default === 'under-5' ? 'under-5' : 'all-ages';
+  }
+
+  function getRiskMethod() {
+    return currentRiskMethod || getDefaultRiskMethod();
+  }
+
+  // Set the risk method: 'all-ages', 'under-5', or null for the default
+  function setRiskMethod(method) {
+    if (method === null || method === 'all-ages' || method === 'under-5') {
+      currentRiskMethod = method;
       totalsCache.clear();
       impactCache.clear();
       seriesCache.clear();
@@ -173,6 +195,30 @@ const VaccineEngine = (function() {
   function getDeathsPerMillion(country) {
     if (!country.populationAtRisk || country.populationAtRisk === 0) return 0;
     return (country.malariaDeathsPerYear / country.populationAtRisk) * 1e6;
+  }
+
+  // Malaria cases and deaths per vaccinated child per year, before and after they turn 5.
+  // With the 'all-ages' method both are the country's average for everyone at risk.
+  // With 'under-5', the average is split using under-5s' share of cases or deaths and
+  // their share of the population (reports/age-specific-risk.md).
+  function getChildRates(country) {
+    const cases = getCasesPerMillion(country) / 1e6;
+    const deaths = getDeathsPerMillion(country) / 1e6;
+    const pop = country.under5ShareOfPopulation;
+    if (getRiskMethod() === 'all-ages' || !(pop > 0 && pop < 1)) {
+      return { under5: { cases, deaths }, over5: { cases, deaths } };
+    }
+    const caseShare = config.childRisk?.under5ShareOfCases ?? 0.35;
+    const deathShare = country.under5ShareOfDeaths ?? 0.75;
+    return {
+      under5: { cases: cases * caseShare / pop, deaths: deaths * deathShare / pop },
+      over5: { cases: cases * (1 - caseShare) / (1 - pop), deaths: deaths * (1 - deathShare) / (1 - pop) }
+    };
+  }
+
+  // Months from dose 3 to a child's fifth birthday
+  function getMonthsToAgeFive() {
+    return 60 - (config.childRisk?.ageAtDose3Months ?? 7);
   }
 
   function clampProjectionYear(year) {
@@ -460,6 +506,20 @@ const VaccineEngine = (function() {
     return (sum * dt) / T;
   }
 
+  // Months from the start of a roll-out until its average child turns 5
+  function getRampUpMonthsToAgeFive() {
+    return getDoseTiming().dose3 + currentRolloutMonths / 2 + getMonthsToAgeFive();
+  }
+
+  // Years of full protection per child `months` after a roll-out starts, split at age 5
+  function getProtectionYears(vaccine, months, doses) {
+    const total = calculateCumulativeAvgEfficacy(vaccine, months, doses) * (months / 12);
+    const cutoff = getRampUpMonthsToAgeFive();
+    if (months <= cutoff) return { under5: total, over5: 0 };
+    const under5 = calculateCumulativeAvgEfficacy(vaccine, cutoff, doses) * (cutoff / 12);
+    return { under5, over5: total - under5 };
+  }
+
   // ===== Impact Calculations =====
 
   // Calculate impact for a single shipment using the full model:
@@ -499,26 +559,22 @@ const VaccineEngine = (function() {
     let totalCases = 0, totalLives = 0;
 
     // Malaria burden rates
-    const casesPerPersonPerYear = getCasesPerMillion(country) / 1e6;
-    const deathsPerPersonPerYear = getDeathsPerMillion(country) / 1e6;
+    const { under5, over5 } = getChildRates(country);
 
     for (const gen of generations) {
       const genMonths = monthsSinceShipment - gen.delayMonths;
       if (genMonths <= 0) continue;
 
-      const genYears = genMonths / 12;
       const genChildren4Dose = children4Dose * gen.fraction;
       const genChildren3Dose = children3DoseOnly * gen.fraction;
 
-      // 4-dose children: use full efficacy curve
-      const avgEfficacy4 = calculateCumulativeAvgEfficacy(shipment.vaccine, genMonths, 4);
-      totalCases += genChildren4Dose * avgEfficacy4 * casesPerPersonPerYear * genYears;
-      totalLives += genChildren4Dose * avgEfficacy4 * deathsPerPersonPerYear * genYears;
-
-      // 3-dose children: use shifted efficacy curve (decays faster)
-      const avgEfficacy3 = calculateCumulativeAvgEfficacy(shipment.vaccine, genMonths, 3);
-      totalCases += genChildren3Dose * avgEfficacy3 * casesPerPersonPerYear * genYears;
-      totalLives += genChildren3Dose * avgEfficacy3 * deathsPerPersonPerYear * genYears;
+      // 4-dose children use the full efficacy curve; 3-dose children the shifted one
+      const p4 = getProtectionYears(shipment.vaccine, genMonths, 4);
+      const p3 = getProtectionYears(shipment.vaccine, genMonths, 3);
+      const yearsUnder5 = genChildren4Dose * p4.under5 + genChildren3Dose * p3.under5;
+      const yearsOver5 = genChildren4Dose * p4.over5 + genChildren3Dose * p3.over5;
+      totalCases += yearsUnder5 * under5.cases + yearsOver5 * over5.cases;
+      totalLives += yearsUnder5 * under5.deaths + yearsOver5 * over5.deaths;
     }
 
     // Sanity check: cases averted cannot exceed the country's total
@@ -596,8 +652,8 @@ const VaccineEngine = (function() {
 
     const window = options.ratioWindowMonths ?? 2;  // ± months pooled for the dose-4 share
     const lag = (config.doseTimingMonths && config.doseTimingMonths.dose3to4) || 12;
-    const casesRate = getCasesPerMillion(country) / 1e6;
-    const deathsRate = getDeathsPerMillion(country) / 1e6;
+    const { under5, over5 } = getChildRates(country);
+    const yearsToAgeFive = getMonthsToAgeFive() / 12;
 
     let cases = 0, lives = 0, children3 = 0, children4 = 0;
     let anyDose3 = false, isMinimum = false, firstStart = null;
@@ -636,9 +692,11 @@ const VaccineEngine = (function() {
         const share4 = dose4Share(m);
         const n4 = r.dose3 * share4;
         const n3 = r.dose3 - n4;
-        const protectionYears = n4 * integrateEfficacy(vaccine, years, 4) + n3 * integrateEfficacy(vaccine, years, 3);
-        vCases += protectionYears * casesRate;
-        vLives += protectionYears * deathsRate;
+        const protection = (y) => n4 * integrateEfficacy(vaccine, y, 4) + n3 * integrateEfficacy(vaccine, y, 3);
+        const total = protection(years);
+        const before5 = years > yearsToAgeFive ? protection(yearsToAgeFive) : total;
+        vCases += before5 * under5.cases + (total - before5) * over5.cases;
+        vLives += before5 * under5.deaths + (total - before5) * over5.deaths;
         v3 += r.dose3;
         v4 += n4;
       }
@@ -702,10 +760,10 @@ const VaccineEngine = (function() {
       const country = countries[s.country];
       const totalProtected = (impact.childrenFullyVaccinated || 0) + (impact.children3DoseOnly || 0);
       if (country && impact.yearsElapsed > 0 && totalProtected > 0) {
-        const casesPerChildPerYear = getCasesPerMillion(country) / 1e6;
-        const deathsPerChildPerYear = getDeathsPerMillion(country) / 1e6;
-        casesPerYear += totalProtected * impact.currentEfficacy * casesPerChildPerYear;
-        livesPerYear += totalProtected * impact.currentEfficacy * deathsPerChildPerYear;
+        const rates = getChildRates(country);
+        const rate = impact.monthsSinceShipment > getRampUpMonthsToAgeFive() ? rates.over5 : rates.under5;
+        casesPerYear += totalProtected * impact.currentEfficacy * rate.cases;
+        livesPerYear += totalProtected * impact.currentEfficacy * rate.deaths;
       }
     }
 
@@ -1217,8 +1275,7 @@ const VaccineEngine = (function() {
 
       for (const name in countries) {
         const c = countries[name];
-        const casesPerChild = getCasesPerMillion(c) / 1e6;
-        const deathsPerChild = getDeathsPerMillion(c) / 1e6;
+        const { cases: casesPerChild, deaths: deathsPerChild } = getChildRates(c).under5;
         const eligible = getEligiblePopulation(c, ageGroup);
 
         weightedCasesAverted += eligible * casesPerChild * efficacy1yr * completionRate;
@@ -1244,8 +1301,7 @@ const VaccineEngine = (function() {
     const c = countries[region];
     if (!c) return null;
 
-    const casesPerChild = getCasesPerMillion(c) / 1e6;
-    const deathsPerChild = getDeathsPerMillion(c) / 1e6;
+    const { cases: casesPerChild, deaths: deathsPerChild } = getChildRates(c).under5;
     const casesAvertedPerChild = casesPerChild * efficacy1yr * completionRate;
     const livesSavedPerChild = deathsPerChild * efficacy1yr * completionRate;
 
@@ -1413,6 +1469,12 @@ const VaccineEngine = (function() {
     // Eligibility mode ('all' = every child; 'gavi' = Gavi 85% target)
     setEligibilityMode,
     getEligibilityMode: () => currentEligibilityMode,
+
+    // Whose malaria risk vaccinated children carry ('all-ages' or 'under-5')
+    setRiskMethod,
+    getRiskMethod,
+    getDefaultRiskMethod,
+    getChildRates,
 
     // Model internals (for debugging/visualization)
     getCascadeParams,

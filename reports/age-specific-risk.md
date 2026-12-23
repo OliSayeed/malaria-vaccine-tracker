@@ -1,19 +1,20 @@
 # Should the tracker use children's own malaria risk?
 
-**Prepared:** 23 December 2026. **Status:** for decision; nothing on the site has
-changed. **Reproduce with:** `scripts/age-risk-estimate.js`.
+**Prepared:** 23 December 2026. **Status:** built as a setting ("Malaria risk"), with
+the old method still the default. Making it the default is for decision.
 
 ## Summary
 
-- The tracker gives each vaccinated child the average malaria risk of a person of
-  any age. Under-5s are about 15% of the population but 75% of malaria deaths in the
-  WHO African Region, so this understates lives saved.
-- Using WHO's own estimates of under-5 deaths would raise **lives saved to date from
-  about 4,900 to about 21,600** (Average scenario). Assuming the vaccine protects less
-  well against death than against illness gives about 16,000.
-- **Cases averted** would go from about 2.3 million to about 5.1 million, less
-  certainly (3.7 to 6.6 million).
-- **Recommendation:** make the change, for lives and cases together.
+- By default the tracker gives each vaccinated child the average malaria risk of a
+  person of any age. Under-5s are about 15% of the population but 75% of malaria deaths
+  in the WHO African Region, so this understates lives saved.
+- Using under-5s' own risk raises **lives saved to date from about 4,900 to about
+  22,800** (Average scenario). Assuming the vaccine protects less well against death
+  than against illness gives about 17,000.
+- **Cases averted** go from about 2.3 million to about 5.2 million, less certainly (3.7
+  to 6.6 million).
+- **Recommendation:** publish the setting first, then make it the default later, with a
+  note explaining the change.
 
 ## The correction
 
@@ -33,34 +34,75 @@ To 23 December 2026, all shipments:
 | Under-5 share of deaths | Optimistic | Average | Pessimistic | Average, vs now |
 |---|--:|--:|--:|--:|
 | **Now (all-ages rate)** | 6,459 | 4,933 | 4,591 | |
-| Flat 75% (WMR 2026, regional figure) | 30,406 | 23,247 | 21,595 | ×4.7 |
-| **WHO estimates by country** | 28,240 | 21,607 | 20,048 | ×4.4 |
-| Same, with cautious efficacy (×0.75) | 21,180 | 16,205 | 15,036 | ×3.3 |
-| Same, and no 3-dose protection after 18 months | 20,845 | 15,769 | 14,000 | ×3.2 |
+| **By country (the new setting)** | 29,786 | 22,768 | 21,162 | ×4.6 |
+| By country, with cautious efficacy (×0.75) | 22,340 | 17,076 | 15,871 | ×3.5 |
+| Same, and no 3-dose protection after 18 months | 22,001 | 16,637 | 14,823 | ×3.4 |
+| Flat 75% (WMR 2026, regional figure) | 30,408 | 23,249 | 21,596 | ×4.7 |
 
-**WHO estimates by country** are under-5 malaria deaths for 2024 from the Global Health
-Observatory (`sources/who-under5-malaria-deaths.csv`), divided by all-age deaths for
-2024 from the World Malaria Report (WMR) annex. WHO publishes nothing for 17 of our 45
-countries, including DRC and Ethiopia. They get the share they must have between them
-for WHO's global total to add up: 77%.
+**Where the shares come from** (`sources/under5-risk-shares.csv`):
 
-| Country | WHO under-5 share | Now | Flat 75% | WHO by country |
+- **27 countries: WHO.** Under-5 malaria deaths for 2024 (Global Health Observatory)
+  divided by all-age deaths for 2024 (World Malaria Report annex). Where the under-5
+  figure is the larger of the two (three countries with few deaths), the share is
+  capped at 100%.
+- **14 countries, including DRC and Ethiopia: derived.** WHO doesn't publish their under-5
+  figure, so it is worked out from the method in WMR 2026, Annex 1.
+- **Burkina Faso: the remainder** of WHO's global total. WHO adjusts its figures separately,
+  so the method can't reproduce them.
+- **Botswana, Eswatini, and São Tomé and Príncipe: the regional 75%.** They had one death
+  or none, so a share would mean nothing.
+
+The derived figures, before Burkina Faso, add up to about 161,000 of the 169,000 deaths
+WHO's global total leaves for these countries.
+
+| Country | Under-5 share | Basis | Now | By country | Flat 75% |
+|---|--:|---|--:|--:|--:|
+| DRC | 95% | derived | 1,496 | 7,784 | 6,159 |
+| Nigeria | 92% | WHO | 376 | 2,343 | 1,917 |
+| Niger | 91% | WHO | 322 | 1,641 | 1,352 |
+| Mozambique | 63% | WHO | 320 | 1,200 | 1,425 |
+| Burkina Faso | 68% | remainder | 264 | 1,226 | 1,359 |
+| Sierra Leone | 93% | WHO | 262 | 1,775 | 1,430 |
+| South Sudan | 52% | WHO | 261 | 1,057 | 1,513 |
+| Uganda | 65% | WHO | 237 | 942 | 1,090 |
+| Ghana | 13% | WHO | 215 | 223 | 1,290 |
+| Malawi | 40% | WHO | 125 | 344 | 642 |
+
+DRC is now a third of the total and its share is derived, so it is the figure most worth
+checking.
+
+## Why is Ghana's share so low?
+
+WHO estimates that Ghana had 10,557 malaria deaths in 2024, of which 1,367 (13%) were
+under 5. In Nigeria it is 92%. The odd part is the 10,557, not the 1,367.
+
+| Ghana, WHO estimates | 2000 | 2006 | 2015 | 2024 |
 |---|--:|--:|--:|--:|
-| DRC (not published) | 77% | 1,496 | 6,158 | 6,351 |
-| Nigeria | 92% | 376 | 1,917 | 2,342 |
-| Niger | 91% | 322 | 1,352 | 1,641 |
-| Mozambique | 63% | 320 | 1,424 | 1,200 |
-| Burkina Faso (not published) | 77% | 264 | 1,359 | 1,402 |
-| Sierra Leone | 93% | 262 | 1,429 | 1,774 |
-| South Sudan | 52% | 261 | 1,513 | 1,057 |
-| Uganda | 65% | 237 | 1,091 | 942 |
-| Ghana | 13% | 215 | 1,290 | 223 |
-| Malawi | 40% | 125 | 641 | 344 |
+| Under-5 deaths | 10,725 | 7,370 | 3,268 | 1,367 |
+| Deaths at 5 and over (total less under-5s) | 5,196 | 6,087 | 7,668 | 9,190 |
+| Total | 15,921 | 13,457 | 10,936 | 10,557 |
+| Under-5 share | 67% | 55% | 30% | 13% |
 
-**The total is solid; some countries aren't.** Ghana's share (13%), like Kenya's (17%),
-is implausibly low. WHO builds its under-5 and all-age figures in different ways, and
-they don't always fit together. Ghana's lives saved would hardly change, while its
-neighbours' would rise about fivefold.
+- **Under-5 deaths** are estimated each year from data on what children die of. They fell 87%.
+- **Deaths at older ages** aren't estimated each year. WHO works out a rate from the
+  under-5 rate in 2006, then keeps it the same per person at risk in later years. So they grow
+  with the population, however much malaria falls.
+
+Holding that rate fixed reproduces WHO's 2024 under-5 figure exactly in Ghana, Zambia and
+Malawi, and to within one death in Kenya. WMR 2026 describes the method, though its wording is
+unclear and the formula appears to be labelled the wrong way round, so this is my reading
+backed by that test.
+
+**What it means for the tracker:**
+
+- The new method in effect uses under-5 deaths per under-5, so the fixed rate at older ages
+  drops out. Ghana's new figure is sounder than its old one.
+- Ghana's lives saved barely change (215 to 223) because two things cancel out: young
+  children's higher risk, and an all-ages total that is probably too high.
+- **A flat 75% would be wrong for Ghana.** It implies about 7,900 under-5 deaths a year,
+  nearly six times WHO's estimate. The same goes for Kenya, Zambia and Tanzania. This is the main
+  reason to use shares by country.
+- WHO's under-5 figure is itself uncertain (938 to 1,797).
 
 ## Does the vaccine protect as well against death?
 
@@ -97,12 +139,12 @@ may be more likely to be brought to a clinic, so that could overstate it.
 |---|--:|--:|
 | **Now (all-ages rate)** | 2.3 million | |
 | 25% | 3.7 million | ×1.6 |
-| **35%** | 5.1 million | ×2.2 |
+| **35%** | 5.2 million | ×2.2 |
 | 45% | 6.6 million | ×2.9 |
 
 **Lives and cases should change together.** Changing only lives would imply about 1
 death per 100 cases averted, against 1 in 450 across all ages. With both changed it's
-about 1 in 240, which is plausible for young children.
+about 1 in 225, which is plausible for young children.
 
 ## Would the new figures be believable?
 
@@ -111,7 +153,7 @@ protection at the 45-country average rate:
 
 | | Now | Corrected | Published models |
 |---|--:|--:|---|
-| RTS,S | 1.0 | 4.5 | 4.8, range 1.9 to 8.6 ([Lancet 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4723722/)) |
+| RTS,S | 1.0 | 4.4 | 4.8, range 1.9 to 8.6 ([Lancet 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4723722/)) |
 | R21 | 1.4 | 6 | About 6 (*from a search summary; paper not opened*) |
 
 Gavi's figure, which isn't split by vaccine, is about 3.4 (`external-validation.md`).
@@ -120,35 +162,36 @@ models and above Gavi's, so it could no longer be called conservative. The publi
 models cover areas with moderate to high transmission over longer periods, so the match
 is a check on scale, not proof.
 
+## What was built
+
+- **A "Malaria risk" setting** beside the tracker's other controls: *All-ages average*
+  (default) or *Under-5s*. It changes lives, cases and cost per life or case in every view,
+  with a note at the top of the page while it's on. Share links keep it.
+- **The higher rate ends at age 5**, when a lower over-5 rate takes over. No child in
+  the model is that old yet.
+- **One line sets the default:** `childRisk.default` in `data/config.json`. The tests lock
+  in both methods' results.
+- **Not changed:** national burden figures, the number of children vaccinated, and the
+  allocator. The allocator divides all malaria deaths by one year's births, which gives a rate
+  5 to 7 times higher than even the new one. Sharing this rate would settle that open
+  question too (Option B in `allocator-engine-refactor.md`).
+
 ## Recommendation
 
-1. **Change lives and cases together.** Use WHO's estimates by country for deaths and
-   35% for cases.
-2. **Decide what to do about Ghana, Kenya and similar cases.** I'd use WHO's figures as
-   they are, for consistency, and add a note. The alternative is a flat 75% everywhere,
-   which gives a similar total and steadier country figures, but ignores real
-   differences.
-3. **End the higher rate at age 5.** No child in the model is more than about three
-   years past dose 3, so this barely matters yet. It will from about 2028.
-4. **Explain it prominently.** The headline would rise more than fourfold with no new
-   vaccinations. Say why on the site, and give the figure under the old method.
-
-In the code, the rates are used in four places in `engine.js`: shipment impact, current
-yearly impact, country-reported impact, and cost-effectiveness. All four should use one
-new "rate for vaccinated children" function, so that national burden rates stay as they
-are. `data/countries.json` would gain one field per country. Cost per life saved would
-fall by the same factor as lives saved rises.
-
-The allocator needs a decision at the same time. It divides all malaria deaths by one
-year's births, which gives a rate 5 to 7 times higher than even the corrected one. A
-shared under-5 rate would settle that open question too (Option B in
-`allocator-engine-refactor.md`).
+1. **Publish the setting with the default unchanged.** The headline doesn't move, and
+   people can see the effect for themselves.
+2. **Make under-5 risk the default later**, ideally with another update such as the
+   country-reported data. Beside the headline, say that the method changed, that no new
+   vaccinations explain the rise, and what the old method gives.
+3. **Tell anyone quoting the current figures first**, including 1Day Africa.
 
 ## Limits of this analysis
 
 - WHO's under-5 shares for 2024 are applied to burden for 2025.
+- The 35% share of cases is the same everywhere. In a country like Ghana, where children's
+  deaths have fallen fast, cases averted may be overstated relative to lives saved.
 - It assumes under-5s are the same share of people at risk as of the whole population.
 - Young children's risk varies by age, and countries often start in high-burden areas.
-  Neither is modelled; both probably mean lives saved is still somewhat understated.
+  Neither is modelled; including them would probably raise lives saved.
 - The model has no rebound (more malaria later among children protected early), which
   works the other way.

@@ -1592,3 +1592,26 @@ canvas{ width:100%; height:auto; display:block; }
 .cd-chart-wrap .y-label{
   left:0;
 }
+
+/* Shown on every view while the malaria risk setting isn't the default */
+.risk-note{
+  max-width:1100px;
+  margin:12px auto 0;
+  padding:8px 14px;
+  border:1px solid #e0c36a;
+  border-radius:8px;
+  background:#fff8e1;
+  color:#4d3b00;
+  font-size:14px;
+  text-align:center;
+}
+.risk-note.hidden{ display:none; }
+.risk-note button{
+  border:0;
+  background:none;
+  color:inherit;
+  font:inherit;
+  font-weight:600;
+  text-decoration:underline;
+  cursor:pointer;
+}

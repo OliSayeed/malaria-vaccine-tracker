@@ -169,15 +169,14 @@ Running the collection:
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
   limits support to up to 70% of moderate- and high-transmission areas. The
   engine's `gavi` mode uses it, but the site doesn't offer that mode.
-- [ ] **Age-specific risk: decide.** Written up on 23 Dec 2026 in
-  `reports/age-specific-risk.md` (figures from `scripts/age-risk-estimate.js`).
-  Impact applies the all-ages rate to vaccinated young children. Using WHO's
-  under-5 deaths by country would raise lives saved to date from about 4,900 to
-  about 21,600 (about 16,000 with cautious efficacy against death), and cases
-  averted from about 2.3 to about 5.1 million (Average scenario). The report
-  recommends changing both together. To decide: whether to go ahead, and
-  whether to use WHO's figures by country or a flat 75% (WHO's give Ghana an
-  implausibly low share). The site is unchanged.
+- [ ] **Age-specific risk: decide when to make it the default.** Built on 23 Dec
+  2026 as a "Malaria risk" setting; the site still shows the all-ages method by
+  default. Under-5s' own risk raises lives saved to date from about 4,900 to about
+  22,800, and cases averted from about 2.3 to about 5.2 million (Average
+  scenario), so a sudden switch could look jarring. Suggested: publish the
+  setting first, then switch `childRisk.default` in `data/config.json` with a note
+  on the page. Reasoning, and why Ghana's share is so low:
+  `reports/age-specific-risk.md`. The allocator doesn't use it yet.
 
 ## Allocator
 

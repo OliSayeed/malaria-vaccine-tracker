@@ -37,6 +37,7 @@ function series(start, n, set = {}, figuresTo = null) {
 
 (async () => {
   const E = await loadEngine();
+  E.setRiskMethod("all-ages");  // the checks below use all-ages rates; under-5s' are tested at the end
   const c = E.countries["Ghana"];
   const casesRate = c.malariaCasesPerYear / c.populationAtRisk;
   const deathsRate = c.malariaDeathsPerYear / c.populationAtRisk;
@@ -100,6 +101,27 @@ function series(start, n, set = {}, figuresTo = null) {
   const got = { casesAverted: Math.round(g.casesAverted), livesSaved: Math.round(g.livesSaved) };
   check("synthetic three-year series matches the locked result",
     got.casesAverted === GOLDEN.casesAverted && got.livesSaved === GOLDEN.livesSaved, JSON.stringify(got));
+
+  // Under-5 risk: higher rates up to age 5, then the lower over-5 rate.
+  const long = new Date(start + 7 * YEAR_MS), five = E.config.childRisk.ageAtDose3Months;
+  const s7 = series("2024-01", 84, { "2024-01": { dose3: 1000 } });
+  const age5 = new Date(start + (60 - five) / 12 * YEAR_MS);
+  const base1 = E.calculateCohortImpact("Ghana", s1, oneYear), baseAt5 = E.calculateCohortImpact("Ghana", s7, age5);
+  const base7 = E.calculateCohortImpact("Ghana", s7, long);
+  E.setRiskMethod("under-5");
+  const u1 = E.calculateCohortImpact("Ghana", s1, oneYear), u7 = E.calculateCohortImpact("Ghana", s7, long);
+  const young = c.under5ShareOfDeaths / c.under5ShareOfPopulation;
+  const older = (1 - c.under5ShareOfDeaths) / (1 - c.under5ShareOfPopulation);
+  check("under-5 risk: lives scale by share of deaths / share of population",
+    close(u1.livesSaved, base1.livesSaved * young));
+  check("under-5 risk: cases scale by share of cases / share of population",
+    close(u1.casesAverted, base1.casesAverted * E.config.childRisk.under5ShareOfCases / c.under5ShareOfPopulation));
+  check("under-5 risk: the over-5 rate applies after the fifth birthday",
+    close(u7.livesSaved, baseAt5.livesSaved * young + (base7.livesSaved - baseAt5.livesSaved) * older, 1e-3));
+  const r = E.getChildRates(c), w = c.under5ShareOfPopulation;
+  check("under-5 and over-5 rates average back to the all-ages rate",
+    close(r.under5.deaths * w + r.over5.deaths * (1 - w), deathsRate) && close(r.under5.cases * w + r.over5.cases * (1 - w), casesRate));
+  E.setRiskMethod(null);
 
   console.log(failures ? `\n${failures} test(s) failed.` : "\nAll cohort tests passed.");
   process.exit(failures ? 1 : 0);

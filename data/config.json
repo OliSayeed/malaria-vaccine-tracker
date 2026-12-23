@@ -64,6 +64,11 @@
     "RTS,S": 5.80,
     "R21": 2.99
   },
+  "childRisk": {
+    "default": "all-ages",
+    "under5ShareOfCases": 0.35,
+    "ageAtDose3Months": 7
+  },
   "dosesPerChild": 4,
   "gaviTargetPct": 0.85,
   "ageGroups": {

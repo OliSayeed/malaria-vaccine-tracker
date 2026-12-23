@@ -9,6 +9,7 @@
 </head>
 <body>
   <div id="dataStatus" class="status-banner hidden" role="status" aria-live="polite"></div>
+  <div id="riskNote" class="risk-note hidden" role="status"><span id="riskNoteText"></span> <button id="riskNoteReset" type="button">Reset</button></div>
 
   <!-- Info tab (right edge, always visible) -->
   <button id="infoBtn" class="info-btn" aria-label="About the model">
@@ -141,7 +142,7 @@
         <ul class="assumptions-list">
           <li><strong>Administration timing:</strong> The model assumes linear roll-out of doses over 6-12 months. Actual timing varies by country and may be faster or slower.</li>
           <li><strong>Completion rates:</strong> Based on limited real-world data from early roll-outs. Rates may improve as programs mature.</li>
-          <li><strong>Children's higher risk:</strong> The model applies each country's malaria case and death rates for everyone living in areas at risk to the vaccinated children. Young children are at considerably higher risk than the average person, especially of dying from malaria, so this is a conservative simplification: cases averted and lives saved are likely to be underestimates.</li>
+          <li><strong>Children's higher risk:</strong> With <em>Malaria risk</em> set to <em>All-ages average</em>, vaccinated children get each country's malaria case and death rates for everyone living in areas at risk. Young children are at considerably higher risk than that, especially of dying from malaria, so cases averted and lives saved are likely to be underestimates. Set to <em>Under-5s</em>, the model uses young children's own risk until they turn five. That share of deaths comes from WHO's 2024 estimates by country, or is worked out from WHO's method where WHO doesn't publish a figure (17 of 45 countries, including the DRC and Ethiopia). Under-5s' share of cases is less certain: 35% is used everywhere, based on cases reported by health services (<a href="https://github.com/OliSayeed/malaria-vaccine-tracker/blob/main/reports/age-specific-risk.md" target="_blank" rel="noopener noreferrer">details</a>).</li>
           <li><strong>Efficacy extrapolation:</strong> Long-term efficacy (beyond clinical trial follow-up) is extrapolated and uncertain.</li>
           <li><strong>Uniform efficacy:</strong> The model assumes vaccine efficacy is the same across all countries. Real-world efficacy may vary by malaria transmission intensity.</li>
           <li><strong>No seasonality:</strong> Malaria transmission seasonality is not modeled; incidence is treated as uniform throughout the year.</li>
@@ -352,6 +353,19 @@
             <option value="12">One year</option>
           </select>
           <button class="info-tooltip-btn" data-tooltip="rollout-period" aria-label="More info">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10 9v5M10 6v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div>
+          <label class="lbl" for="riskMethod">Malaria risk</label>
+          <select id="riskMethod">
+            <option value="all-ages" selected>All-ages average</option>
+            <option value="under-5">Under-5s</option>
+          </select>
+          <button class="info-tooltip-btn" data-tooltip="malaria-risk" aria-label="More info">
             <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
               <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
               <path d="M10 9v5M10 6v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -807,6 +821,13 @@
         One year: more conservative assumption.</p>
         <p>Third doses occur two months after first doses, so protection starts building between month 2 and month 8 (for six-month roll-out) or month 2 and month 14 (for twelve-month roll-out).</p>
       </div>
+      <div data-tooltip-id="malaria-risk">
+        <strong>Malaria risk</strong>
+        <p>Whose risk of malaria vaccinated children are assumed to have.</p>
+        <p><strong>All-ages average:</strong> the average for everyone living in areas at risk. This is simple but conservative.<br>
+        <strong>Under-5s:</strong> young children's own risk, based on WHO estimates of malaria deaths in under-5s. In many countries they are several times more likely than average to die from malaria.</p>
+        <p>The number of children vaccinated is the same either way.</p>
+      </div>
       <div data-tooltip-id="coverage-pct">
         <strong>Coverage percentage</strong>
         <p>Percentage of eligible children in the selected age window who have completed the full four-dose vaccination course.</p>
@@ -1005,7 +1026,7 @@
     </div>
   </footer>
 
-  <script src="engine.js?v=20260519a"></script>
-  <script src="app.js?v=20260519a" defer></script>
+  <script src="engine.js?v=20261223a"></script>
+  <script src="app.js?v=20261223a" defer></script>
 </body>
 </html>
