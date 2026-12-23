@@ -176,7 +176,7 @@ def validate_vaccine(ws, col, first, last, lang="en"):
     # A typed-in list can't contain "RTS,S" (it has a comma), so the options
     # live on the hidden 'Lists' sheet.
     L = get_column_letter(col)
-    dv = DataValidation(type="list", formula1="=Lists!$A$1:$A$2", allow_blank=True,
+    dv = DataValidation(type="list", formula1="Lists!$A$1:$A$2", allow_blank=True,
                         showErrorMessage=True, errorTitle=title, error=msg)
     dv.add(f"{L}{first}:{L}{last}")
     ws.add_data_validation(dv)
@@ -248,7 +248,7 @@ def build(country, shipments, end=END_MONTH, lang="en", extend=None):
         lists.cell(row=i, column=1, value=p)
     for i, opt in enumerate(S["publish_options"], start=1):
         lists.cell(row=i, column=2, value=opt)
-    lists.sheet_state = "veryHidden"   # not shown, and can't be unhidden from the menu
+    lists.sheet_state = "hidden"
 
     end_label = f"{end[0]:04d}-{end[1]:02d}"
 
@@ -279,10 +279,18 @@ def build(country, shipments, end=END_MONTH, lang="en", extend=None):
         if kind != "country":
             a.protection = UNLOCKED
         if kind == "publish":
-            dv = DataValidation(type="list", formula1=f"=Lists!$B$1:$B${len(S['publish_options'])}",
+            dv = DataValidation(type="list", formula1=f"Lists!$B$1:$B${len(S['publish_options'])}",
                                 allow_blank=True)
             dv.add(f"B{r}")
             about.add_data_validation(dv)
+            # Also written out beside the question, in case the dropdown is
+            # lost when the workbook is converted (as Google Sheets has done).
+            # The importer doesn't read this column.
+            about.column_dimensions["C"].width = 70
+            c = about.cell(row=r, column=3, value=S["publish_choose"] + "\n" + "\n".join(
+                f"- {opt}" for opt in S["publish_options"]))
+            c.alignment = WRAP
+            about.row_dimensions[r].height = 80
     protect(about)
 
     # --- Monthly (national) ---------------------------------------------

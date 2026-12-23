@@ -141,6 +141,7 @@ STRINGS["en"] = {
         "In your view, what are the main reasons children miss later doses?",
         "Are any of the figures in this workbook likely to be incomplete or unreliable? For example, months when not all facilities reported.",
     ],
+    "publish_choose": "Please choose one of these:",
     "publish_options": [
         "Publish, credited to our national immunisation programme",
         "Publish only as part of totals across several countries",
@@ -276,6 +277,7 @@ STRINGS["fr"] = {
         "Certains chiffres de ce classeur sont-ils susceptibles d'être incomplets ou peu fiables ? Par exemple, des "
         "mois où toutes les formations sanitaires n'ont pas transmis leur rapport.",
     ],
+    "publish_choose": "Veuillez choisir l'une de ces options :",
     "publish_options": [
         "Publier, en citant notre programme national de vaccination",
         "Publier uniquement dans des totaux regroupant plusieurs pays",
@@ -410,6 +412,7 @@ STRINGS["pt"] = {
         "Algum dos números deste ficheiro poderá estar incompleto ou ser pouco fiável? Por exemplo, meses em que "
         "nem todas as unidades sanitárias enviaram relatório.",
     ],
+    "publish_choose": "Por favor, escolha uma destas opções:",
     "publish_options": [
         "Publicar, com crédito ao nosso programa nacional de vacinação",
         "Publicar apenas como parte de totais de vários países",

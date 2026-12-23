@@ -29,6 +29,9 @@ The shipment-based model stays as the systematic baseline.
   using the Context sheet and Notes.
 - `covering-emails.md` has draft emails to send with the workbooks, including
   what counts as complete for payment.
+- **Ghana's workbook** in `templates/` is kept as it was sent on 15 December
+  2026, without the publication options written beside the question. Don't
+  commit a rebuilt one over it.
 - `import_returned.py` checks a returned workbook in any of the three
   languages and converts it to `data/country-reports/<country>.json`. It
   refuses a workbook whose sheets, headings or month rows were changed.

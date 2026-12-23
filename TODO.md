@@ -74,6 +74,8 @@ Before the other 11 workbooks go out:
 - [ ] **Translation check.** A fluent French speaker should check the
   `_FR.xlsx` files (Burkina Faso, Côte d'Ivoire, DRC, Mali); a Portuguese
   speaker, ideally familiar with Mozambique or Angola, the `_PT.xlsx` files.
+  Also check the lines added since the review files were made:
+  `publish_choose` and `readme_extended`.
   Edit `country-data/strings.py` and rebuild; don't edit the workbooks by
   hand. Check the covering emails too. Side-by-side review files (English
   next to French, and next to Portuguese) went to Zach on 20 Dec 2026, for
@@ -98,11 +100,12 @@ Before the other 11 workbooks go out:
   Uploaded 23 Dec 2026, private to Ollie and not yet shared: Nigeria, Uganda,
   Sierra Leone, Zambia, Ethiopia. The French and Portuguese ones wait for the
   translation check.
-- [ ] **Check the publication dropdown in Google Sheets.** Exports of these
-  sheets, and of Ghana's, have no dropdown for "How may we publish this data?"
-  (About sheet, B8) or for the vaccine in By area. It may only be lost in the
-  export. Open one to see. If it's missing in the sheet itself, respondents
-  can't see the three options in the workbook.
+- [ ] **Ghana: publication options.** Ghana's sheet has no dropdown for "How
+  may we publish this data?" (lost in the conversion to Google Sheets), and the
+  options aren't listed anywhere in it. Zach should send the contact the three
+  options, word for word as in `strings.py` (`publish_options`), to type or
+  paste in. Fixed for every other country on 23 Dec 2026: the dropdowns now
+  survive, and the options are also written beside the question.
 - [ ] **Ghana sheet access.** It's shared as "anyone with the link can edit".
   Consider switching it to named people (Zach and the Ghana contact) before
   it's filled in, after checking with the contact.
