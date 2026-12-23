@@ -84,6 +84,12 @@ STRINGS["en"] = {
         ("", None),
         ("Please do not rename sheets or change column headings: we read the workbook automatically.", "bold"),
     ],
+    # Replaces the "one row for each month" rule in an extended workbook.
+    "readme_extended": [
+        ("- There is one row for each month up to {end}, including the earlier months or extra vaccine you told us "
+         "about. Fill in every month for which you have complete figures, and leave later months blank.", None),
+        ("- The grey column is blank in the rows we added for you, because our records do not cover them.", None),
+    ],
     "monthly_cols": [
         "Month (YYYY-MM)",
         "Vaccine (R21 or RTS,S)",
@@ -200,6 +206,13 @@ STRINGS["fr"] = {
         ("", None),
         ("Veuillez ne pas renommer les feuilles ni modifier les en-têtes de colonnes : nous lisons le classeur "
          "automatiquement.", "bold"),
+    ],
+    "readme_extended": [
+        ("- Il y a une ligne pour chaque mois jusqu'à {end}, y compris les mois antérieurs ou le vaccin "
+         "supplémentaire que vous nous avez signalés. Remplissez chaque mois pour lequel vous disposez de chiffres "
+         "complets, et laissez les mois suivants vides.", None),
+        ("- La colonne grise est vide dans les lignes que nous avons ajoutées pour vous, car nos données ne les "
+         "couvrent pas.", None),
     ],
     "monthly_cols": [
         "Mois (AAAA-MM)",
@@ -327,6 +340,13 @@ STRINGS["pt"] = {
         ("", None),
         ("Por favor, não mude o nome das folhas nem altere os cabeçalhos das colunas: lemos o ficheiro "
          "automaticamente.", "bold"),
+    ],
+    "readme_extended": [
+        ("- Há uma linha para cada mês até {end}, incluindo os meses anteriores ou a vacina adicional que nos "
+         "indicou. Preencha todos os meses para os quais tem números completos e deixe os meses posteriores em "
+         "branco.", None),
+        ("- A coluna cinzenta está em branco nas linhas que acrescentámos para si, porque os nossos registos não as "
+         "abrangem.", None),
     ],
     "monthly_cols": [
         "Mês (AAAA-MM)",
