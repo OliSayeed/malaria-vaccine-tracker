@@ -169,15 +169,14 @@ Running the collection:
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
   limits support to up to 70% of moderate- and high-transmission areas. The
   engine's `gavi` mode uses it, but the site doesn't offer that mode.
-- [ ] **Revisit later: age-specific risk.** Impact applies the all-ages rate
-  (cases or deaths per person at risk) to vaccinated young children. This was
-  a deliberate conservative simplification, now stated in the site's
-  limitations list. Young children carry far more than their share of malaria
-  deaths (check WMR for the under-5 share of deaths in the African Region;
-  roughly three quarters from memory, against about a sixth of the
-  population), so lives saved may be understated several-fold. A correction
-  would use under-5 deaths over under-5 population at risk, as noted in
-  `reports/allocator-engine-refactor.md`.
+- [ ] **Age-specific risk: decide.** Written up on 23 Dec 2026 in
+  `reports/age-specific-risk.md` (figures from `scripts/age-risk-estimate.js`).
+  Impact applies the all-ages rate to vaccinated young children. Using under-5
+  risk would raise lives saved to date from about 4,900 to about 21,600, and
+  cases averted from about 2.3 to about 5.1 million (Average scenario). The
+  report recommends changing both together, after getting WHO's under-5 deaths
+  by country (who.int is blocked in the cloud environment) and checking
+  efficacy against severe malaria and death. The site is unchanged.
 
 ## Allocator
 
