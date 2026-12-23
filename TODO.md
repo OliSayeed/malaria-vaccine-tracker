@@ -95,6 +95,14 @@ Before the other 11 workbooks go out:
 - [ ] **Create the Google Sheets** for each country (Claude can upload them to
   Drive). Send the `_FR`/`_PT` versions where they exist. Share each with named people,
   not "anyone with the link": the filled-in sheets hold respondents' details.
+  Uploaded 23 Dec 2026, private to Ollie and not yet shared: Nigeria, Uganda,
+  Sierra Leone, Zambia, Ethiopia. The French and Portuguese ones wait for the
+  translation check.
+- [ ] **Check the publication dropdown in Google Sheets.** Exports of these
+  sheets, and of Ghana's, have no dropdown for "How may we publish this data?"
+  (About sheet, B8) or for the vaccine in By area. It may only be lost in the
+  export. Open one to see. If it's missing in the sheet itself, respondents
+  can't see the three options in the workbook.
 - [ ] **Ghana sheet access.** It's shared as "anyone with the link can edit".
   Consider switching it to named people (Zach and the Ghana contact) before
   it's filled in, after checking with the contact.
