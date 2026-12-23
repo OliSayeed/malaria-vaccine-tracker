@@ -1,5 +1,48 @@
 # To do
 
+## To raise with Zach
+
+Notes for Ollie, 23 Dec 2026. Tick off or delete as they're settled.
+
+Holding up the workbooks:
+
+- [ ] **What counts as complete.** Proposed: every question answered (except the
+  optional last one); doses received and doses 1–4 given for every month up to the
+  latest complete one; discards as far as they're recorded. Explained gaps are
+  fine. Payment doesn't depend on what the figures show or on the publication
+  choice. Full wording: `country-data/covering-emails.md`.
+- [ ] **How payment works.** To an individual or to the programme? Who clears it on
+  the compliance side?
+- [ ] **Angola's payment.** The full $600, even if there are only questions to
+  answer? UNICEF's reports show no shipments there. The draft email says yes.
+- [ ] **Who sends the covering emails**, and whether to use our drafts.
+- [ ] **French and Portuguese reviewers.** Has anyone been found? They also need the
+  lines added since the review files were made (`publish_choose` and
+  `readme_extended` in `country-data/strings.py`), and the covering emails.
+
+Ghana (Zach to follow up with the contact):
+
+- [ ] **Definition of complete**, once agreed, if they haven't had one.
+- [ ] **Publication options.** The dropdown is missing from their sheet, so they need
+  the three options to type in:
+  - Publish, credited to our national immunisation programme
+  - Publish only as part of totals across several countries
+  - Do not publish: for the tracker team's internal use only
+- [ ] **Sheet access.** Switch from "anyone with the link can edit" to named people?
+
+The tracker's new malaria risk method (not urgent, but before it goes live):
+
+- [ ] **Explain the change.** The tracker gives vaccinated children the average
+  person's malaria risk; the new method uses under-5s' own, which is much higher.
+  Lives saved to date go from about 4,900 to about 22,800, and cases averted from
+  about 2.3 to about 5.1 million. The number of children vaccinated doesn't change.
+- [ ] **Mention the main uncertainty.** The DRC is about a third of the new total, and
+  its under-5 share is our estimate, because WHO doesn't publish one.
+- [ ] **Ask:** has 1Day Africa quoted the current figures anywhere? Any concerns
+  about the change or its timing?
+
+Background: `reports/age-specific-risk.md`.
+
 ## Country data collection (Zach's proposal)
 
 ### Background
@@ -81,10 +124,7 @@ Before the other 11 workbooks go out:
   next to French, and next to Portuguese) went to Zach on 20 Dec 2026, for
   him to find reviewers: 1Day Africa has people in Burkina Faso and the DRC,
   but Portuguese will probably need someone found.
-- [ ] **Waiting on Zach (23 Dec 2026).** Ollie is asking him about the
-  definition of a complete workbook, whether Ghana's contact has been given
-  one, Angola's payment, the payment route, translation reviewers, and who
-  sends the emails.
+- [ ] **Waiting on Zach.** See "To raise with Zach" at the top of this file.
 - [ ] **Covering emails.** Drafted 23 Dec 2026 in
   `country-data/covering-emails.md` (English, French, Portuguese, and a
   separate one for Angola), with a proposed definition of a complete workbook.
