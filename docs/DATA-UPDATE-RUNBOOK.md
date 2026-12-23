@@ -60,14 +60,19 @@ Tanzania`, `Sao Tome and Principe`).
 - In `index.html` (and `allocator.html`), update the matching "Data sources"
   line and any "20XX baseline demographics" wording.
 
-**Under-5s' share of deaths.** `under5ShareOfDeaths` and `under5ShareOfPopulation`
-drive the "Malaria risk: Under-5s" setting. After a WMR refresh, run
-`python3 scripts/fetch-who-under5-malaria.py YEAR` (the latest year WHO has), set `YEAR`
-in `scripts/build-under5-risk.py` to match, and run it with `--write`. Check
-`childRisk.under5ShareOfCases` in `data/config.json` against the report's subregional
-profiles too. The default method is still the all-ages rate, which is deliberately
-conservative; changing it is a decision in `TODO.md`, not part of a refresh. See
-`reports/age-specific-risk.md`.
+**Under-5s' shares.** `under5ShareOfDeaths`, `under5ShareOfCases` and
+`under5ShareOfPopulation` drive the "Malaria risk: Under-5s" setting. After a WMR
+refresh:
+- Run `python3 scripts/fetch-who-under5-malaria.py YEAR` (the latest year WHO has).
+- In `scripts/build-under5-risk.py`, set `YEAR` to match and update `CASE_GROUPS`
+  from the report's subregional profiles (Annex 2 in WMR 2026). Then run it with
+  `--write`.
+- Check whether some countries still need the year before `YEAR` (the script's notes
+  say why), and whether any share looks out of line with earlier years.
+- Update the percentages in the About panel.
+
+The default method is still the all-ages rate; changing it is a decision in `TODO.md`,
+not part of a refresh. See `reports/age-specific-risk.md`.
 
 ### 4. Mind these gotchas (all seen in the 2024→2025 cycle)
 - **Baseline restatements.** WHO routinely *revises prior years* on new

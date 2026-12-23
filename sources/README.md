@@ -14,11 +14,11 @@ the site**: these live here only for traceability and reproducibility.
   source, kept for comparison. See `reports/WMR-2025-data-comparison.md`.
 - `9789240117822-eng.pdf`: WMR 2025 narrative report.
 - `who-under5-malaria-deaths.csv`: WHO's estimates of malaria deaths in
-  under-5s, 2024 (Global Health Observatory, indicator MORT_100). Blank where WHO
+  under-5s, 2023 and 2024 (Global Health Observatory, indicator MORT_100). Blank where WHO
   doesn't publish the country. Made by `scripts/fetch-who-under5-malaria.py`. Used
   by `scripts/build-under5-risk.py`.
-- `under5-risk-shares.csv`: under-5s' share of malaria deaths and of the
-  population, by country, and whether each is WHO's figure or derived. The working
+- `under5-risk-shares.csv`: under-5s' share of malaria deaths, cases and the
+  population, by country, and whether each share of deaths is WHO's or derived. The working
   behind those fields in `data/countries.json`.
 
 ## Shipments (UNICEF Supply Division / Gavi)

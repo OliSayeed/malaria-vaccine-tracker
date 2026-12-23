@@ -169,13 +169,14 @@ Running the collection:
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
   limits support to up to 70% of moderate- and high-transmission areas. The
   engine's `gavi` mode uses it, but the site doesn't offer that mode.
-- [ ] **Age-specific risk: decide when to make it the default.** Built on 23 Dec
-  2026 as a "Malaria risk" setting; the site still shows the all-ages method by
-  default. Under-5s' own risk raises lives saved to date from about 4,900 to about
-  22,800, and cases averted from about 2.3 to about 5.2 million (Average
-  scenario), so a sudden switch could look jarring. Suggested: publish the
-  setting first, then switch `childRisk.default` in `data/config.json` with a note
-  on the page. Reasoning, and why Ghana's share is so low:
+- [ ] **Age-specific risk: tell Zach, then switch.** Built on 23 Dec 2026 as a
+  "Malaria risk" setting on the branch; not merged, and the default is still the
+  all-ages method. Agreed in principle that under-5 risk should become the only
+  method, but it raises lives saved to date from about 4,900 to about 22,800 and
+  cases averted from about 2.3 to about 5.1 million (Average scenario), so Zach
+  should hear first (probably after Christmas). Then: drop the all-ages option,
+  the setting and `childRisk.default`; rewrite the site text to describe the one
+  model on its own terms; merge. Reasoning and data choices:
   `reports/age-specific-risk.md`. The allocator doesn't use it yet.
 
 ## Allocator

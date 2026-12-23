@@ -10,6 +10,7 @@
     "birthsPerYear": 1381370,
     "annualGrowthRate": 0.03135,
     "under5ShareOfDeaths": 0.3206,
+    "under5ShareOfCases": 0.434,
     "under5ShareOfPopulation": 0.1692
   },
   {
@@ -23,6 +24,7 @@
     "birthsPerYear": 478062,
     "annualGrowthRate": 0.025542,
     "under5ShareOfDeaths": 0.9014,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1542
   },
   {
@@ -35,7 +37,8 @@
     "malariaDeathsPerYear": 13.0,
     "birthsPerYear": 61294,
     "annualGrowthRate": 0.015734,
-    "under5ShareOfDeaths": 0.7500,
+    "under5ShareOfDeaths": 0.2302,
+    "under5ShareOfCases": 0.109,
     "under5ShareOfPopulation": 0.1184
   },
   {
@@ -49,6 +52,7 @@
     "birthsPerYear": 728612,
     "annualGrowthRate": 0.023184,
     "under5ShareOfDeaths": 0.6761,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1455
   },
   {
@@ -62,6 +66,7 @@
     "birthsPerYear": 460882,
     "annualGrowthRate": 0.027192,
     "under5ShareOfDeaths": 0.6128,
+    "under5ShareOfCases": 0.434,
     "under5ShareOfPopulation": 0.1583
   },
   {
@@ -75,6 +80,7 @@
     "birthsPerYear": 957392,
     "annualGrowthRate": 0.026422,
     "under5ShareOfDeaths": 0.5236,
+    "under5ShareOfCases": 0.434,
     "under5ShareOfPopulation": 0.1548
   },
   {
@@ -88,6 +94,7 @@
     "birthsPerYear": 238858,
     "annualGrowthRate": 0.008239,
     "under5ShareOfDeaths": 0.9433,
+    "under5ShareOfCases": 0.434,
     "under5ShareOfPopulation": 0.1826
   },
   {
@@ -101,6 +108,7 @@
     "birthsPerYear": 819054,
     "annualGrowthRate": 0.03825,
     "under5ShareOfDeaths": 0.8487,
+    "under5ShareOfCases": 0.434,
     "under5ShareOfPopulation": 0.1836
   },
   {
@@ -114,6 +122,7 @@
     "birthsPerYear": 24366,
     "annualGrowthRate": 0.01946,
     "under5ShareOfDeaths": 0.3500,
+    "under5ShareOfCases": 0.109,
     "under5ShareOfPopulation": 0.1342
   },
   {
@@ -127,6 +136,7 @@
     "birthsPerYear": 189365,
     "annualGrowthRate": 0.024033,
     "under5ShareOfDeaths": 0.2569,
+    "under5ShareOfCases": 0.434,
     "under5ShareOfPopulation": 0.1432
   },
   {
@@ -140,6 +150,7 @@
     "birthsPerYear": 997001,
     "annualGrowthRate": 0.02498,
     "under5ShareOfDeaths": 0.7205,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1474
   },
   {
@@ -153,6 +164,7 @@
     "birthsPerYear": 23946,
     "annualGrowthRate": 0.014101,
     "under5ShareOfDeaths": 0.2900,
+    "under5ShareOfCases": 0.109,
     "under5ShareOfPopulation": 0.0993
   },
   {
@@ -166,6 +178,7 @@
     "birthsPerYear": 4369683,
     "annualGrowthRate": 0.032403,
     "under5ShareOfDeaths": 0.9480,
+    "under5ShareOfCases": 0.434,
     "under5ShareOfPopulation": 0.1822
   },
   {
@@ -179,6 +192,7 @@
     "birthsPerYear": 54694,
     "annualGrowthRate": 0.02453,
     "under5ShareOfDeaths": 0.4498,
+    "under5ShareOfCases": 0.434,
     "under5ShareOfPopulation": 0.1366
   },
   {
@@ -192,6 +206,7 @@
     "birthsPerYear": 99058,
     "annualGrowthRate": 0.017664,
     "under5ShareOfDeaths": 0.3342,
+    "under5ShareOfCases": 0.109,
     "under5ShareOfPopulation": 0.1329
   },
   {
@@ -204,7 +219,8 @@
     "malariaDeathsPerYear": 2.0,
     "birthsPerYear": 29622,
     "annualGrowthRate": 0.010394,
-    "under5ShareOfDeaths": 0.7500,
+    "under5ShareOfDeaths": 0.2286,
+    "under5ShareOfCases": 0.109,
     "under5ShareOfPopulation": 0.1155
   },
   {
@@ -218,6 +234,7 @@
     "birthsPerYear": 4105685,
     "annualGrowthRate": 0.026329,
     "under5ShareOfDeaths": 0.4280,
+    "under5ShareOfCases": 0.298,
     "under5ShareOfPopulation": 0.1482
   },
   {
@@ -231,6 +248,7 @@
     "birthsPerYear": 68745,
     "annualGrowthRate": 0.022509,
     "under5ShareOfDeaths": 0.2344,
+    "under5ShareOfCases": 0.434,
     "under5ShareOfPopulation": 0.1333
   },
   {
@@ -243,7 +261,8 @@
     "malariaDeathsPerYear": 286.0,
     "birthsPerYear": 82092,
     "annualGrowthRate": 0.023296,
-    "under5ShareOfDeaths": 0.3133,
+    "under5ShareOfDeaths": 0.2781,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1422
   },
   {
@@ -257,6 +276,7 @@
     "birthsPerYear": 888947,
     "annualGrowthRate": 0.019293,
     "under5ShareOfDeaths": 0.1295,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1251
   },
   {
@@ -270,6 +290,7 @@
     "birthsPerYear": 487595,
     "annualGrowthRate": 0.024835,
     "under5ShareOfDeaths": 0.6828,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1523
   },
   {
@@ -283,6 +304,7 @@
     "birthsPerYear": 64679,
     "annualGrowthRate": 0.022422,
     "under5ShareOfDeaths": 0.3670,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1381
   },
   {
@@ -296,6 +318,7 @@
     "birthsPerYear": 1499998,
     "annualGrowthRate": 0.019354,
     "under5ShareOfDeaths": 0.1737,
+    "under5ShareOfCases": 0.298,
     "under5ShareOfPopulation": 0.1272
   },
   {
@@ -309,6 +332,7 @@
     "birthsPerYear": 170065,
     "annualGrowthRate": 0.021529,
     "under5ShareOfDeaths": 0.7736,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1407
   },
   {
@@ -321,7 +345,8 @@
     "malariaDeathsPerYear": 9826.0,
     "birthsPerYear": 1001244,
     "annualGrowthRate": 0.024865,
-    "under5ShareOfDeaths": 0.4444,
+    "under5ShareOfDeaths": 0.5853,
+    "under5ShareOfCases": 0.298,
     "under5ShareOfPopulation": 0.1471
   },
   {
@@ -335,6 +360,7 @@
     "birthsPerYear": 662289,
     "annualGrowthRate": 0.025778,
     "under5ShareOfDeaths": 0.4018,
+    "under5ShareOfCases": 0.298,
     "under5ShareOfPopulation": 0.1459
   },
   {
@@ -348,6 +374,7 @@
     "birthsPerYear": 951445,
     "annualGrowthRate": 0.030146,
     "under5ShareOfDeaths": 0.5708,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1749
   },
   {
@@ -360,7 +387,8 @@
     "malariaDeathsPerYear": 599.0,
     "birthsPerYear": 172885,
     "annualGrowthRate": 0.029277,
-    "under5ShareOfDeaths": 0.2097,
+    "under5ShareOfDeaths": 0.3522,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1593
   },
   {
@@ -374,6 +402,7 @@
     "birthsPerYear": 1260855,
     "annualGrowthRate": 0.029529,
     "under5ShareOfDeaths": 0.6320,
+    "under5ShareOfCases": 0.298,
     "under5ShareOfPopulation": 0.1685
   },
   {
@@ -386,7 +415,8 @@
     "malariaDeathsPerYear": 92.0,
     "birthsPerYear": 76715,
     "annualGrowthRate": 0.027462,
-    "under5ShareOfDeaths": 1.0000,
+    "under5ShareOfDeaths": 0.2544,
+    "under5ShareOfCases": 0.109,
     "under5ShareOfPopulation": 0.1382
   },
   {
@@ -400,6 +430,7 @@
     "birthsPerYear": 1095892,
     "annualGrowthRate": 0.03267,
     "under5ShareOfDeaths": 0.9104,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1784
   },
   {
@@ -413,6 +444,7 @@
     "birthsPerYear": 7509758,
     "annualGrowthRate": 0.020958,
     "under5ShareOfDeaths": 0.9164,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1471
   },
   {
@@ -425,7 +457,8 @@
     "malariaDeathsPerYear": 3862.0,
     "birthsPerYear": 395578,
     "annualGrowthRate": 0.021933,
-    "under5ShareOfDeaths": 0.2720,
+    "under5ShareOfDeaths": 0.4490,
+    "under5ShareOfCases": 0.298,
     "under5ShareOfPopulation": 0.1346
   },
   {
@@ -438,7 +471,8 @@
     "malariaDeathsPerYear": 0.0,
     "birthsPerYear": 6507,
     "annualGrowthRate": 0.019986,
-    "under5ShareOfDeaths": 0.7500,
+    "under5ShareOfDeaths": 0.2239,
+    "under5ShareOfCases": 0.434,
     "under5ShareOfPopulation": 0.1328
   },
   {
@@ -451,7 +485,8 @@
     "malariaDeathsPerYear": 752.0,
     "birthsPerYear": 531890,
     "annualGrowthRate": 0.024645,
-    "under5ShareOfDeaths": 0.4297,
+    "under5ShareOfDeaths": 0.5878,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1356
   },
   {
@@ -465,6 +500,7 @@
     "birthsPerYear": 258903,
     "annualGrowthRate": 0.02232,
     "under5ShareOfDeaths": 0.9308,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1375
   },
   {
@@ -477,7 +513,8 @@
     "malariaDeathsPerYear": 2580.0,
     "birthsPerYear": 788763,
     "annualGrowthRate": 0.032539,
-    "under5ShareOfDeaths": 0.3462,
+    "under5ShareOfDeaths": 0.3476,
+    "under5ShareOfCases": 0.109,
     "under5ShareOfPopulation": 0.1858
   },
   {
@@ -490,7 +527,8 @@
     "malariaDeathsPerYear": 9.0,
     "birthsPerYear": 1186793,
     "annualGrowthRate": 0.014275,
-    "under5ShareOfDeaths": 1.0000,
+    "under5ShareOfDeaths": 0.2188,
+    "under5ShareOfCases": 0.109,
     "under5ShareOfPopulation": 0.0931
   },
   {
@@ -504,6 +542,7 @@
     "birthsPerYear": 328308,
     "annualGrowthRate": 0.0236,
     "under5ShareOfDeaths": 0.5240,
+    "under5ShareOfCases": 0.298,
     "under5ShareOfPopulation": 0.1292
   },
   {
@@ -516,7 +555,8 @@
     "malariaDeathsPerYear": 12794.0,
     "birthsPerYear": 1682049,
     "annualGrowthRate": 0.022408,
-    "under5ShareOfDeaths": 0.3451,
+    "under5ShareOfDeaths": 0.3553,
+    "under5ShareOfCases": 0.298,
     "under5ShareOfPopulation": 0.1528
   },
   {
@@ -530,6 +570,7 @@
     "birthsPerYear": 2346391,
     "annualGrowthRate": 0.029514,
     "under5ShareOfDeaths": 0.2905,
+    "under5ShareOfCases": 0.298,
     "under5ShareOfPopulation": 0.1623
   },
   {
@@ -543,6 +584,7 @@
     "birthsPerYear": 268455,
     "annualGrowthRate": 0.023548,
     "under5ShareOfDeaths": 0.5760,
+    "under5ShareOfCases": 0.331,
     "under5ShareOfPopulation": 0.1380
   },
   {
@@ -556,6 +598,7 @@
     "birthsPerYear": 1712750,
     "annualGrowthRate": 0.030087,
     "under5ShareOfDeaths": 0.6477,
+    "under5ShareOfCases": 0.298,
     "under5ShareOfPopulation": 0.1632
   },
   {
@@ -569,6 +612,7 @@
     "birthsPerYear": 685565,
     "annualGrowthRate": 0.02791,
     "under5ShareOfDeaths": 0.3127,
+    "under5ShareOfCases": 0.298,
     "under5ShareOfPopulation": 0.1521
   },
   {
@@ -581,7 +625,8 @@
     "malariaDeathsPerYear": 1233.0,
     "birthsPerYear": 496917,
     "annualGrowthRate": 0.017031,
-    "under5ShareOfDeaths": 1.0000,
+    "under5ShareOfDeaths": 0.3239,
+    "under5ShareOfCases": 0.298,
     "under5ShareOfPopulation": 0.1412
   }
 ]

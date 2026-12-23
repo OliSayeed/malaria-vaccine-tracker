@@ -103,9 +103,9 @@ function series(start, n, set = {}, figuresTo = null) {
     got.casesAverted === GOLDEN.casesAverted && got.livesSaved === GOLDEN.livesSaved, JSON.stringify(got));
 
   // Under-5 risk: higher rates up to age 5, then the lower over-5 rate.
-  const long = new Date(start + 7 * YEAR_MS), five = E.config.childRisk.ageAtDose3Months;
+  const long = new Date(start + 7 * YEAR_MS), ageAtDose3 = E.config.childRisk.ageAtDose1Months + 2;
   const s7 = series("2024-01", 84, { "2024-01": { dose3: 1000 } });
-  const age5 = new Date(start + (60 - five) / 12 * YEAR_MS);
+  const age5 = new Date(start + (60 - ageAtDose3) / 12 * YEAR_MS);
   const base1 = E.calculateCohortImpact("Ghana", s1, oneYear), baseAt5 = E.calculateCohortImpact("Ghana", s7, age5);
   const base7 = E.calculateCohortImpact("Ghana", s7, long);
   E.setRiskMethod("under-5");
@@ -115,7 +115,7 @@ function series(start, n, set = {}, figuresTo = null) {
   check("under-5 risk: lives scale by share of deaths / share of population",
     close(u1.livesSaved, base1.livesSaved * young));
   check("under-5 risk: cases scale by share of cases / share of population",
-    close(u1.casesAverted, base1.casesAverted * E.config.childRisk.under5ShareOfCases / c.under5ShareOfPopulation));
+    close(u1.casesAverted, base1.casesAverted * c.under5ShareOfCases / c.under5ShareOfPopulation));
   check("under-5 risk: the over-5 rate applies after the fifth birthday",
     close(u7.livesSaved, baseAt5.livesSaved * young + (base7.livesSaved - baseAt5.livesSaved) * older, 1e-3));
   const r = E.getChildRates(c), w = c.under5ShareOfPopulation;

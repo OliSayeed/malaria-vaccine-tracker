@@ -205,11 +205,10 @@ const VaccineEngine = (function() {
     const cases = getCasesPerMillion(country) / 1e6;
     const deaths = getDeathsPerMillion(country) / 1e6;
     const pop = country.under5ShareOfPopulation;
+    const caseShare = country.under5ShareOfCases, deathShare = country.under5ShareOfDeaths;
     if (getRiskMethod() === 'all-ages' || !(pop > 0 && pop < 1)) {
       return { under5: { cases, deaths }, over5: { cases, deaths } };
     }
-    const caseShare = config.childRisk?.under5ShareOfCases ?? 0.35;
-    const deathShare = country.under5ShareOfDeaths ?? 0.75;
     return {
       under5: { cases: cases * caseShare / pop, deaths: deaths * deathShare / pop },
       over5: { cases: cases * (1 - caseShare) / (1 - pop), deaths: deaths * (1 - deathShare) / (1 - pop) }
@@ -218,7 +217,7 @@ const VaccineEngine = (function() {
 
   // Months from dose 3 to a child's fifth birthday
   function getMonthsToAgeFive() {
-    return 60 - (config.childRisk?.ageAtDose3Months ?? 7);
+    return 60 - (config.childRisk?.ageAtDose1Months ?? 12) - getDoseTiming().dose3;
   }
 
   function clampProjectionYear(year) {

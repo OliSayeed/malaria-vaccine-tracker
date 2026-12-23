@@ -87,6 +87,8 @@ async function main() {
     }
     show("WHO by country, cautious efficacy (x0.75)", SEVERE_RATIO * sum((n, b) => (b.lives * who(n)) / under5Pop[n]));
     show("same, and no late 3-dose protection", SEVERE_RATIO * sum((n, b) => (b.lives * who(n)) / under5Pop[n], by3));
+    const byGroup = sum((n, b) => (b.cases * E.countries[n].under5ShareOfCases) / under5Pop[n]);
+    console.log(`  cases, share by country group: ${f(byGroup)} (x${(byGroup / cases).toFixed(1)})`);
     for (const s of [0.25, 0.35, 0.45]) {
       const v = sum((n, b) => (b.cases * s) / under5Pop[n]);
       console.log(`  cases, under-5 share ${s * 100}%: ${f(v)} (x${(v / cases).toFixed(1)})`);

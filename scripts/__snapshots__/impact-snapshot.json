@@ -90,23 +90,23 @@
     },
     "under-5": {
       "Africa (total)": {
-        "casesAverted": 2836259,
-        "livesSaved": 12542
+        "casesAverted": 2808711,
+        "livesSaved": 12543
       },
       "Nigeria": {
-        "casesAverted": 213112,
+        "casesAverted": 201543,
         "livesSaved": 1440
       },
       "DRC": {
-        "casesAverted": 442502,
+        "casesAverted": 548703,
         "livesSaved": 3838
       },
       "Mozambique": {
-        "casesAverted": 203743,
+        "casesAverted": 173473,
         "livesSaved": 549
       },
       "Ghana": {
-        "casesAverted": 238493,
+        "casesAverted": 225546,
         "livesSaved": 140
       }
     }

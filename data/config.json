@@ -66,8 +66,7 @@
   },
   "childRisk": {
     "default": "all-ages",
-    "under5ShareOfCases": 0.35,
-    "ageAtDose3Months": 7
+    "ageAtDose1Months": 12
   },
   "dosesPerChild": 4,
   "gaviTargetPct": 0.85,

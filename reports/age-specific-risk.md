@@ -1,7 +1,8 @@
 # Should the tracker use children's own malaria risk?
 
 **Prepared:** 23 December 2026. **Status:** built as a setting ("Malaria risk"), with
-the old method still the default. Making it the default is for decision.
+the all-ages method still the default. The aim is to make under-5 risk the model's only
+method; timing is for decision.
 
 ## Summary
 
@@ -11,10 +12,10 @@ the old method still the default. Making it the default is for decision.
 - Using under-5s' own risk raises **lives saved to date from about 4,900 to about
   22,800** (Average scenario). Assuming the vaccine protects less well against death
   than against illness gives about 17,000.
-- **Cases averted** go from about 2.3 million to about 5.2 million, less certainly (3.7
+- **Cases averted** go from about 2.3 million to about 5.1 million, less certainly (3.7
   to 6.6 million).
-- **Recommendation:** publish the setting first, then make it the default later, with a
-  note explaining the change.
+- **Recommendation:** make under-5 risk the only method, once the people who quote the
+  current figures have been told.
 
 ## The correction
 
@@ -34,23 +35,35 @@ To 23 December 2026, all shipments:
 | Under-5 share of deaths | Optimistic | Average | Pessimistic | Average, vs now |
 |---|--:|--:|--:|--:|
 | **Now (all-ages rate)** | 6,459 | 4,933 | 4,591 | |
-| **By country (the new setting)** | 29,786 | 22,768 | 21,162 | ×4.6 |
-| By country, with cautious efficacy (×0.75) | 22,340 | 17,076 | 15,871 | ×3.5 |
-| Same, and no 3-dose protection after 18 months | 22,001 | 16,637 | 14,823 | ×3.4 |
+| **By country (the new setting)** | 29,791 | 22,772 | 21,165 | ×4.6 |
+| By country, with cautious efficacy (×0.75) | 22,343 | 17,079 | 15,874 | ×3.5 |
+| Same, and no 3-dose protection after 18 months | 22,004 | 16,640 | 14,825 | ×3.4 |
 | Flat 75% (WMR 2026, regional figure) | 30,408 | 23,249 | 21,596 | ×4.7 |
 
 **Where the shares come from** (`sources/under5-risk-shares.csv`):
 
-- **27 countries: WHO.** Under-5 malaria deaths for 2024 (Global Health Observatory)
-  divided by all-age deaths for 2024 (World Malaria Report annex). Where the under-5
-  figure is the larger of the two (three countries with few deaths), the share is
-  capped at 100%.
+- **26 countries: WHO.** Under-5 malaria deaths (Global Health Observatory) divided by
+  all-age deaths (World Malaria Report annex). Both are for 2024 where WHO builds the
+  all-age figure from the under-5 one, and 2023 elsewhere (see below).
 - **14 countries, including DRC and Ethiopia: derived.** WHO doesn't publish their under-5
   figure, so it is worked out from the method in WMR 2026, Annex 1.
 - **Burkina Faso: the remainder** of WHO's global total. WHO adjusts its figures separately,
   so the method can't reproduce them.
-- **Botswana, Eswatini, and São Tomé and Príncipe: the regional 75%.** They had one death
-  or none, so a share would mean nothing.
+- **Namibia, Botswana, Eswatini, and São Tomé and Príncipe: WHO's formula** for countries
+  where it estimates deaths from cases: share = 0.2239 + 0.823*m* − 0.2288*m*², where *m* is
+  malaria deaths per 1,000 people at risk. It gives 22–25%. WHO doesn't itself use it for
+  these four.
+
+**Why 2023 for some countries.** In South Africa and Zimbabwe, WHO's 2024 under-5 deaths are
+above its all-age deaths (14 against 10, and 531 against 381). All-age deaths fell sharply
+that year, but the under-5 estimates kept 2023's malaria share of child deaths. The same
+pattern shows up in nearly all countries whose all-age deaths come from cases or registered deaths.
+In 2023 the shares are 22% and 32%, in line with earlier years. That WHO carried the share
+forward is an inference from the data.
+
+**Namibia** is different: its under-5 figure (43, range 19 to 67) is a model's estimate, while its
+all-age figure (32) is a count of registered deaths. The estimate doesn't follow the count
+in any year, so dividing one by the other means nothing.
 
 The derived figures, before Burkina Faso, add up to about 161,000 of the 169,000 deaths
 WHO's global total leaves for these countries.
@@ -131,16 +144,33 @@ figure, not an estimate.
 ## Cases averted
 
 WHO doesn't publish an under-5 share of *estimated* cases. The nearest is their share of
-cases *reported* by health services in 2025 (WMR 2026): 33% in West Africa, 43% in
-Central Africa and 30% in East and Southern Africa, or 35% overall. Sick young children
-may be more likely to be brought to a clinic, so that could overstate it.
+cases *reported* by health services in 2025, by country group (WMR 2026, Annex 2):
+
+| Group | Under-5 share of cases |
+|---|--:|
+| West Africa | 33.1% |
+| Central Africa | 43.4% |
+| East and Southern Africa, high transmission; and Sudan | 29.8% |
+| Low transmission (Botswana, Comoros, Eritrea, Eswatini, Namibia, South Africa); and Somalia and Djibouti | 10.9% |
+
+WHO puts Sudan, Somalia and Djibouti in its Eastern Mediterranean Region, where the figure (18.5%)
+also covers Pakistan and others, and over half of reported infections are *P. vivax*. So each goes
+with the African group closest to its incidence: Sudan has 97 cases per 1,000 at risk
+(Kenya 75), Somalia 51 (Eritrea 52) and Djibouti 19 (low-transmission average 24).
+
+Sick young children may be more likely to be brought to a clinic, so these shares could be
+too high.
 
 | Under-5 share of cases | Average scenario | vs now |
 |---|--:|--:|
 | **Now (all-ages rate)** | 2.3 million | |
-| 25% | 3.7 million | ×1.6 |
-| **35%** | 5.2 million | ×2.2 |
-| 45% | 6.6 million | ×2.9 |
+| **By country group (the new setting)** | 5.1 million | ×2.2 |
+| 25% everywhere | 3.7 million | ×1.6 |
+| 45% everywhere | 6.6 million | ×2.9 |
+
+**Why not work it out from deaths?** That needs to know how much deadlier a case is in under-5s,
+which varies by country. Assuming one ratio everywhere gives 45% in West Africa and 11% in East
+and Southern Africa, against 33% and 30% reported.
 
 **Lives and cases should change together.** Changing only lives would imply about 1
 death per 100 cases averted, against 1 in 450 across all ages. With both changed it's
@@ -167,8 +197,12 @@ is a check on scale, not proof.
 - **A "Malaria risk" setting** beside the tracker's other controls: *All-ages average*
   (default) or *Under-5s*. It changes lives, cases and cost per life or case in every view,
   with a note at the top of the page while it's on. Share links keep it.
-- **The higher rate ends at age 5**, when a lower over-5 rate takes over. No child in
-  the model is that old yet.
+- **The higher rate ends at age 5**, when a lower over-5 rate takes over. Children are
+  assumed to get dose 1 at 12 months and dose 3 at 14 months. WHO recommends starting from
+  5 months, so this allows for delays and catch-up. It is an assumption, not an estimate; the
+  countries' own schedules could replace it. No child in the model has reached 5 yet, so it doesn't
+  affect today's figures. By the end of 2031, counting only shipments already listed, lives saved
+  would be about 129,000, against 141,000 with dose 1 at 5 months.
 - **One line sets the default:** `childRisk.default` in `data/config.json`. The tests lock
   in both methods' results.
 - **Not changed:** national burden figures, the number of children vaccinated, and the
@@ -178,18 +212,18 @@ is a check on scale, not proof.
 
 ## Recommendation
 
-1. **Publish the setting with the default unchanged.** The headline doesn't move, and
-   people can see the effect for themselves.
-2. **Make under-5 risk the default later**, ideally with another update such as the
-   country-reported data. Beside the headline, say that the method changed, that no new
-   vaccinations explain the rise, and what the old method gives.
-3. **Tell anyone quoting the current figures first**, including 1Day Africa.
+1. **Make under-5 risk the only method** and drop the all-ages option, so the site has one
+   model to explain.
+2. **Before that, tell anyone quoting the current figures**, including 1Day Africa: the
+   headline will rise with no new vaccinations behind it.
+3. **On the site, describe the model on its own terms.** Keep the history of the change on
+   GitHub.
 
 ## Limits of this analysis
 
 - WHO's under-5 shares for 2024 are applied to burden for 2025.
-- The 35% share of cases is the same everywhere. In a country like Ghana, where children's
-  deaths have fallen fast, cases averted may be overstated relative to lives saved.
+- The shares of cases are averages for groups of countries. In a country like Ghana, where
+  children's deaths have fallen fast, cases averted may be overstated relative to lives saved.
 - It assumes under-5s are the same share of people at risk as of the whole population.
 - Young children's risk varies by age, and countries often start in high-burden areas.
   Neither is modelled; including them would probably raise lives saved.

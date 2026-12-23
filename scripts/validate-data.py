@@ -74,9 +74,11 @@ for c in countries:
         if field not in c:
             fail(f"{n}: missing field '{field}'")
     # used by the "under-5" malaria risk setting (scripts/build-under5-risk.py)
-    sd, sp = c.get("under5ShareOfDeaths"), c.get("under5ShareOfPopulation")
-    if not (isinstance(sd, (int, float)) and 0 < sd <= 1):
-        fail(f"{n}: under5ShareOfDeaths must be above 0 and at most 1, got {sd!r}")
+    sp = c.get("under5ShareOfPopulation")
+    for field in ("under5ShareOfDeaths", "under5ShareOfCases"):
+        v = c.get(field)
+        if not (isinstance(v, (int, float)) and 0 < v < 1):
+            fail(f"{n}: {field} must be between 0 and 1, got {v!r}")
     if not (isinstance(sp, (int, float)) and 0.05 < sp < 0.25):
         fail(f"{n}: under5ShareOfPopulation should be 0.05-0.25, got {sp!r}")
     # demographic sanity: births are UN WPP figures (via OWID), not derived from
@@ -109,8 +111,8 @@ for key in ("pricing", "completionRates", "efficacy", "gaviTargetPct"):
 risk = config.get("childRisk") or {}
 if risk.get("default") not in ("all-ages", "under-5"):
     fail("config.json: childRisk.default must be 'all-ages' or 'under-5'")
-if not 0 < risk.get("under5ShareOfCases", 0) < 1:
-    fail("config.json: childRisk.under5ShareOfCases must be between 0 and 1")
+if not 5 <= risk.get("ageAtDose1Months", 0) <= 36:
+    fail("config.json: childRisk.ageAtDose1Months must be 5-36 (WHO: from about 5 months)")
 
 # lastUpdated drives the user-visible "data current as of …" label; keep it valid.
 lu = config.get("lastUpdated")

@@ -442,8 +442,8 @@ function applyRiskMethod(method) {
   if (dom.riskNote) {
     dom.riskNote.classList.toggle('hidden', current === VaccineEngine.getDefaultRiskMethod());
     dom.riskNoteText.textContent = current === 'under-5'
-      ? "Using under-5s' own malaria risk, not the all-ages average. Impact figures are higher as a result."
-      : "Using the all-ages average malaria risk, not under-5s' own. Impact figures are lower as a result.";
+      ? "Malaria risk is set to under-5s: figures use young children's own risk of malaria."
+      : "Malaria risk is set to the all-ages average: figures use the average risk for everyone in areas at risk.";
   }
 }
 
