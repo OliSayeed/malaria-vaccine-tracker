@@ -171,12 +171,13 @@ Running the collection:
   engine's `gavi` mode uses it, but the site doesn't offer that mode.
 - [ ] **Age-specific risk: decide.** Written up on 23 Dec 2026 in
   `reports/age-specific-risk.md` (figures from `scripts/age-risk-estimate.js`).
-  Impact applies the all-ages rate to vaccinated young children. Using under-5
-  risk would raise lives saved to date from about 4,900 to about 21,600, and
-  cases averted from about 2.3 to about 5.1 million (Average scenario). The
-  report recommends changing both together, after getting WHO's under-5 deaths
-  by country (who.int is blocked in the cloud environment) and checking
-  efficacy against severe malaria and death. The site is unchanged.
+  Impact applies the all-ages rate to vaccinated young children. Using WHO's
+  under-5 deaths by country would raise lives saved to date from about 4,900 to
+  about 21,600 (about 16,000 with cautious efficacy against death), and cases
+  averted from about 2.3 to about 5.1 million (Average scenario). The report
+  recommends changing both together. To decide: whether to go ahead, and
+  whether to use WHO's figures by country or a flat 75% (WHO's give Ghana an
+  implausibly low share). The site is unchanged.
 
 ## Allocator
 

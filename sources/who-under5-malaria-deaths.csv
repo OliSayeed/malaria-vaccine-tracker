@@ -1,0 +1,48 @@
+country,code,year,under5_malaria_deaths,low,high
+World,GLOBAL,2024,449449,392965,505934
+Angola,AGO,2024,,,
+Benin,BEN,2024,,,
+Botswana,BWA,2024,,,
+Burkina Faso,BFA,2024,,,
+Burundi,BDI,2024,,,
+Cameroon,CMR,2024,,,
+Central African Republic,CAF,2024,,,
+Chad,TCD,2024,,,
+Comoros,COM,2024,,,
+Congo-Brazzaville,COG,2024,,,
+Côte d'Ivoire,CIV,2024,,,
+DRC,COD,2024,,,
+Djibouti,DJI,2024,,,
+Equatorial Guinea,GNQ,2024,,,
+Eritrea,ERI,2024,,,
+Eswatini,SWZ,2024,,,
+Ethiopia,ETH,2024,,,
+Gabon,GAB,2024,30,12,48
+Ghana,GHA,2024,1367,938,1797
+Guinea,GIN,2024,6861,4613,9109
+Guinea-Bissau,GNB,2024,338,104,572
+Kenya,KEN,2024,2188,1616,2760
+Liberia,LBR,2024,3513,2551,4476
+Madagascar,MDG,2024,9290,4725,13854
+Malawi,MWI,2024,3052,2043,4062
+Mali,MLI,2024,6984,5462,8505
+Mauritania,MRT,2024,173,102,244
+Mozambique,MOZ,2024,10315,6905,13726
+Namibia,NAM,2024,43,19,67
+Niger,NER,2024,23877,16256,31498
+Nigeria,NGA,2024,165329,131244,199414
+Rwanda,RWA,2024,729,433,1025
+Senegal,SEN,2024,651,457,846
+Sierra Leone,SLE,2024,6856,4742,8970
+Somalia,SOM,2024,864,410,1317
+South Africa,ZAF,2024,14,14,15
+South Sudan,SSD,2024,3980,0,13473
+Sudan,SDN,2024,4379,1715,7044
+São Tomé and Príncipe,STP,2024,0,0,0
+Tanzania,TZA,2024,7308,4727,9890
+The Gambia,GMB,2024,167,95,239
+Togo,TGO,2024,2100,1229,2971
+Uganda,UGA,2024,12349,9402,15296
+Zambia,ZMB,2024,2589,1902,3276
+Zimbabwe,ZWE,2024,531,260,803
+Other published countries,OTHER,2024,4903,,

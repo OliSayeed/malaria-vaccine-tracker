@@ -13,6 +13,10 @@ the site**: these live here only for traceability and reproducibility.
 - `wmr2025_annex_4h.xlsx`: WMR 2025, Annex 4-H (2024 estimates). The previous
   source, kept for comparison. See `reports/WMR-2025-data-comparison.md`.
 - `9789240117822-eng.pdf`: WMR 2025 narrative report.
+- `who-under5-malaria-deaths.csv`: WHO's estimates of malaria deaths in
+  under-5s, 2024 (Global Health Observatory, indicator MORT_100). Blank where WHO
+  doesn't publish the country. Made by `scripts/fetch-who-under5-malaria.py`. Used
+  only for `reports/age-specific-risk.md`, not by the site.
 
 ## Shipments (UNICEF Supply Division / Gavi)
 
