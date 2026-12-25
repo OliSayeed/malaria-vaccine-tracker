@@ -11,7 +11,8 @@ data/country-reported.json, and no real return is used.
 Checks: blanks are never filled in; totals are minimums where something is
 missing; only "credited" countries appear individually; a "totals only"
 country is held back until there are two; "do not publish" and unanswered
-countries appear nowhere; personal details never reach the public file.
+countries appear nowhere; personal details never reach the public file;
+extended workbooks import, and edited rows are still refused.
 """
 import json
 import shutil
@@ -47,12 +48,12 @@ def doses(i):
             "dose4": round(d1 * 0.5) if i >= 14 else 0}
 
 
-def fill(country, publication, stop="2026-11", blanks=(), person=None):
+def fill(country, publication, stop="2026-11", blanks=(), person=None, extend=None):
     """A filled-in workbook. `blanks` is a set of (month, field) left empty;
     `publication` is an index into the publish options, or None for blank."""
     lang = lang_for(country)
     S = STRINGS[lang]
-    wb = T.build(country, SHIPMENTS, lang=lang)
+    wb = T.build(country, SHIPMENTS, lang=lang, extend=extend)
     about = wb[S["sheets"]["about"]]
     person = person or {"name": f"Test Person {country}", "jobTitle": "EPI data officer",
                         "email": f"test.{T.slug(country).lower()}@example.org"}
@@ -100,6 +101,54 @@ def run(tmp, scenario):
 
 def series_of(reports, country):
     return json.loads((reports / f"{T.slug(country)}.series.json").read_text())
+
+
+def import_code(tmp, wb):
+    """The importer's exit status for one workbook (checked only, nothing written)."""
+    path = tmp / "one.xlsx"
+    wb.save(path)
+    with redirect_stdout(StringIO()):
+        return I.main([str(path), "--check-only"])
+
+
+def test_extended(tmp, returned):
+    """Workbooks with rows for months or vaccines our records don't cover."""
+    pilot = {"RTS,S": "2019-05"}
+    standard = T.monthly_rows("Ghana", SHIPMENTS)
+    extended = T.monthly_rows("Ghana", SHIPMENTS, extend=pilot)
+    added = extended[:-len(standard)]
+    check("extended: standard rows follow the added ones unchanged", extended[-len(standard):] == standard)
+    check("extended: only the pilot vaccine and months are added, with no estimate",
+          added[0][0] == "2019-05" and all(v == "RTS,S" and e is None for _, v, e in added), f"{len(added)} rows")
+
+    for p in returned.glob("*.xlsx"):
+        p.unlink()
+    fill("Ghana", 0, extend=pilot).save(returned / "Ghana.xlsx")
+    fill("Angola", 0, extend={"R21": "2025-03"}).save(returned / "Angola.xlsx")
+    pub, code, reports = run(tmp, "extended")
+    check("extended: Ghana and Angola import and publish",
+          code == 0 and set(pub["countries"]) == {"Angola", "Ghana"})
+    gh = series_of(reports, "Ghana")
+    check("extended: Ghana's series starts with the pilot",
+          gh["vaccines"]["RTS,S"]["months"][0]["month"] == "2019-05"
+          and gh["vaccines"]["R21"]["months"][0]["month"] == standard[0][0])
+    t = gh["totals"]["all"]
+    check("extended: comparison with our estimate leaves out the pilot months",
+          t["receivedWhereEstimated"]["value"] == t["receivedEstimate"]
+          and t["receivedWhereEstimated"]["monthsInWindow"] < t["received"]["monthsInWindow"])
+    report = json.loads((reports / "Ghana.json").read_text())
+    check("extended: the import records the extension", report["source"]["extendedFrom"] == pilot)
+
+    def edited(change, **kw):
+        wb = fill("Ghana", 0, **kw)
+        change(wb[STRINGS["en"]["sheets"]["monthly"]])
+        return import_code(tmp, wb)
+    check("a standard workbook with its first row deleted is refused", edited(lambda ws: ws.delete_rows(2)) == 1)
+    check("an extended workbook with a pilot month deleted is refused",
+          edited(lambda ws: ws.delete_rows(10), extend=pilot) == 1)
+    check("an extended workbook with an edited month is refused",
+          edited(lambda ws: ws.cell(row=5, column=1, value="2018-01"), extend=pilot) == 1)
+    check("an unchanged standard workbook is accepted", edited(lambda ws: None) == 0)
 
 
 def main():
@@ -177,6 +226,9 @@ def main():
         returned / "Sierra-Leone.xlsx")
     _, code, _ = run(tmp, "C")
     check("refuses to write if a respondent's details would appear", code != 0)
+
+    # --- Extended workbooks -----------------------------------------------------
+    test_extended(tmp, returned)
 
     shutil.rmtree(tmp)
     print(f"\n{len(failures)} test(s) failed." if failures else "\nAll pipeline tests passed.")

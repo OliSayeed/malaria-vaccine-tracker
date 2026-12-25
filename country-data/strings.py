@@ -84,6 +84,12 @@ STRINGS["en"] = {
         ("", None),
         ("Please do not rename sheets or change column headings: we read the workbook automatically.", "bold"),
     ],
+    # Replaces the "one row for each month" rule in an extended workbook.
+    "readme_extended": [
+        ("- There is one row for each month up to {end}, including the earlier months or extra vaccine you told us "
+         "about. Fill in every month for which you have complete figures, and leave later months blank.", None),
+        ("- The grey column is blank in the rows we added for you, because our records do not cover them.", None),
+    ],
     "monthly_cols": [
         "Month (YYYY-MM)",
         "Vaccine (R21 or RTS,S)",
@@ -135,6 +141,7 @@ STRINGS["en"] = {
         "In your view, what are the main reasons children miss later doses?",
         "Are any of the figures in this workbook likely to be incomplete or unreliable? For example, months when not all facilities reported.",
     ],
+    "publish_choose": "Please choose one of these:",
     "publish_options": [
         "Publish, credited to our national immunisation programme",
         "Publish only as part of totals across several countries",
@@ -201,6 +208,13 @@ STRINGS["fr"] = {
         ("Veuillez ne pas renommer les feuilles ni modifier les en-têtes de colonnes : nous lisons le classeur "
          "automatiquement.", "bold"),
     ],
+    "readme_extended": [
+        ("- Il y a une ligne pour chaque mois jusqu'à {end}, y compris les mois antérieurs ou le vaccin "
+         "supplémentaire que vous nous avez signalés. Remplissez chaque mois pour lequel vous disposez de chiffres "
+         "complets, et laissez les mois suivants vides.", None),
+        ("- La colonne grise est vide dans les lignes que nous avons ajoutées pour vous, car nos données ne les "
+         "couvrent pas.", None),
+    ],
     "monthly_cols": [
         "Mois (AAAA-MM)",
         "Vaccin (R21 ou RTS,S)",
@@ -263,6 +277,7 @@ STRINGS["fr"] = {
         "Certains chiffres de ce classeur sont-ils susceptibles d'être incomplets ou peu fiables ? Par exemple, des "
         "mois où toutes les formations sanitaires n'ont pas transmis leur rapport.",
     ],
+    "publish_choose": "Veuillez choisir l'une de ces options :",
     "publish_options": [
         "Publier, en citant notre programme national de vaccination",
         "Publier uniquement dans des totaux regroupant plusieurs pays",
@@ -328,6 +343,13 @@ STRINGS["pt"] = {
         ("Por favor, não mude o nome das folhas nem altere os cabeçalhos das colunas: lemos o ficheiro "
          "automaticamente.", "bold"),
     ],
+    "readme_extended": [
+        ("- Há uma linha para cada mês até {end}, incluindo os meses anteriores ou a vacina adicional que nos "
+         "indicou. Preencha todos os meses para os quais tem números completos e deixe os meses posteriores em "
+         "branco.", None),
+        ("- A coluna cinzenta está em branco nas linhas que acrescentámos para si, porque os nossos registos não as "
+         "abrangem.", None),
+    ],
     "monthly_cols": [
         "Mês (AAAA-MM)",
         "Vacina (R21 ou RTS,S)",
@@ -390,6 +412,7 @@ STRINGS["pt"] = {
         "Algum dos números deste ficheiro poderá estar incompleto ou ser pouco fiável? Por exemplo, meses em que "
         "nem todas as unidades sanitárias enviaram relatório.",
     ],
+    "publish_choose": "Por favor, escolha uma destas opções:",
     "publish_options": [
         "Publicar, com crédito ao nosso programa nacional de vacinação",
         "Publicar apenas como parte de totais de vários países",

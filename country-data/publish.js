@@ -33,7 +33,7 @@ const { loadEngine, ROOT } = require("../scripts/lib/load-engine");
 
 const MIN_TOTALS_ONLY = 2;
 const DOSES = ["dose1", "dose2", "dose3", "dose4"];
-const COUNTED = ["received", ...DOSES, "discardedExpired", "discardedDamaged", "discardedOpenVial"];
+const COUNTED = ["received", "receivedWhereEstimated", ...DOSES, "discardedExpired", "discardedDamaged", "discardedOpenVial"];
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(name);

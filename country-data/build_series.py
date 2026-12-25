@@ -127,6 +127,10 @@ def build(report, lags):
              "discarded": {k: r[f] for k, f in DISCARDS.items()}}
             for r in rows]}
         series["totals"][vac] = {"receivedEstimate": sum(r["receivedEstimate"] or 0 for r in window),
+                                 # Received in months our estimate covers: the figure to compare with it.
+                                 # Extended workbooks have months (e.g. a pilot) we have no estimate for.
+                                 "receivedWhereEstimated": total(
+                                     [r for r in window if r["receivedEstimate"] is not None], "received"),
                                  **{f: total(window, f) for f in FIELDS}}
         series["completion"][vac] = completion(window, figures_to, lags)
 
@@ -143,9 +147,10 @@ def build(report, lags):
                 series["notReported"].append(f"{vac} {LABELS[f]}: {describe_months(gaps)}")
 
     # All vaccines together (sums of the per-vaccine totals).
-    allv = {f: {"value": 0, "monthsReported": 0, "monthsInWindow": 0, "isMinimum": False} for f in FIELDS}
+    summed = FIELDS + ["receivedWhereEstimated"]
+    allv = {f: {"value": 0, "monthsReported": 0, "monthsInWindow": 0, "isMinimum": False} for f in summed}
     for t in series["totals"].values():
-        for f in FIELDS:
+        for f in summed:
             for k in ("value", "monthsReported", "monthsInWindow"):
                 allv[f][k] += t[f][k]
             allv[f]["isMinimum"] |= t[f]["isMinimum"]

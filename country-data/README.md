@@ -15,10 +15,23 @@ The shipment-based model stays as the systematic baseline.
   are the ones to send. Their English twins have the same rows, for us to read
   alongside. The French and Portuguese are drafts until a fluent speaker has
   checked them.
+- **Extended workbooks.** The Read me sheet offers one to any country with
+  figures for months or a vaccine we don't list, such as Ghana's 2019–2023
+  pilot. Build it with the vaccine and its first month:
+  `python3 country-data/build_templates.py Ghana --extend "RTS,S=2019-05"`.
+  The file name ends in `_extended`. Our estimate is blank in the added rows,
+  since our records don't cover them. Import it like any other. When only
+  earlier months were added, the original rows are the last block, in the same
+  order, so figures already entered can be copied across in one go.
 - **Angola** has had no malaria vaccine shipments (it isn't Gavi-eligible), so
   its workbook has no monthly rows. The covering email explains this and asks
   for whatever Angola has (for example a pilot or domestically funded doses),
   using the Context sheet and Notes.
+- `covering-emails.md` has draft emails to send with the workbooks, including
+  what counts as complete for payment.
+- **Ghana's workbook** in `templates/` is kept as it was sent on 15 December
+  2026, without the publication options written beside the question. Don't
+  commit a rebuilt one over it.
 - `import_returned.py` checks a returned workbook in any of the three
   languages and converts it to `data/country-reports/<country>.json`. It
   refuses a workbook whose sheets, headings or month rows were changed.

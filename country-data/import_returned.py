@@ -165,19 +165,27 @@ def read_workbook(path, probs):
 
 
 def check_rows_unchanged(data, shipments, probs):
-    """The month/vaccine rows and our estimates must be the ones we sent."""
-    by, first = T.shipment_summary(data["about"]["country"], shipments, T.END_MONTH)
-    expected = []
-    if first:
-        start = min((int(m[:4]), int(m[5:7])) for m in first.values())
-        for month in T.months_between(start, T.END_MONTH):
-            for prod in T.PRODUCTS:
-                if prod in first:
-                    expected.append((month, prod))
+    """The month/vaccine rows must be the ones we sent.
+
+    An extended workbook (build_templates.py --extend) has extra rows. Google
+    Sheets drops the file's properties, so the extension is worked out from the
+    rows themselves: a vaccine may start earlier than in the standard workbook,
+    or be an extra one, but every month from there on must be present, in order.
+    Returns the extension, {vaccine: first month}, or {}."""
+    country = data["about"]["country"]
+    standard = {}
+    for month, vaccine, _ in T.monthly_rows(country, shipments):
+        standard.setdefault(vaccine, month)
     got = [(r["month"], r["vaccine"]) for r in data["monthly"]]
-    if got != expected:
+    extend = {}
+    for month, vaccine in got:
+        if vaccine in T.PRODUCTS and T.is_month(month) and month < min(
+                standard.get(vaccine, "9999-99"), extend.get(vaccine, "9999-99")):
+            extend[vaccine] = month
+    if got != [(m, v) for m, v, _ in T.monthly_rows(country, shipments, extend=extend)]:
         probs.fail("Monthly sheet: the month and vaccine rows differ from the ones we sent "
                    "(rows added, removed, reordered or edited).")
+    return extend
 
 
 def check_consistency(data, probs):
@@ -253,9 +261,10 @@ def main(argv):
     path = Path(argv[0])
     probs = Problems()
     data = read_workbook(path, probs)
+    extend = {}
     if data and not probs.fatal:
         shipments = json.loads((ROOT / "data" / "shipments.json").read_text())
-        check_rows_unchanged(data, shipments, probs)
+        extend = check_rows_unchanged(data, shipments, probs)
     if probs.fatal:
         print(f"CANNOT LOAD {path.name}:")
         for f in probs.fatal:
@@ -265,6 +274,9 @@ def main(argv):
     country = data["about"]["country"]
     lang = data.pop("_lang")
     print(f"{country} ({lang}): {len(data['monthly'])} monthly rows, {len(data['byArea'])} area rows.")
+    if extend:
+        print("Extended workbook, with rows our records don't cover: "
+              + "; ".join(f"{v} from {m}" for v, m in extend.items()) + ".")
     if probs.questions:
         print(f"\n{len(probs.questions)} clarification question(s) to raise informally "
               "(not a condition of payment):")
@@ -276,6 +288,7 @@ def main(argv):
         OUT.mkdir(parents=True, exist_ok=True)
         data["source"] = {"file": path.name, "imported": date.today().isoformat(),
                           "templateVersion": T.TEMPLATE_VERSION, "language": lang,
+                          "extendedFrom": extend,
                           "clarificationQuestions": probs.questions}
         out = OUT / f"{T.slug(country)}.json"
         out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
