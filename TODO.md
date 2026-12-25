@@ -1,5 +1,48 @@
 # To do
 
+## To raise with Zach
+
+Notes for Ollie, 23 Dec 2026. Tick off or delete as they're settled.
+
+Holding up the workbooks:
+
+- [ ] **What counts as complete.** Proposed: every question answered (except the
+  optional last one); doses received and doses 1–4 given for every month up to the
+  latest complete one; discards as far as they're recorded. Explained gaps are
+  fine. Payment doesn't depend on what the figures show or on the publication
+  choice. Full wording: `country-data/covering-emails.md`.
+- [ ] **How payment works.** To an individual or to the programme? Who clears it on
+  the compliance side?
+- [ ] **Angola's payment.** The full $600, even if there are only questions to
+  answer? UNICEF's reports show no shipments there. The draft email says yes.
+- [ ] **Who sends the covering emails**, and whether to use our drafts.
+- [ ] **French and Portuguese reviewers.** Has anyone been found? They also need the
+  lines added since the review files were made (`publish_choose` and
+  `readme_extended` in `country-data/strings.py`), and the covering emails.
+
+Ghana (Zach to follow up with the contact):
+
+- [ ] **Definition of complete**, once agreed, if they haven't had one.
+- [ ] **Publication options.** The dropdown is missing from their sheet, so they need
+  the three options to type in:
+  - Publish, credited to our national immunisation programme
+  - Publish only as part of totals across several countries
+  - Do not publish: for the tracker team's internal use only
+- [ ] **Sheet access.** Switch from "anyone with the link can edit" to named people?
+
+The tracker's new malaria risk method (not urgent, but before it goes live). It
+isn't on main: the code, figures and reasoning are on the branch
+`claude/dazzling-mendel-v0i72j` (`reports/age-specific-risk.md`).
+
+- [ ] **Explain the change.** The tracker gives vaccinated children the average
+  person's malaria risk; the new method uses under-5s' own, which is much higher.
+  Lives saved and cases averted would both rise. The number of children
+  vaccinated doesn't change.
+- [ ] **Mention the main uncertainty.** The DRC is about a third of the new total, and
+  its under-5 share is our estimate, because WHO doesn't publish one.
+- [ ] **Ask:** has 1Day Africa quoted the current figures anywhere? Any concerns
+  about the change or its timing?
+
 ## Country data collection (Zach's proposal)
 
 ### Background
@@ -81,10 +124,7 @@ Before the other 11 workbooks go out:
   next to French, and next to Portuguese) went to Zach on 20 Dec 2026, for
   him to find reviewers: 1Day Africa has people in Burkina Faso and the DRC,
   but Portuguese will probably need someone found.
-- [ ] **Waiting on Zach (23 Dec 2026).** Ollie is asking him about the
-  definition of a complete workbook, whether Ghana's contact has been given
-  one, Angola's payment, the payment route, translation reviewers, and who
-  sends the emails.
+- [ ] **Waiting on Zach.** See "To raise with Zach" at the top of this file.
 - [ ] **Covering emails.** Drafted 23 Dec 2026 in
   `country-data/covering-emails.md` (English, French, Portuguese, and a
   separate one for Angola), with a proposed definition of a complete workbook.
@@ -169,15 +209,14 @@ Running the collection:
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
   limits support to up to 70% of moderate- and high-transmission areas. The
   engine's `gavi` mode uses it, but the site doesn't offer that mode.
-- [ ] **Revisit later: age-specific risk.** Impact applies the all-ages rate
-  (cases or deaths per person at risk) to vaccinated young children. This was
-  a deliberate conservative simplification, now stated in the site's
-  limitations list. Young children carry far more than their share of malaria
-  deaths (check WMR for the under-5 share of deaths in the African Region;
-  roughly three quarters from memory, against about a sixth of the
-  population), so lives saved may be understated several-fold. A correction
-  would use under-5 deaths over under-5 population at risk, as noted in
-  `reports/allocator-engine-refactor.md`.
+- [ ] **Age-specific risk: tell Zach, then switch.** Impact applies the all-ages
+  rate to vaccinated young children, which understates it. A version using
+  under-5 risk was built on 23 Dec 2026 on the branch
+  `claude/dazzling-mendel-v0i72j`; it is deliberately not merged. Agreed in
+  principle that it should become the only method, but Zach should hear first.
+  Then: drop the all-ages option and the setting, rewrite the site text to
+  describe the one model on its own terms, and merge. The allocator doesn't use
+  it yet.
 
 ## Allocator
 
