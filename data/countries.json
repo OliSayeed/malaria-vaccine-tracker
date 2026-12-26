@@ -4,494 +4,2024 @@
     "gaviGroup": "Preparatory transition",
     "pmiFunding": 4788966,
     "populationAtRisk": 39040038.0,
-    "populationUnderFive": 6219256.0,
+    "populationUnderFive": 6219256,
     "malariaCasesPerYear": 8942654.0,
     "malariaDeathsPerYear": 15223.0,
     "birthsPerYear": 1381370,
-    "annualGrowthRate": 0.03135
+    "annualGrowthRate": 0.03135,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 6219256,
+        "birthsPerYear": 1381370
+      },
+      "2024": {
+        "populationUnderFive": 6349610,
+        "birthsPerYear": 1407760
+      },
+      "2025": {
+        "populationUnderFive": 6476087,
+        "birthsPerYear": 1429803
+      },
+      "2026": {
+        "populationUnderFive": 6600938,
+        "birthsPerYear": 1461075
+      },
+      "2027": {
+        "populationUnderFive": 6729738,
+        "birthsPerYear": 1487955
+      },
+      "2028": {
+        "populationUnderFive": 6864384,
+        "birthsPerYear": 1519386
+      },
+      "2029": {
+        "populationUnderFive": 7004109,
+        "birthsPerYear": 1549301
+      },
+      "2030": {
+        "populationUnderFive": 7144711,
+        "birthsPerYear": 1569907
+      }
+    }
   },
   {
     "name": "Benin",
     "gaviGroup": "Preparatory transition",
     "pmiFunding": 6230862,
     "populationAtRisk": 14814459.0,
-    "populationUnderFive": 2176442.0,
+    "populationUnderFive": 2176442,
     "malariaCasesPerYear": 4956456.0,
     "malariaDeathsPerYear": 7463.0,
     "birthsPerYear": 478062,
-    "annualGrowthRate": 0.025542
+    "annualGrowthRate": 0.025542,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 2176442,
+        "birthsPerYear": 478062
+      },
+      "2024": {
+        "populationUnderFive": 2200874,
+        "birthsPerYear": 483336
+      },
+      "2025": {
+        "populationUnderFive": 2227864,
+        "birthsPerYear": 489564
+      },
+      "2026": {
+        "populationUnderFive": 2255960,
+        "birthsPerYear": 494197
+      },
+      "2027": {
+        "populationUnderFive": 2283497,
+        "birthsPerYear": 499774
+      },
+      "2028": {
+        "populationUnderFive": 2309684,
+        "birthsPerYear": 503256
+      },
+      "2029": {
+        "populationUnderFive": 2335526,
+        "birthsPerYear": 509582
+      },
+      "2030": {
+        "populationUnderFive": 2361054,
+        "birthsPerYear": 514344
+      }
+    }
   },
   {
     "name": "Botswana",
     "gaviGroup": "N/A",
     "pmiFunding": 0,
     "populationAtRisk": 1698635.0,
-    "populationUnderFive": 293659.0,
+    "populationUnderFive": 293659,
     "malariaCasesPerYear": 3326.0,
     "malariaDeathsPerYear": 13.0,
     "birthsPerYear": 61294,
-    "annualGrowthRate": 0.015734
+    "annualGrowthRate": 0.015734,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 293659,
+        "birthsPerYear": 61294
+      },
+      "2024": {
+        "populationUnderFive": 297354,
+        "birthsPerYear": 61418
+      },
+      "2025": {
+        "populationUnderFive": 299677,
+        "birthsPerYear": 61186
+      },
+      "2026": {
+        "populationUnderFive": 297862,
+        "birthsPerYear": 60884
+      },
+      "2027": {
+        "populationUnderFive": 294815,
+        "birthsPerYear": 60499
+      },
+      "2028": {
+        "populationUnderFive": 293951,
+        "birthsPerYear": 60095
+      },
+      "2029": {
+        "populationUnderFive": 292778,
+        "birthsPerYear": 59578
+      },
+      "2030": {
+        "populationUnderFive": 291149,
+        "birthsPerYear": 59019
+      }
+    }
   },
   {
     "name": "Burkina Faso",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 22704833,
     "populationAtRisk": 24074580.0,
-    "populationUnderFive": 3351139.0,
+    "populationUnderFive": 3351139,
     "malariaCasesPerYear": 8510095.0,
     "malariaDeathsPerYear": 11678.0,
     "birthsPerYear": 728612,
-    "annualGrowthRate": 0.023184
+    "annualGrowthRate": 0.023184,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 3351139,
+        "birthsPerYear": 728612
+      },
+      "2024": {
+        "populationUnderFive": 3360280,
+        "birthsPerYear": 737914
+      },
+      "2025": {
+        "populationUnderFive": 3386805,
+        "birthsPerYear": 741692
+      },
+      "2026": {
+        "populationUnderFive": 3420782,
+        "birthsPerYear": 747913
+      },
+      "2027": {
+        "populationUnderFive": 3451709,
+        "birthsPerYear": 752646
+      },
+      "2028": {
+        "populationUnderFive": 3481333,
+        "birthsPerYear": 759062
+      },
+      "2029": {
+        "populationUnderFive": 3509926,
+        "birthsPerYear": 763842
+      },
+      "2030": {
+        "populationUnderFive": 3539178,
+        "birthsPerYear": 771656
+      }
+    }
   },
   {
     "name": "Burundi",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 5231209,
     "populationAtRisk": 14390002.0,
-    "populationUnderFive": 2167233.0,
+    "populationUnderFive": 2167233,
     "malariaCasesPerYear": 4711451.0,
     "malariaDeathsPerYear": 5850.0,
     "birthsPerYear": 460882,
-    "annualGrowthRate": 0.027192
+    "annualGrowthRate": 0.027192,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 2167233,
+        "birthsPerYear": 460882
+      },
+      "2024": {
+        "populationUnderFive": 2186591,
+        "birthsPerYear": 466545
+      },
+      "2025": {
+        "populationUnderFive": 2202889,
+        "birthsPerYear": 468720
+      },
+      "2026": {
+        "populationUnderFive": 2218274,
+        "birthsPerYear": 471624
+      },
+      "2027": {
+        "populationUnderFive": 2235672,
+        "birthsPerYear": 475895
+      },
+      "2028": {
+        "populationUnderFive": 2257366,
+        "birthsPerYear": 483052
+      },
+      "2029": {
+        "populationUnderFive": 2282180,
+        "birthsPerYear": 491466
+      },
+      "2030": {
+        "populationUnderFive": 2310511,
+        "birthsPerYear": 500614
+      }
+    }
   },
   {
     "name": "Cameroon",
     "gaviGroup": "Preparatory transition",
     "pmiFunding": 11074691,
     "populationAtRisk": 29879337.0,
-    "populationUnderFive": 4393101.0,
+    "populationUnderFive": 4393101,
     "malariaCasesPerYear": 7471241.0,
     "malariaDeathsPerYear": 11977.0,
     "birthsPerYear": 957392,
-    "annualGrowthRate": 0.026422
+    "annualGrowthRate": 0.026422,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 4393101,
+        "birthsPerYear": 957392
+      },
+      "2024": {
+        "populationUnderFive": 4443700,
+        "birthsPerYear": 971107
+      },
+      "2025": {
+        "populationUnderFive": 4497816,
+        "birthsPerYear": 980661
+      },
+      "2026": {
+        "populationUnderFive": 4554392,
+        "birthsPerYear": 991664
+      },
+      "2027": {
+        "populationUnderFive": 4613158,
+        "birthsPerYear": 1002767
+      },
+      "2028": {
+        "populationUnderFive": 4674531,
+        "birthsPerYear": 1017054
+      },
+      "2029": {
+        "populationUnderFive": 4735378,
+        "birthsPerYear": 1026451
+      },
+      "2030": {
+        "populationUnderFive": 4795671,
+        "birthsPerYear": 1038634
+      }
+    }
   },
   {
     "name": "Central African Republic",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 0,
     "populationAtRisk": 5513282.0,
-    "populationUnderFive": 940906.0,
+    "populationUnderFive": 940906,
     "malariaCasesPerYear": 1793867.0,
     "malariaDeathsPerYear": 5677.0,
     "birthsPerYear": 238858,
-    "annualGrowthRate": 0.008239
+    "annualGrowthRate": 0.008239,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 940906,
+        "birthsPerYear": 238858
+      },
+      "2024": {
+        "populationUnderFive": 989277,
+        "birthsPerYear": 246241
+      },
+      "2025": {
+        "populationUnderFive": 1038065,
+        "birthsPerYear": 250088
+      },
+      "2026": {
+        "populationUnderFive": 1084616,
+        "birthsPerYear": 254783
+      },
+      "2027": {
+        "populationUnderFive": 1130014,
+        "birthsPerYear": 259894
+      },
+      "2028": {
+        "populationUnderFive": 1165309,
+        "birthsPerYear": 265017
+      },
+      "2029": {
+        "populationUnderFive": 1189622,
+        "birthsPerYear": 269576
+      },
+      "2030": {
+        "populationUnderFive": 1212564,
+        "birthsPerYear": 273532
+      }
+    }
   },
   {
     "name": "Chad",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 0,
     "populationAtRisk": 20773714.0,
-    "populationUnderFive": 3546917.0,
+    "populationUnderFive": 3546917,
     "malariaCasesPerYear": 4330186.0,
     "malariaDeathsPerYear": 16965.0,
     "birthsPerYear": 819054,
-    "annualGrowthRate": 0.03825
+    "annualGrowthRate": 0.03825,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 3546917,
+        "birthsPerYear": 819054
+      },
+      "2024": {
+        "populationUnderFive": 3688333,
+        "birthsPerYear": 878222
+      },
+      "2025": {
+        "populationUnderFive": 3827330,
+        "birthsPerYear": 907325
+      },
+      "2026": {
+        "populationUnderFive": 3945845,
+        "birthsPerYear": 909765
+      },
+      "2027": {
+        "populationUnderFive": 4052198,
+        "birthsPerYear": 914247
+      },
+      "2028": {
+        "populationUnderFive": 4148223,
+        "birthsPerYear": 922811
+      },
+      "2029": {
+        "populationUnderFive": 4221617,
+        "birthsPerYear": 935384
+      },
+      "2030": {
+        "populationUnderFive": 4271222,
+        "birthsPerYear": 945060
+      }
+    }
   },
   {
     "name": "Comoros",
     "gaviGroup": "Preparatory transition",
     "pmiFunding": 0,
     "populationAtRisk": 882847.0,
-    "populationUnderFive": 114145.0,
+    "populationUnderFive": 114145,
     "malariaCasesPerYear": 49096.0,
     "malariaDeathsPerYear": 125.0,
     "birthsPerYear": 24366,
-    "annualGrowthRate": 0.01946
+    "annualGrowthRate": 0.01946,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 114145,
+        "birthsPerYear": 24366
+      },
+      "2024": {
+        "populationUnderFive": 114918,
+        "birthsPerYear": 24467
+      },
+      "2025": {
+        "populationUnderFive": 115693,
+        "birthsPerYear": 24525
+      },
+      "2026": {
+        "populationUnderFive": 116384,
+        "birthsPerYear": 24599
+      },
+      "2027": {
+        "populationUnderFive": 117040,
+        "birthsPerYear": 24695
+      },
+      "2028": {
+        "populationUnderFive": 117664,
+        "birthsPerYear": 24823
+      },
+      "2029": {
+        "populationUnderFive": 118275,
+        "birthsPerYear": 24938
+      },
+      "2030": {
+        "populationUnderFive": 118914,
+        "birthsPerYear": 25062
+      }
+    }
   },
   {
     "name": "Congo-Brazzaville",
     "gaviGroup": "Accelerated transition",
     "pmiFunding": 0,
     "populationAtRisk": 6484437.0,
-    "populationUnderFive": 885681.0,
+    "populationUnderFive": 885681,
     "malariaCasesPerYear": 1461500.0,
     "malariaDeathsPerYear": 2159.0,
     "birthsPerYear": 189365,
-    "annualGrowthRate": 0.024033
+    "annualGrowthRate": 0.024033,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 885681,
+        "birthsPerYear": 189365
+      },
+      "2024": {
+        "populationUnderFive": 897373,
+        "birthsPerYear": 192673
+      },
+      "2025": {
+        "populationUnderFive": 910341,
+        "birthsPerYear": 195536
+      },
+      "2026": {
+        "populationUnderFive": 923969,
+        "birthsPerYear": 198689
+      },
+      "2027": {
+        "populationUnderFive": 938837,
+        "birthsPerYear": 202096
+      },
+      "2028": {
+        "populationUnderFive": 955073,
+        "birthsPerYear": 205842
+      },
+      "2029": {
+        "populationUnderFive": 972190,
+        "birthsPerYear": 209900
+      },
+      "2030": {
+        "populationUnderFive": 990302,
+        "birthsPerYear": 213921
+      }
+    }
   },
   {
     "name": "Côte d'Ivoire",
     "gaviGroup": "Accelerated transition",
     "pmiFunding": 11516286,
     "populationAtRisk": 32711546.0,
-    "populationUnderFive": 4593840.0,
+    "populationUnderFive": 4593840,
     "malariaCasesPerYear": 8784582.0,
     "malariaDeathsPerYear": 7913.0,
     "birthsPerYear": 997001,
-    "annualGrowthRate": 0.02498
+    "annualGrowthRate": 0.02498,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 4593840,
+        "birthsPerYear": 997001
+      },
+      "2024": {
+        "populationUnderFive": 4637010,
+        "birthsPerYear": 1007981
+      },
+      "2025": {
+        "populationUnderFive": 4684557,
+        "birthsPerYear": 1017551
+      },
+      "2026": {
+        "populationUnderFive": 4734358,
+        "birthsPerYear": 1028953
+      },
+      "2027": {
+        "populationUnderFive": 4787132,
+        "birthsPerYear": 1041754
+      },
+      "2028": {
+        "populationUnderFive": 4844019,
+        "birthsPerYear": 1055080
+      },
+      "2029": {
+        "populationUnderFive": 4904693,
+        "birthsPerYear": 1069934
+      },
+      "2030": {
+        "populationUnderFive": 4971089,
+        "birthsPerYear": 1088188
+      }
+    }
   },
   {
     "name": "Djibouti",
     "gaviGroup": "Accelerated transition",
     "pmiFunding": 0,
     "populationAtRisk": 887961.0,
-    "populationUnderFive": 114506.0,
+    "populationUnderFive": 114506,
     "malariaCasesPerYear": 16423.0,
     "malariaDeathsPerYear": 30.0,
     "birthsPerYear": 23946,
-    "annualGrowthRate": 0.014101
+    "annualGrowthRate": 0.014101,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 114506,
+        "birthsPerYear": 23946
+      },
+      "2024": {
+        "populationUnderFive": 114874,
+        "birthsPerYear": 24462
+      },
+      "2025": {
+        "populationUnderFive": 115482,
+        "birthsPerYear": 24481
+      },
+      "2026": {
+        "populationUnderFive": 116122,
+        "birthsPerYear": 24494
+      },
+      "2027": {
+        "populationUnderFive": 116813,
+        "birthsPerYear": 24556
+      },
+      "2028": {
+        "populationUnderFive": 117556,
+        "birthsPerYear": 24620
+      },
+      "2029": {
+        "populationUnderFive": 118178,
+        "birthsPerYear": 24709
+      },
+      "2030": {
+        "populationUnderFive": 118622,
+        "birthsPerYear": 24808
+      }
+    }
   },
   {
     "name": "DRC",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 21977004,
     "populationAtRisk": 112832473.0,
-    "populationUnderFive": 19275876.0,
+    "populationUnderFive": 19275875,
     "malariaCasesPerYear": 34074197.0,
     "malariaDeathsPerYear": 109123.0,
     "birthsPerYear": 4369683,
-    "annualGrowthRate": 0.032403
+    "annualGrowthRate": 0.032403,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 19275875,
+        "birthsPerYear": 4369683
+      },
+      "2024": {
+        "populationUnderFive": 19792562,
+        "birthsPerYear": 4467740
+      },
+      "2025": {
+        "populationUnderFive": 20302047,
+        "birthsPerYear": 4559718
+      },
+      "2026": {
+        "populationUnderFive": 20789377,
+        "birthsPerYear": 4634979
+      },
+      "2027": {
+        "populationUnderFive": 21245596,
+        "birthsPerYear": 4715179
+      },
+      "2028": {
+        "populationUnderFive": 21678682,
+        "birthsPerYear": 4802947
+      },
+      "2029": {
+        "populationUnderFive": 22091268,
+        "birthsPerYear": 4875684
+      },
+      "2030": {
+        "populationUnderFive": 22486299,
+        "birthsPerYear": 4954791
+      }
+    }
   },
   {
     "name": "Equatorial Guinea",
     "gaviGroup": "N/A",
     "pmiFunding": 0,
     "populationAtRisk": 1938431.0,
-    "populationUnderFive": 252431.0,
+    "populationUnderFive": 252431,
     "malariaCasesPerYear": 445686.0,
     "malariaDeathsPerYear": 206.0,
     "birthsPerYear": 54694,
-    "annualGrowthRate": 0.02453
+    "annualGrowthRate": 0.02453,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 252431,
+        "birthsPerYear": 54694
+      },
+      "2024": {
+        "populationUnderFive": 255743,
+        "birthsPerYear": 56763
+      },
+      "2025": {
+        "populationUnderFive": 259785,
+        "birthsPerYear": 57351
+      },
+      "2026": {
+        "populationUnderFive": 263834,
+        "birthsPerYear": 57895
+      },
+      "2027": {
+        "populationUnderFive": 268048,
+        "birthsPerYear": 58448
+      },
+      "2028": {
+        "populationUnderFive": 272425,
+        "birthsPerYear": 59086
+      },
+      "2029": {
+        "populationUnderFive": 276161,
+        "birthsPerYear": 59710
+      },
+      "2030": {
+        "populationUnderFive": 279236,
+        "birthsPerYear": 60353
+      }
+    }
   },
   {
     "name": "Eritrea",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 0,
     "populationAtRisk": 3607003.0,
-    "populationUnderFive": 461114.0,
+    "populationUnderFive": 461114,
     "malariaCasesPerYear": 188048.0,
     "malariaDeathsPerYear": 407.0,
     "birthsPerYear": 99058,
-    "annualGrowthRate": 0.017664
+    "annualGrowthRate": 0.017664,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 461114,
+        "birthsPerYear": 99058
+      },
+      "2024": {
+        "populationUnderFive": 467980,
+        "birthsPerYear": 101539
+      },
+      "2025": {
+        "populationUnderFive": 476047,
+        "birthsPerYear": 103276
+      },
+      "2026": {
+        "populationUnderFive": 485124,
+        "birthsPerYear": 105398
+      },
+      "2027": {
+        "populationUnderFive": 494830,
+        "birthsPerYear": 107199
+      },
+      "2028": {
+        "populationUnderFive": 505069,
+        "birthsPerYear": 108940
+      },
+      "2029": {
+        "populationUnderFive": 514951,
+        "birthsPerYear": 110590
+      },
+      "2030": {
+        "populationUnderFive": 524209,
+        "birthsPerYear": 111974
+      }
+    }
   },
   {
     "name": "Eswatini",
     "gaviGroup": "N/A",
     "pmiFunding": 0,
     "populationAtRisk": 351728.0,
-    "populationUnderFive": 142151.0,
+    "populationUnderFive": 142151,
     "malariaCasesPerYear": 244.0,
     "malariaDeathsPerYear": 2.0,
     "birthsPerYear": 29622,
-    "annualGrowthRate": 0.010394
+    "annualGrowthRate": 0.010394,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 142151,
+        "birthsPerYear": 29622
+      },
+      "2024": {
+        "populationUnderFive": 141471,
+        "birthsPerYear": 29390
+      },
+      "2025": {
+        "populationUnderFive": 140602,
+        "birthsPerYear": 29208
+      },
+      "2026": {
+        "populationUnderFive": 139707,
+        "birthsPerYear": 29062
+      },
+      "2027": {
+        "populationUnderFive": 138758,
+        "birthsPerYear": 28909
+      },
+      "2028": {
+        "populationUnderFive": 137898,
+        "birthsPerYear": 28769
+      },
+      "2029": {
+        "populationUnderFive": 137192,
+        "birthsPerYear": 28636
+      },
+      "2030": {
+        "populationUnderFive": 136589,
+        "birthsPerYear": 28481
+      }
+    }
   },
   {
     "name": "Ethiopia",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 24384399,
     "populationAtRisk": 92120994.0,
-    "populationUnderFive": 19066529.0,
+    "populationUnderFive": 19066529,
     "malariaCasesPerYear": 21507098.0,
     "malariaDeathsPerYear": 39080.0,
     "birthsPerYear": 4105685,
-    "annualGrowthRate": 0.026329
+    "annualGrowthRate": 0.026329,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 19066529,
+        "birthsPerYear": 4105685
+      },
+      "2024": {
+        "populationUnderFive": 19390797,
+        "birthsPerYear": 4155828
+      },
+      "2025": {
+        "populationUnderFive": 19653559,
+        "birthsPerYear": 4176742
+      },
+      "2026": {
+        "populationUnderFive": 19878335,
+        "birthsPerYear": 4213081
+      },
+      "2027": {
+        "populationUnderFive": 20087318,
+        "birthsPerYear": 4246110
+      },
+      "2028": {
+        "populationUnderFive": 20281626,
+        "birthsPerYear": 4275107
+      },
+      "2029": {
+        "populationUnderFive": 20458576,
+        "birthsPerYear": 4302510
+      },
+      "2030": {
+        "populationUnderFive": 20626471,
+        "birthsPerYear": 4325561
+      }
+    }
   },
   {
     "name": "Gabon",
     "gaviGroup": "N/A",
     "pmiFunding": 0,
     "populationAtRisk": 2593129.0,
-    "populationUnderFive": 331234.0,
+    "populationUnderFive": 331234,
     "malariaCasesPerYear": 505910.0,
     "malariaDeathsPerYear": 127.0,
     "birthsPerYear": 68745,
-    "annualGrowthRate": 0.022509
+    "annualGrowthRate": 0.022509,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 331234,
+        "birthsPerYear": 68745
+      },
+      "2024": {
+        "populationUnderFive": 332418,
+        "birthsPerYear": 68875
+      },
+      "2025": {
+        "populationUnderFive": 333291,
+        "birthsPerYear": 69096
+      },
+      "2026": {
+        "populationUnderFive": 334218,
+        "birthsPerYear": 69484
+      },
+      "2027": {
+        "populationUnderFive": 335362,
+        "birthsPerYear": 69719
+      },
+      "2028": {
+        "populationUnderFive": 336840,
+        "birthsPerYear": 70157
+      },
+      "2029": {
+        "populationUnderFive": 338774,
+        "birthsPerYear": 70838
+      },
+      "2030": {
+        "populationUnderFive": 341197,
+        "birthsPerYear": 71554
+      }
+    }
   },
   {
     "name": "The Gambia",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 424327,
     "populationAtRisk": 2822093.0,
-    "populationUnderFive": 383559.0,
+    "populationUnderFive": 383559,
     "malariaCasesPerYear": 111929.0,
     "malariaDeathsPerYear": 286.0,
     "birthsPerYear": 82092,
-    "annualGrowthRate": 0.023296
+    "annualGrowthRate": 0.023296,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 383559,
+        "birthsPerYear": 82092
+      },
+      "2024": {
+        "populationUnderFive": 388066,
+        "birthsPerYear": 82405
+      },
+      "2025": {
+        "populationUnderFive": 391816,
+        "birthsPerYear": 82555
+      },
+      "2026": {
+        "populationUnderFive": 394742,
+        "birthsPerYear": 82634
+      },
+      "2027": {
+        "populationUnderFive": 396865,
+        "birthsPerYear": 82701
+      },
+      "2028": {
+        "populationUnderFive": 398206,
+        "birthsPerYear": 82773
+      },
+      "2029": {
+        "populationUnderFive": 399012,
+        "birthsPerYear": 82836
+      },
+      "2030": {
+        "populationUnderFive": 399668,
+        "birthsPerYear": 82941
+      }
+    }
   },
   {
     "name": "Ghana",
     "gaviGroup": "Accelerated transition",
     "pmiFunding": 13350232,
     "populationAtRisk": 35064272.0,
-    "populationUnderFive": 4225767.0,
+    "populationUnderFive": 4225767,
     "malariaCasesPerYear": 6715311.0,
     "malariaDeathsPerYear": 10686.0,
     "birthsPerYear": 888947,
-    "annualGrowthRate": 0.019293
+    "annualGrowthRate": 0.019293,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 4225767,
+        "birthsPerYear": 888947
+      },
+      "2024": {
+        "populationUnderFive": 4249501,
+        "birthsPerYear": 892343
+      },
+      "2025": {
+        "populationUnderFive": 4273808,
+        "birthsPerYear": 897874
+      },
+      "2026": {
+        "populationUnderFive": 4299098,
+        "birthsPerYear": 903735
+      },
+      "2027": {
+        "populationUnderFive": 4326029,
+        "birthsPerYear": 909465
+      },
+      "2028": {
+        "populationUnderFive": 4354226,
+        "birthsPerYear": 916517
+      },
+      "2029": {
+        "populationUnderFive": 4383692,
+        "birthsPerYear": 922888
+      },
+      "2030": {
+        "populationUnderFive": 4415487,
+        "birthsPerYear": 929536
+      }
+    }
   },
   {
     "name": "Guinea",
     "gaviGroup": "Preparatory transition",
     "pmiFunding": 10943592,
     "populationAtRisk": 15099727.0,
-    "populationUnderFive": 2194570.0,
+    "populationUnderFive": 2194570,
     "malariaCasesPerYear": 4315591.0,
     "malariaDeathsPerYear": 9919.0,
     "birthsPerYear": 487595,
-    "annualGrowthRate": 0.024835
+    "annualGrowthRate": 0.024835,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 2194570,
+        "birthsPerYear": 487595
+      },
+      "2024": {
+        "populationUnderFive": 2220484,
+        "birthsPerYear": 491708
+      },
+      "2025": {
+        "populationUnderFive": 2242287,
+        "birthsPerYear": 494546
+      },
+      "2026": {
+        "populationUnderFive": 2261001,
+        "birthsPerYear": 497357
+      },
+      "2027": {
+        "populationUnderFive": 2278879,
+        "birthsPerYear": 501552
+      },
+      "2028": {
+        "populationUnderFive": 2295831,
+        "birthsPerYear": 503185
+      },
+      "2029": {
+        "populationUnderFive": 2310366,
+        "birthsPerYear": 504595
+      },
+      "2030": {
+        "populationUnderFive": 2323645,
+        "birthsPerYear": 506565
+      }
+    }
   },
   {
     "name": "Guinea-Bissau",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 0,
     "populationAtRisk": 2249515.0,
-    "populationUnderFive": 297297.0,
+    "populationUnderFive": 297297,
     "malariaCasesPerYear": 236412.0,
     "malariaDeathsPerYear": 925.0,
     "birthsPerYear": 64679,
-    "annualGrowthRate": 0.022422
+    "annualGrowthRate": 0.022422,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 297297,
+        "birthsPerYear": 64679
+      },
+      "2024": {
+        "populationUnderFive": 300164,
+        "birthsPerYear": 65072
+      },
+      "2025": {
+        "populationUnderFive": 302861,
+        "birthsPerYear": 65468
+      },
+      "2026": {
+        "populationUnderFive": 305405,
+        "birthsPerYear": 66031
+      },
+      "2027": {
+        "populationUnderFive": 307975,
+        "birthsPerYear": 66611
+      },
+      "2028": {
+        "populationUnderFive": 310538,
+        "birthsPerYear": 67153
+      },
+      "2029": {
+        "populationUnderFive": 313036,
+        "birthsPerYear": 67623
+      },
+      "2030": {
+        "populationUnderFive": 315533,
+        "birthsPerYear": 67905
+      }
+    }
   },
   {
     "name": "Kenya",
     "gaviGroup": "Preparatory transition",
     "pmiFunding": 18256142,
     "populationAtRisk": 57532492.0,
-    "populationUnderFive": 7036696.0,
+    "populationUnderFive": 7036696,
     "malariaCasesPerYear": 4298930.0,
     "malariaDeathsPerYear": 12780.0,
     "birthsPerYear": 1499998,
-    "annualGrowthRate": 0.019354
+    "annualGrowthRate": 0.019354,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 7036696,
+        "birthsPerYear": 1499998
+      },
+      "2024": {
+        "populationUnderFive": 7110205,
+        "birthsPerYear": 1521907
+      },
+      "2025": {
+        "populationUnderFive": 7201067,
+        "birthsPerYear": 1540813
+      },
+      "2026": {
+        "populationUnderFive": 7294290,
+        "birthsPerYear": 1558303
+      },
+      "2027": {
+        "populationUnderFive": 7386476,
+        "birthsPerYear": 1576718
+      },
+      "2028": {
+        "populationUnderFive": 7479405,
+        "birthsPerYear": 1594190
+      },
+      "2029": {
+        "populationUnderFive": 7569597,
+        "birthsPerYear": 1610345
+      },
+      "2030": {
+        "populationUnderFive": 7655058,
+        "birthsPerYear": 1625043
+      }
+    }
   },
   {
     "name": "Liberia",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 9856859,
     "populationAtRisk": 5731206.0,
-    "populationUnderFive": 772932.0,
+    "populationUnderFive": 772932,
     "malariaCasesPerYear": 996421.0,
     "malariaDeathsPerYear": 4561.0,
     "birthsPerYear": 170065,
-    "annualGrowthRate": 0.021529
+    "annualGrowthRate": 0.021529,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 772932,
+        "birthsPerYear": 170065
+      },
+      "2024": {
+        "populationUnderFive": 781517,
+        "birthsPerYear": 171626
+      },
+      "2025": {
+        "populationUnderFive": 790332,
+        "birthsPerYear": 173467
+      },
+      "2026": {
+        "populationUnderFive": 799859,
+        "birthsPerYear": 174971
+      },
+      "2027": {
+        "populationUnderFive": 810294,
+        "birthsPerYear": 176887
+      },
+      "2028": {
+        "populationUnderFive": 820141,
+        "birthsPerYear": 178928
+      },
+      "2029": {
+        "populationUnderFive": 829036,
+        "birthsPerYear": 180597
+      },
+      "2030": {
+        "populationUnderFive": 836720,
+        "birthsPerYear": 181051
+      }
+    }
   },
   {
     "name": "Madagascar",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 8860794,
     "populationAtRisk": 32740678.0,
-    "populationUnderFive": 4588132.0,
+    "populationUnderFive": 4588132,
     "malariaCasesPerYear": 3838500.0,
     "malariaDeathsPerYear": 9826.0,
     "birthsPerYear": 1001244,
-    "annualGrowthRate": 0.024865
+    "annualGrowthRate": 0.024865,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 4588132,
+        "birthsPerYear": 1001244
+      },
+      "2024": {
+        "populationUnderFive": 4656107,
+        "birthsPerYear": 1013751
+      },
+      "2025": {
+        "populationUnderFive": 4717037,
+        "birthsPerYear": 1023320
+      },
+      "2026": {
+        "populationUnderFive": 4774661,
+        "birthsPerYear": 1033723
+      },
+      "2027": {
+        "populationUnderFive": 4830637,
+        "birthsPerYear": 1042914
+      },
+      "2028": {
+        "populationUnderFive": 4884021,
+        "birthsPerYear": 1051289
+      },
+      "2029": {
+        "populationUnderFive": 4933915,
+        "birthsPerYear": 1059649
+      },
+      "2030": {
+        "populationUnderFive": 4981321,
+        "birthsPerYear": 1068175
+      }
+    }
   },
   {
     "name": "Malawi",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 10374893,
     "populationAtRisk": 22216119.0,
-    "populationUnderFive": 3079812.0,
+    "populationUnderFive": 3079812,
     "malariaCasesPerYear": 6351837.0,
     "malariaDeathsPerYear": 7709.0,
     "birthsPerYear": 662289,
-    "annualGrowthRate": 0.025778
+    "annualGrowthRate": 0.025778,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 3079812,
+        "birthsPerYear": 662289
+      },
+      "2024": {
+        "populationUnderFive": 3129693,
+        "birthsPerYear": 674407
+      },
+      "2025": {
+        "populationUnderFive": 3180497,
+        "birthsPerYear": 685330
+      },
+      "2026": {
+        "populationUnderFive": 3231364,
+        "birthsPerYear": 692256
+      },
+      "2027": {
+        "populationUnderFive": 3282580,
+        "birthsPerYear": 702654
+      },
+      "2028": {
+        "populationUnderFive": 3333546,
+        "birthsPerYear": 711469
+      },
+      "2029": {
+        "populationUnderFive": 3383439,
+        "birthsPerYear": 722033
+      },
+      "2030": {
+        "populationUnderFive": 3429929,
+        "birthsPerYear": 727191
+      }
+    }
   },
   {
     "name": "Mali",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 13792804,
     "populationAtRisk": 25198821.0,
-    "populationUnderFive": 4158173.0,
+    "populationUnderFive": 4158173,
     "malariaCasesPerYear": 8724325.0,
     "malariaDeathsPerYear": 12021.0,
     "birthsPerYear": 951445,
-    "annualGrowthRate": 0.030146
+    "annualGrowthRate": 0.030146,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 4158173,
+        "birthsPerYear": 951445
+      },
+      "2024": {
+        "populationUnderFive": 4248418,
+        "birthsPerYear": 967695
+      },
+      "2025": {
+        "populationUnderFive": 4343295,
+        "birthsPerYear": 987043
+      },
+      "2026": {
+        "populationUnderFive": 4434978,
+        "birthsPerYear": 1005407
+      },
+      "2027": {
+        "populationUnderFive": 4525512,
+        "birthsPerYear": 1024663
+      },
+      "2028": {
+        "populationUnderFive": 4616720,
+        "birthsPerYear": 1045172
+      },
+      "2029": {
+        "populationUnderFive": 4710255,
+        "birthsPerYear": 1065256
+      },
+      "2030": {
+        "populationUnderFive": 4804275,
+        "birthsPerYear": 1081148
+      }
+    }
   },
   {
     "name": "Mauritania",
     "gaviGroup": "Preparatory transition",
     "pmiFunding": 0,
     "populationAtRisk": 5315064.0,
-    "populationUnderFive": 799917.0,
+    "populationUnderFive": 799917,
     "malariaCasesPerYear": 234338.0,
     "malariaDeathsPerYear": 599.0,
     "birthsPerYear": 172885,
-    "annualGrowthRate": 0.029277
+    "annualGrowthRate": 0.029277,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 799917,
+        "birthsPerYear": 172885
+      },
+      "2024": {
+        "populationUnderFive": 814443,
+        "birthsPerYear": 175914
+      },
+      "2025": {
+        "populationUnderFive": 828850,
+        "birthsPerYear": 178900
+      },
+      "2026": {
+        "populationUnderFive": 843036,
+        "birthsPerYear": 181311
+      },
+      "2027": {
+        "populationUnderFive": 857148,
+        "birthsPerYear": 184292
+      },
+      "2028": {
+        "populationUnderFive": 871461,
+        "birthsPerYear": 187121
+      },
+      "2029": {
+        "populationUnderFive": 885552,
+        "birthsPerYear": 189472
+      },
+      "2030": {
+        "populationUnderFive": 899445,
+        "birthsPerYear": 192444
+      }
+    }
   },
   {
     "name": "Mozambique",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 16149828,
     "populationAtRisk": 35631653.0,
-    "populationUnderFive": 5668611.0,
+    "populationUnderFive": 5668611,
     "malariaCasesPerYear": 10932252.0,
     "malariaDeathsPerYear": 16308.0,
     "birthsPerYear": 1260855,
-    "annualGrowthRate": 0.029529
+    "annualGrowthRate": 0.029529,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 5668611,
+        "birthsPerYear": 1260855
+      },
+      "2024": {
+        "populationUnderFive": 5784892,
+        "birthsPerYear": 1282336
+      },
+      "2025": {
+        "populationUnderFive": 5895851,
+        "birthsPerYear": 1304409
+      },
+      "2026": {
+        "populationUnderFive": 6002422,
+        "birthsPerYear": 1323752
+      },
+      "2027": {
+        "populationUnderFive": 6104912,
+        "birthsPerYear": 1341734
+      },
+      "2028": {
+        "populationUnderFive": 6206913,
+        "birthsPerYear": 1364651
+      },
+      "2029": {
+        "populationUnderFive": 6308313,
+        "birthsPerYear": 1380621
+      },
+      "2030": {
+        "populationUnderFive": 6405324,
+        "birthsPerYear": 1397803
+      }
+    }
   },
   {
     "name": "Namibia",
     "gaviGroup": "N/A",
     "pmiFunding": 0,
     "populationAtRisk": 2454922.0,
-    "populationUnderFive": 409462.0,
+    "populationUnderFive": 409462,
     "malariaCasesPerYear": 132419.0,
     "malariaDeathsPerYear": 92.0,
     "birthsPerYear": 76715,
-    "annualGrowthRate": 0.027462
+    "annualGrowthRate": 0.027462,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 409462,
+        "birthsPerYear": 76715
+      },
+      "2024": {
+        "populationUnderFive": 405809,
+        "birthsPerYear": 78452
+      },
+      "2025": {
+        "populationUnderFive": 398920,
+        "birthsPerYear": 78688
+      },
+      "2026": {
+        "populationUnderFive": 388432,
+        "birthsPerYear": 78927
+      },
+      "2027": {
+        "populationUnderFive": 381978,
+        "birthsPerYear": 79141
+      },
+      "2028": {
+        "populationUnderFive": 381920,
+        "birthsPerYear": 79377
+      },
+      "2029": {
+        "populationUnderFive": 383667,
+        "birthsPerYear": 79563
+      },
+      "2030": {
+        "populationUnderFive": 384861,
+        "birthsPerYear": 79751
+      }
+    }
   },
   {
     "name": "Niger",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 18274214,
     "populationAtRisk": 27917831.0,
-    "populationUnderFive": 4667152.0,
+    "populationUnderFive": 4667152,
     "malariaCasesPerYear": 8518948.0,
     "malariaDeathsPerYear": 26305.0,
     "birthsPerYear": 1095892,
-    "annualGrowthRate": 0.03267
+    "annualGrowthRate": 0.03267,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 4667152,
+        "birthsPerYear": 1095892
+      },
+      "2024": {
+        "populationUnderFive": 4782869,
+        "birthsPerYear": 1119695
+      },
+      "2025": {
+        "populationUnderFive": 4904082,
+        "birthsPerYear": 1138168
+      },
+      "2026": {
+        "populationUnderFive": 5028204,
+        "birthsPerYear": 1157021
+      },
+      "2027": {
+        "populationUnderFive": 5145025,
+        "birthsPerYear": 1172912
+      },
+      "2028": {
+        "populationUnderFive": 5245418,
+        "birthsPerYear": 1188297
+      },
+      "2029": {
+        "populationUnderFive": 5335626,
+        "birthsPerYear": 1205973
+      },
+      "2030": {
+        "populationUnderFive": 5421604,
+        "birthsPerYear": 1220547
+      }
+    }
   },
   {
     "name": "Nigeria",
     "gaviGroup": "Preparatory transition",
     "pmiFunding": 53379786,
     "populationAtRisk": 237527781.0,
-    "populationUnderFive": 33526624.0,
+    "populationUnderFive": 33526624,
     "malariaCasesPerYear": 69892975.0,
     "malariaDeathsPerYear": 180429.0,
     "birthsPerYear": 7509758,
-    "annualGrowthRate": 0.020958
+    "annualGrowthRate": 0.020958,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 33526624,
+        "birthsPerYear": 7509758
+      },
+      "2024": {
+        "populationUnderFive": 33829090,
+        "birthsPerYear": 7560407
+      },
+      "2025": {
+        "populationUnderFive": 34221128,
+        "birthsPerYear": 7640590
+      },
+      "2026": {
+        "populationUnderFive": 34641866,
+        "birthsPerYear": 7711752
+      },
+      "2027": {
+        "populationUnderFive": 35024258,
+        "birthsPerYear": 7764061
+      },
+      "2028": {
+        "populationUnderFive": 35370013,
+        "birthsPerYear": 7824729
+      },
+      "2029": {
+        "populationUnderFive": 35704954,
+        "birthsPerYear": 7899761
+      },
+      "2030": {
+        "populationUnderFive": 36032013,
+        "birthsPerYear": 7944601
+      }
+    }
   },
   {
     "name": "Rwanda",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 10417940,
     "populationAtRisk": 14569340.0,
-    "populationUnderFive": 1878434.0,
+    "populationUnderFive": 1878434,
     "malariaCasesPerYear": 1509453.0,
     "malariaDeathsPerYear": 3862.0,
     "birthsPerYear": 395578,
-    "annualGrowthRate": 0.021933
+    "annualGrowthRate": 0.021933,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 1878434,
+        "birthsPerYear": 395578
+      },
+      "2024": {
+        "populationUnderFive": 1894320,
+        "birthsPerYear": 400062
+      },
+      "2025": {
+        "populationUnderFive": 1912448,
+        "birthsPerYear": 404109
+      },
+      "2026": {
+        "populationUnderFive": 1931889,
+        "birthsPerYear": 409278
+      },
+      "2027": {
+        "populationUnderFive": 1952705,
+        "birthsPerYear": 413705
+      },
+      "2028": {
+        "populationUnderFive": 1975136,
+        "birthsPerYear": 417935
+      },
+      "2029": {
+        "populationUnderFive": 1996290,
+        "birthsPerYear": 420807
+      },
+      "2030": {
+        "populationUnderFive": 2016067,
+        "birthsPerYear": 423412
+      }
+    }
   },
   {
     "name": "São Tomé and Príncipe",
     "gaviGroup": "Accelerated transition",
     "pmiFunding": 0,
     "populationAtRisk": 240254.0,
-    "populationUnderFive": 30650.0,
+    "populationUnderFive": 30650,
     "malariaCasesPerYear": 4656.0,
     "malariaDeathsPerYear": 0.0,
     "birthsPerYear": 6507,
-    "annualGrowthRate": 0.019986
+    "annualGrowthRate": 0.019986,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 30650,
+        "birthsPerYear": 6507
+      },
+      "2024": {
+        "populationUnderFive": 31174,
+        "birthsPerYear": 6617
+      },
+      "2025": {
+        "populationUnderFive": 31677,
+        "birthsPerYear": 6688
+      },
+      "2026": {
+        "populationUnderFive": 32176,
+        "birthsPerYear": 6777
+      },
+      "2027": {
+        "populationUnderFive": 32639,
+        "birthsPerYear": 6866
+      },
+      "2028": {
+        "populationUnderFive": 33086,
+        "birthsPerYear": 6937
+      },
+      "2029": {
+        "populationUnderFive": 33514,
+        "birthsPerYear": 7038
+      },
+      "2030": {
+        "populationUnderFive": 33934,
+        "birthsPerYear": 7102
+      }
+    }
   },
   {
     "name": "Senegal",
     "gaviGroup": "Preparatory transition",
     "pmiFunding": 20964080,
     "populationAtRisk": 18931966.0,
-    "populationUnderFive": 2451638.0,
+    "populationUnderFive": 2451637,
     "malariaCasesPerYear": 293979.0,
     "malariaDeathsPerYear": 752.0,
     "birthsPerYear": 531890,
-    "annualGrowthRate": 0.024645
+    "annualGrowthRate": 0.024645,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 2451637,
+        "birthsPerYear": 531890
+      },
+      "2024": {
+        "populationUnderFive": 2494091,
+        "birthsPerYear": 539970
+      },
+      "2025": {
+        "populationUnderFive": 2540074,
+        "birthsPerYear": 547717
+      },
+      "2026": {
+        "populationUnderFive": 2589253,
+        "birthsPerYear": 554508
+      },
+      "2027": {
+        "populationUnderFive": 2637262,
+        "birthsPerYear": 561854
+      },
+      "2028": {
+        "populationUnderFive": 2679676,
+        "birthsPerYear": 569729
+      },
+      "2029": {
+        "populationUnderFive": 2718276,
+        "birthsPerYear": 576223
+      },
+      "2030": {
+        "populationUnderFive": 2755369,
+        "birthsPerYear": 582352
+      }
+    }
   },
   {
     "name": "Sierra Leone",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 15510035,
     "populationAtRisk": 8819794.0,
-    "populationUnderFive": 1163736.0,
+    "populationUnderFive": 1163736,
     "malariaCasesPerYear": 2489037.0,
     "malariaDeathsPerYear": 7192.0,
     "birthsPerYear": 258903,
-    "annualGrowthRate": 0.02232
+    "annualGrowthRate": 0.02232,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 1163736,
+        "birthsPerYear": 258903
+      },
+      "2024": {
+        "populationUnderFive": 1172896,
+        "birthsPerYear": 260194
+      },
+      "2025": {
+        "populationUnderFive": 1180556,
+        "birthsPerYear": 260288
+      },
+      "2026": {
+        "populationUnderFive": 1187243,
+        "birthsPerYear": 261328
+      },
+      "2027": {
+        "populationUnderFive": 1193914,
+        "birthsPerYear": 262858
+      },
+      "2028": {
+        "populationUnderFive": 1199231,
+        "birthsPerYear": 262197
+      },
+      "2029": {
+        "populationUnderFive": 1202723,
+        "birthsPerYear": 262112
+      },
+      "2030": {
+        "populationUnderFive": 1206282,
+        "birthsPerYear": 262783
+      }
+    }
   },
   {
     "name": "Somalia",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 0,
     "populationAtRisk": 19654739.0,
-    "populationUnderFive": 3411708.0,
+    "populationUnderFive": 3411708,
     "malariaCasesPerYear": 1008178.0,
     "malariaDeathsPerYear": 2580.0,
     "birthsPerYear": 788763,
-    "annualGrowthRate": 0.032539
+    "annualGrowthRate": 0.032539,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 3411708,
+        "birthsPerYear": 788763
+      },
+      "2024": {
+        "populationUnderFive": 3500192,
+        "birthsPerYear": 804966
+      },
+      "2025": {
+        "populationUnderFive": 3583657,
+        "birthsPerYear": 822215
+      },
+      "2026": {
+        "populationUnderFive": 3668430,
+        "birthsPerYear": 836420
+      },
+      "2027": {
+        "populationUnderFive": 3748197,
+        "birthsPerYear": 847521
+      },
+      "2028": {
+        "populationUnderFive": 3816807,
+        "birthsPerYear": 859891
+      },
+      "2029": {
+        "populationUnderFive": 3878963,
+        "birthsPerYear": 869665
+      },
+      "2030": {
+        "populationUnderFive": 3937412,
+        "birthsPerYear": 878445
+      }
+    }
   },
   {
     "name": "South Africa",
     "gaviGroup": "N/A",
     "pmiFunding": 4164,
     "populationAtRisk": 6474731.0,
-    "populationUnderFive": 5887777.0,
+    "populationUnderFive": 5887777,
     "malariaCasesPerYear": 794.0,
     "malariaDeathsPerYear": 9.0,
     "birthsPerYear": 1186793,
-    "annualGrowthRate": 0.014275
+    "annualGrowthRate": 0.014275,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 5887777,
+        "birthsPerYear": 1186793
+      },
+      "2024": {
+        "populationUnderFive": 5906653,
+        "birthsPerYear": 1182869
+      },
+      "2025": {
+        "populationUnderFive": 5890538,
+        "birthsPerYear": 1175749
+      },
+      "2026": {
+        "populationUnderFive": 5826965,
+        "birthsPerYear": 1167803
+      },
+      "2027": {
+        "populationUnderFive": 5773275,
+        "birthsPerYear": 1162164
+      },
+      "2028": {
+        "populationUnderFive": 5755779,
+        "birthsPerYear": 1156824
+      },
+      "2029": {
+        "populationUnderFive": 5732566,
+        "birthsPerYear": 1152475
+      },
+      "2030": {
+        "populationUnderFive": 5706172,
+        "birthsPerYear": 1146101
+      }
+    }
   },
   {
     "name": "South Sudan",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 0,
     "populationAtRisk": 12188788.0,
-    "populationUnderFive": 1483636.0,
+    "populationUnderFive": 1483636,
     "malariaCasesPerYear": 3030451.0,
     "malariaDeathsPerYear": 7836.0,
     "birthsPerYear": 328308,
-    "annualGrowthRate": 0.0236
+    "annualGrowthRate": 0.0236,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 1483636,
+        "birthsPerYear": 328308
+      },
+      "2024": {
+        "populationUnderFive": 1543592,
+        "birthsPerYear": 349013
+      },
+      "2025": {
+        "populationUnderFive": 1573242,
+        "birthsPerYear": 357711
+      },
+      "2026": {
+        "populationUnderFive": 1603974,
+        "birthsPerYear": 365962
+      },
+      "2027": {
+        "populationUnderFive": 1638661,
+        "birthsPerYear": 374205
+      },
+      "2028": {
+        "populationUnderFive": 1676467,
+        "birthsPerYear": 381724
+      },
+      "2029": {
+        "populationUnderFive": 1714036,
+        "birthsPerYear": 389036
+      },
+      "2030": {
+        "populationUnderFive": 1750382,
+        "birthsPerYear": 395444
+      }
+    }
   },
   {
     "name": "Sudan",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 0,
     "populationAtRisk": 51662147.0,
-    "populationUnderFive": 7645813.0,
+    "populationUnderFive": 7645813,
     "malariaCasesPerYear": 4997795.0,
     "malariaDeathsPerYear": 12794.0,
     "birthsPerYear": 1682049,
-    "annualGrowthRate": 0.022408
+    "annualGrowthRate": 0.022408,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 7645813,
+        "birthsPerYear": 1682049
+      },
+      "2024": {
+        "populationUnderFive": 7639108,
+        "birthsPerYear": 1664612
+      },
+      "2025": {
+        "populationUnderFive": 7731508,
+        "birthsPerYear": 1656421
+      },
+      "2026": {
+        "populationUnderFive": 7862486,
+        "birthsPerYear": 1694024
+      },
+      "2027": {
+        "populationUnderFive": 7981054,
+        "birthsPerYear": 1724552
+      },
+      "2028": {
+        "populationUnderFive": 8076596,
+        "birthsPerYear": 1736764
+      },
+      "2029": {
+        "populationUnderFive": 8163224,
+        "birthsPerYear": 1749542
+      },
+      "2030": {
+        "populationUnderFive": 8247410,
+        "birthsPerYear": 1756395
+      }
+    }
   },
   {
     "name": "Tanzania",
     "gaviGroup": "Preparatory transition",
     "pmiFunding": 19250311,
     "populationAtRisk": 70545865.0,
-    "populationUnderFive": 10810400.0,
+    "populationUnderFive": 10810399,
     "malariaCasesPerYear": 9393769.0,
     "malariaDeathsPerYear": 25501.0,
     "birthsPerYear": 2346391,
-    "annualGrowthRate": 0.029514
+    "annualGrowthRate": 0.029514,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 10810399,
+        "birthsPerYear": 2346391
+      },
+      "2024": {
+        "populationUnderFive": 11019933,
+        "birthsPerYear": 2385984
+      },
+      "2025": {
+        "populationUnderFive": 11226126,
+        "birthsPerYear": 2419272
+      },
+      "2026": {
+        "populationUnderFive": 11428007,
+        "birthsPerYear": 2459538
+      },
+      "2027": {
+        "populationUnderFive": 11623731,
+        "birthsPerYear": 2494507
+      },
+      "2028": {
+        "populationUnderFive": 11811754,
+        "birthsPerYear": 2528941
+      },
+      "2029": {
+        "populationUnderFive": 11997410,
+        "birthsPerYear": 2567418
+      },
+      "2030": {
+        "populationUnderFive": 12185681,
+        "birthsPerYear": 2604947
+      }
+    }
   },
   {
     "name": "Togo",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 4567679,
     "populationAtRisk": 9721607.0,
-    "populationUnderFive": 1134787.0,
+    "populationUnderFive": 1134787,
     "malariaCasesPerYear": 2428306.0,
     "malariaDeathsPerYear": 3630.0,
     "birthsPerYear": 268455,
-    "annualGrowthRate": 0.023548
+    "annualGrowthRate": 0.023548,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 1134787,
+        "birthsPerYear": 268455
+      },
+      "2024": {
+        "populationUnderFive": 1154817,
+        "birthsPerYear": 269520
+      },
+      "2025": {
+        "populationUnderFive": 1184977,
+        "birthsPerYear": 271943
+      },
+      "2026": {
+        "populationUnderFive": 1227293,
+        "birthsPerYear": 274255
+      },
+      "2027": {
+        "populationUnderFive": 1273348,
+        "birthsPerYear": 277165
+      },
+      "2028": {
+        "populationUnderFive": 1300937,
+        "birthsPerYear": 279817
+      },
+      "2029": {
+        "populationUnderFive": 1313832,
+        "birthsPerYear": 283174
+      },
+      "2030": {
+        "populationUnderFive": 1328703,
+        "birthsPerYear": 286952
+      }
+    }
   },
   {
     "name": "Uganda",
     "gaviGroup": "Initial self-financing",
     "pmiFunding": 17004392,
     "populationAtRisk": 51384894.0,
-    "populationUnderFive": 7938350.0,
+    "populationUnderFive": 7938350,
     "malariaCasesPerYear": 12222740.0,
     "malariaDeathsPerYear": 19170.0,
     "birthsPerYear": 1712750,
-    "annualGrowthRate": 0.030087
+    "annualGrowthRate": 0.030087,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 7938350,
+        "birthsPerYear": 1712750
+      },
+      "2024": {
+        "populationUnderFive": 8067350,
+        "birthsPerYear": 1722321
+      },
+      "2025": {
+        "populationUnderFive": 8173065,
+        "birthsPerYear": 1734565
+      },
+      "2026": {
+        "populationUnderFive": 8260806,
+        "birthsPerYear": 1746979
+      },
+      "2027": {
+        "populationUnderFive": 8334105,
+        "birthsPerYear": 1755617
+      },
+      "2028": {
+        "populationUnderFive": 8396254,
+        "birthsPerYear": 1763999
+      },
+      "2029": {
+        "populationUnderFive": 8451079,
+        "birthsPerYear": 1768048
+      },
+      "2030": {
+        "populationUnderFive": 8500558,
+        "birthsPerYear": 1774307
+      }
+    }
   },
   {
     "name": "Zambia",
     "gaviGroup": "Preparatory transition",
     "pmiFunding": 23534288,
     "populationAtRisk": 21913874.0,
-    "populationUnderFive": 3151672.0,
+    "populationUnderFive": 3151672,
     "malariaCasesPerYear": 5872048.0,
     "malariaDeathsPerYear": 8439.0,
     "birthsPerYear": 685565,
-    "annualGrowthRate": 0.02791
+    "annualGrowthRate": 0.02791,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 3151672,
+        "birthsPerYear": 685565
+      },
+      "2024": {
+        "populationUnderFive": 3203613,
+        "birthsPerYear": 697518
+      },
+      "2025": {
+        "populationUnderFive": 3257631,
+        "birthsPerYear": 708934
+      },
+      "2026": {
+        "populationUnderFive": 3314107,
+        "birthsPerYear": 721060
+      },
+      "2027": {
+        "populationUnderFive": 3371595,
+        "birthsPerYear": 732320
+      },
+      "2028": {
+        "populationUnderFive": 3427917,
+        "birthsPerYear": 740015
+      },
+      "2029": {
+        "populationUnderFive": 3483017,
+        "birthsPerYear": 751998
+      },
+      "2030": {
+        "populationUnderFive": 3537391,
+        "birthsPerYear": 761909
+      }
+    }
   },
   {
     "name": "Zimbabwe",
     "gaviGroup": "Preparatory transition",
     "pmiFunding": 10420088,
     "populationAtRisk": 13347513.0,
-    "populationUnderFive": 2306986.0,
+    "populationUnderFive": 2306986,
     "malariaCasesPerYear": 481873.0,
     "malariaDeathsPerYear": 1233.0,
     "birthsPerYear": 496917,
-    "annualGrowthRate": 0.017031
+    "annualGrowthRate": 0.017031,
+    "demographics": {
+      "2023": {
+        "populationUnderFive": 2306986,
+        "birthsPerYear": 496917
+      },
+      "2024": {
+        "populationUnderFive": 2333050,
+        "birthsPerYear": 497215
+      },
+      "2025": {
+        "populationUnderFive": 2355570,
+        "birthsPerYear": 500731
+      },
+      "2026": {
+        "populationUnderFive": 2375671,
+        "birthsPerYear": 505305
+      },
+      "2027": {
+        "populationUnderFive": 2393673,
+        "birthsPerYear": 511119
+      },
+      "2028": {
+        "populationUnderFive": 2413952,
+        "birthsPerYear": 518464
+      },
+      "2029": {
+        "populationUnderFive": 2440446,
+        "birthsPerYear": 525707
+      },
+      "2030": {
+        "populationUnderFive": 2471755,
+        "birthsPerYear": 533092
+      }
+    }
   }
 ]

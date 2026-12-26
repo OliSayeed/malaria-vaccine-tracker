@@ -821,14 +821,12 @@ async function populateCountries(){
   if (list.includes(prev)) dom.sel.value = prev;
 
   if (dom.projectionYear) {
-    const years = (VaccineEngine.getProjectionYears && VaccineEngine.getProjectionYears()) || [];
-    const fallbackYears = years.length ? years : [2023];
+    const years = VaccineEngine.getProjectionYears();
     const prevYear = dom.projectionYear.value;
-    dom.projectionYear.innerHTML = fallbackYears
+    dom.projectionYear.innerHTML = years
       .map(y => `<option value="${y}">${y}</option>`)
       .join('');
-    if (fallbackYears.map(String).includes(prevYear)) dom.projectionYear.value = prevYear;
-    else dom.projectionYear.value = '2023';
+    if (years.map(String).includes(prevYear)) dom.projectionYear.value = prevYear;
   }
 }
 
@@ -1328,7 +1326,7 @@ async function fetchCompareData(metric, gaviFilter = 'all'){
       value = countryData?.populationAtRisk || 0;
     } else if (metric === 'pop_under_5') {
       matched = true;
-      value = countryData?.populationUnderFive || 0;
+      value = countryData ? VaccineEngine.getDemographicData(countryData).populationUnderFive : 0;
     }
 
     // Debug: log if metric didn't match any condition
@@ -1840,7 +1838,7 @@ function getAdjustedNeeds(region, ageGroup, vaccine, scenario, projectionYear) {
 
 function updateProjectionMeta(adjusted) {
   if (!dom.projectionMeta || !adjusted?.needs) return;
-  dom.projectionMeta.textContent = 'Based on current delivered doses and 2023 baseline demographics.';
+  dom.projectionMeta.textContent = `Based on doses delivered to date and UN population projections for ${adjusted.needs.projectionYear}.`;
 }
 
 function updateNeeds(region) {
@@ -1850,7 +1848,7 @@ function updateNeeds(region) {
   const ageGroup = dom.ageGroup?.value || '5-36';
   const vaccine = dom.needsVaccine?.value || 'R21';
   const scenario = dom.completionScenario?.value || 'Average';
-  const projectionYear = parseInt(dom.projectionYear?.value || '2023', 10);
+  const projectionYear = parseInt(dom.projectionYear?.value, 10) || VaccineEngine.getDemographicYear();
   const adjusted = getAdjustedNeeds(region, ageGroup, vaccine, scenario, projectionYear);
   updateProjectionMeta(adjusted);
 
@@ -1890,7 +1888,7 @@ function updateNeedsChart() {
   const topN = dom.needsChartTop?.value || '10';
   const ageGroup = dom.ageGroup?.value || '5-36';
   const vaccine = dom.needsVaccine?.value || 'R21';
-  const projectionYear = parseInt(dom.projectionYear?.value || '2023', 10);
+  const projectionYear = parseInt(dom.projectionYear?.value, 10) || VaccineEngine.getDemographicYear();
   // Get all country metrics
   const countries = VaccineEngine.getAllCountryMetrics(ageGroup, vaccine, projectionYear);
 
@@ -1949,7 +1947,7 @@ function updateNeedsComparison() {
   const ageGroup = dom.ageGroup?.value || '5-36';
   const vaccine = dom.needsVaccine?.value || 'R21';
   const scenario = dom.completionScenario?.value || 'Average';
-  const projectionYear = parseInt(dom.projectionYear?.value || '2023', 10);
+  const projectionYear = parseInt(dom.projectionYear?.value, 10) || VaccineEngine.getDemographicYear();
 
   if (!needsSelectedCountries.length) {
     dom.needsCompareBody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#666">No countries selected</td></tr>';
@@ -2071,7 +2069,7 @@ function updateCountries() {
   const vaccine = dom.countriesVaccine?.value || 'R21';
 
   // Get country metrics with selected age group
-  let countries = VaccineEngine.getAllCountryMetrics(ageGroup, vaccine, 2023);
+  let countries = VaccineEngine.getAllCountryMetrics(ageGroup, vaccine);
 
   // Filter by Gavi group
   if (gaviFilter !== 'all') {

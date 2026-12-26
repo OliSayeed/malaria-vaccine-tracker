@@ -52,7 +52,8 @@ No dependencies, no `npm install`, no compilation. Edit a file, refresh the page
 
 - **`countries.json`** — one object per country (45 total): Gavi income group,
   US malaria spending, population at risk, under-5 population, malaria cases/deaths per
-  year, births/year (UN WPP via OWID), and a population-growth fallback. These epidemiological
+  year, births/year (UN WPP via OWID), yearly under-5 and birth projections to 2030,
+  and a population-growth fallback. These epidemiological
   fields drive every burden, impact, and cost output.
 - **`shipments.json`** — one record per vaccine shipment (`country`, `vaccine`,
   `financing`, `date`, `doses`, `status`). The roll-out timeline the model

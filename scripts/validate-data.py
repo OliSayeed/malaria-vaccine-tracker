@@ -82,6 +82,18 @@ for c in countries:
         if not 0.9 <= ratio <= 1.35:
             notes.append(f"{n}: 5 x births / under-5 = {ratio:.2f}, outside 0.9-1.35; check the demographics")
 
+    # yearly table behind coverage and needs: one row a year, starting from the
+    # same 2023 figures as the fields above
+    table = c.get("demographics", {})
+    if sorted(table) != [str(y) for y in range(2023, 2031)]:
+        fail(f"{n}: 'demographics' should cover each year from 2023 to 2030")
+    for y, row in table.items():
+        for field in ("populationUnderFive", "birthsPerYear"):
+            if not isinstance(row.get(field), (int, float)) or row[field] <= 0:
+                fail(f"{n}: demographics {y} has no valid '{field}'")
+            elif y == "2023" and abs(row[field] - c.get(field, 0)) > 1:
+                fail(f"{n}: demographics 2023 '{field}' differs from the country's own field")
+
 # --- shipments ---
 for i, s in enumerate(shipments):
     where = f"shipment[{i}] ({s.get('country','?')} {s.get('date','?')})"

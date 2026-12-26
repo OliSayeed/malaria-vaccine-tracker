@@ -177,13 +177,6 @@ Running the collection:
 
 ## Shipments tracker
 
-- [ ] **Demographics refresh** (`docs/DATA-UPDATE-RUNBOOK.md` §B): under-5
-  population and births are still UN WPP 2024 figures for 2023, against 2025
-  burden. OWID has no estimates past 2023 until WPP's next revision (OWID
-  lists July 2027); newer years would mean switching to WPP projections.
-  Births became actual WPP births (via OWID) on 19 Dec 2026, replacing
-  under-5 ÷ 5: about 10% more births, so annual vaccination needs rise by
-  about 10%. Impact figures are unaffected.
 - [ ] **Year-specific burden (low priority).** Impact uses one year's
   incidence (2025 cases and deaths per person at risk) for every month of
   protection since 2019. Annex 3G has every year from 2000, so each month could
@@ -192,11 +185,6 @@ Running the collection:
   272 → 269 → 268 over 2023–2025, and deaths per 100,000 went 58 → 57 → 56.
   So past impact would rise by roughly 1–4%. Population growth doesn't affect
   impact, since impact is per vaccinated child.
-- [ ] **Year-specific demographics for coverage and needs.** These pages use
-  2023 under-5 population and births throughout. `getDemographicData` can
-  already read a per-year table (`demographics` in `countries.json`), but none
-  is loaded. Filling it from UN WPP yearly estimates and projections would let
-  the coverage denominator grow (about 3% a year) over the rollout.
 - [ ] **US malaria spending: move to FY2026.** Since 22 Dec 2026 `pmiFunding`
   shows actual US spending in fiscal 2025 (ForeignAssistance.gov), a heavily
   disrupted year, in place of PMI's 2023 figures. The latest release only runs
@@ -221,7 +209,8 @@ Running the collection:
   still computes cost per death or case averted its own way, dividing by
   births where the tracker uses population at risk. Switching changes the
   allocator's numbers and possibly its rankings, so it needs a deliberate
-  decision.
+  decision. It also still uses 2023 births, where the tracker has
+  used the current year's UN projections since 26 Dec 2026.
 - [ ] **Keep or retire the allocator?** If it might be retired, the report
   suggests a cheap guard instead (Option C): a test that fails if the
   allocator's doses per child or efficacy drift from the engine's.
@@ -253,6 +242,7 @@ Running the collection:
   figures) is due around December 2027 (runbook §A). Check the annex number,
   which changed from 4-H to 3-G in 2026.
 - **UN World Population Prospects via OWID:** OWID lists its next update for
-  July 2027. If that brings estimates past 2023, refresh under-5 population
-  and births together (runbook §B). Togo comes from the UN's January 2026
+  July 2027. Refresh under-5 population and births then (runbook §B).
+  Coverage and needs use the current year's figure, from yearly projections to
+  2030. Togo comes from the UN's January 2026
   interim revision (OWID has it, the `PPgp/wpp2024` package doesn't).

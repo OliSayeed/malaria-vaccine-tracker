@@ -181,7 +181,12 @@ const VaccineEngine = (function() {
     return Math.max(DEMOGRAPHIC_BASE_YEAR, Math.min(DEMOGRAPHIC_MAX_YEAR, y));
   }
 
-  function getDemographicData(country, year = DEMOGRAPHIC_BASE_YEAR) {
+  // Year whose population and births the site uses: the current one.
+  function getDemographicYear() {
+    return clampProjectionYear(new Date().getFullYear());
+  }
+
+  function getDemographicData(country, year = getDemographicYear()) {
     const c = typeof country === 'string' ? countries[country] : country;
     if (!c) {
       return {
@@ -229,10 +234,10 @@ const VaccineEngine = (function() {
   }
 
   function getProjectionYears() {
-    return [DEMOGRAPHIC_BASE_YEAR];
+    return [getDemographicYear()];
   }
 
-  function getEligiblePopulation(country, ageGroup = '6-60', year = DEMOGRAPHIC_BASE_YEAR) {
+  function getEligiblePopulation(country, ageGroup = '6-60', year = getDemographicYear()) {
     const fraction = AGE_GROUP_FRACTIONS[ageGroup] || AGE_GROUP_FRACTIONS['6-60'];
     const demo = getDemographicData(country, year);
     let pop = (demo.populationUnderFive || 0) * fraction;
@@ -998,7 +1003,7 @@ const VaccineEngine = (function() {
   // ===== Coverage Gap =====
 
   function getCoverageGap(region = 'Africa (total)', ageGroup = '6-60') {
-    const projectionYear = DEMOGRAPHIC_BASE_YEAR;
+    const projectionYear = getDemographicYear();
     const avgDosesPerChild = getAvgDosesPerChild();
     const completionRate = getCompletionRate();
 
@@ -1074,7 +1079,7 @@ const VaccineEngine = (function() {
     const {
       ageGroup = '6-60',
       vaccine = 'R21',
-      projectionYear = DEMOGRAPHIC_BASE_YEAR,
+      projectionYear = getDemographicYear(),
     } = options;
 
     const pricePerDose = config.pricing[vaccine] || config.pricing['R21'];
@@ -1269,7 +1274,7 @@ const VaccineEngine = (function() {
   }
 
   // Get all countries with their metrics for display
-  function getAllCountryMetrics(ageGroup = '6-60', vaccine = 'R21', projectionYear = DEMOGRAPHIC_BASE_YEAR) {
+  function getAllCountryMetrics(ageGroup = '6-60', vaccine = 'R21', projectionYear = getDemographicYear()) {
     const results = [];
     const avgDosesPerChild = getAvgDosesPerChild();
     const completionRate = getCompletionRate();
@@ -1437,7 +1442,7 @@ const VaccineEngine = (function() {
     getEligiblePopulation,
     getDemographicData,
     getProjectionYears,
-    getDemographicBaseYear: () => DEMOGRAPHIC_BASE_YEAR,
+    getDemographicYear,
     getDefaultAnnualGrowthRate: () => DEFAULT_ANNUAL_GROWTH_RATE,
 
     // For debugging
