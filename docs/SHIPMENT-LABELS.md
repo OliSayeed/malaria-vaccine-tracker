@@ -45,8 +45,9 @@ planned month. The table, the filter, doses delivered, coverage and impact all u
 | Scheduled (purchased) | Ordered; planned date still to come |
 | Scheduled (forecast) | Not yet ordered; planned date still to come |
 
-The table doesn't show which kind of "Delivered" a shipment is. The CSV export does:
-its "Label in our data" column gives the stored `status`.
+The date shows which kind of "Delivered" a shipment is: confirmed arrivals have an
+exact day ("14 Jan 2026"), and planned ones only a month ("Oct 2025"). The CSV export
+does the same, and its "Label in our data" column gives the stored `status`.
 
 ## Where the 229 shipments stand
 

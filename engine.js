@@ -269,13 +269,16 @@ const VaccineEngine = (function() {
     return shipment.status ? `Scheduled (${shipment.status.toLowerCase()})` : 'Scheduled';
   }
 
-  // Date to show. Some shipments are planned for a year with no month; they are
-  // stored as 31 December, so they stay scheduled until a report dates them.
+  // Date to show, no more exact than UNICEF's report: the day for confirmed arrivals,
+  // the month for planned shipments (stored as the 1st), or the year alone (stored as
+  // 31 December, so they stay scheduled until a report dates them).
   function getShipmentDateLabel(shipment) {
     const d = new Date(shipment.date);
-    return shipment.yearOnly
-      ? String(d.getUTCFullYear())
-      : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    if (shipment.yearOnly) return String(d.getUTCFullYear());
+    // UTC, or the 1st becomes the previous month west of Greenwich
+    const format = { month: 'short', year: 'numeric', timeZone: 'UTC' };
+    if (shipment.status === 'Delivered') format.day = 'numeric';
+    return d.toLocaleDateString('en-GB', format);
   }
 
   async function loadData() {

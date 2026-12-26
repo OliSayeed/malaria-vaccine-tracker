@@ -2025,7 +2025,7 @@ function exportShipmentsData(extension = 'csv') {
       efficacyPct = (VaccineEngine.getEfficacy(s.vaccine, yearsSinceThirdDose) * 100).toFixed(0);
     }
     rows.push([
-      s.yearOnly ? s.date.slice(0, 4) : date.toISOString().slice(0, 10),
+      s.date.slice(0, s.yearOnly ? 4 : s.status === 'Delivered' ? 10 : 7),
       s.country,
       s.vaccine,
       s.doses,
