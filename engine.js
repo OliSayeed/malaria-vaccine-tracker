@@ -984,21 +984,22 @@ const VaccineEngine = (function() {
 
   // ===== Shipment Info =====
 
+  // Shipments in the latest delivered month and the next scheduled one, using the
+  // same rule as the Shipments table (isDelivered).
   function getShipmentsSummary(region = 'Africa (total)') {
-    const now = new Date();
-    const nowKey = monthKeyOf(now);
-
     const filteredShipments = (region === 'Africa (total)')
       ? shipments
       : shipments.filter(s => s.country === region);
 
     // Group by month
-    const buckets = {};
+    const delivered = {};
+    const scheduled = {};
     for (const s of filteredShipments) {
       const d = parseDate(s.date);
       if (!d) continue;
       // Year-only shipments get their own bucket, after that year's December
       const k = monthKeyOf(d) + (s.yearOnly ? 0.5 : 0);
+      const buckets = isDelivered(s) ? delivered : scheduled;
       if (!buckets[k]) buckets[k] = [];
       buckets[k].push({
         country: s.country,
@@ -1010,13 +1011,12 @@ const VaccineEngine = (function() {
       });
     }
 
-    const keys = Object.keys(buckets).map(Number).sort((a, b) => a - b);
-    const past = keys.filter(k => k < nowKey);
-    const future = keys.filter(k => k >= nowKey);
+    const past = Object.keys(delivered).map(Number);
+    const future = Object.keys(scheduled).map(Number);
 
     return {
-      lastDelivery: past.length ? buckets[past[past.length - 1]] : null,
-      nextDelivery: future.length ? buckets[future[0]] : null,
+      lastDelivery: past.length ? delivered[Math.max(...past)] : null,
+      nextDelivery: future.length ? scheduled[Math.min(...future)] : null,
       totalShipments: filteredShipments.length
     };
   }
