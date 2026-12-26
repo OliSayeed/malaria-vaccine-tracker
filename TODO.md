@@ -177,10 +177,6 @@ Running the collection:
 
 ## Shipments tracker
 
-- [ ] **Shipments planned for "2027" with no month: decide before 1 January 2027.**
-  20 lines (9.1M doses) are stored as 1 January 2027, so they'll all turn
-  "Delivered" that day and coverage will jump from 12.3% to 13.4%. Suggested: count
-  them from 31 December instead. See `docs/SHIPMENT-LABELS.md`.
 - [ ] **17 shipments from Oct–Dec 2025 (7.3M doses) were never confirmed.** They count
   as delivered. Look for UNICEF's 2025 plan report as of end December 2025, or
   check against country returns.

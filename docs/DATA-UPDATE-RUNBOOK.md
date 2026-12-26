@@ -160,6 +160,8 @@ Supply Division / Gavi** shipment reporting.
   field drives the "data current as of …" text in both the About panel and the
   footer — `app.js` renders it into the `.js-asof` spans, so you no longer edit
   the HTML strings by hand.
+- A shipment planned for a year with no month is dated 31 December of that year,
+  with `"yearOnly": true`. The site shows just the year.
 - `status` may be `Delivered`, `Purchased`, or `Forecast`; the engine also
   treats any past-dated shipment as delivered (see `isDelivered()` in
   `engine.js`). The site shows "Delivered" or "Scheduled (forecast)" and

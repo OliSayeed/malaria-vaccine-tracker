@@ -27,7 +27,8 @@ def parse(path, label):
         elif re.fullmatch(r"\d{4}-\d\d", when):
             rec.update(date=when + "-01", status="Purchased" if po == "On PO" else "Forecast")
         elif re.fullmatch(r"\d{4}", when):
-            rec.update(date=when + "-01-01", status="Purchased" if po == "On PO" else "Forecast")
+            # No month given: count it from the end of the year (docs/SHIPMENT-LABELS.md)
+            rec.update(date=when + "-12-31", yearOnly=True, status="Purchased" if po == "On PO" else "Forecast")
         else:
             bad.append(line.strip()); continue
         out.append(rec)

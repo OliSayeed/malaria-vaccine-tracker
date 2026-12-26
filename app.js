@@ -864,7 +864,7 @@ async function loadTicker(region){
     const formatDelivery = (head, arr) => {
       if (!arr) return '';
       const total = arr.reduce((s, o) => s + o.doses, 0);
-      const month = fmtMY(arr[0].date);
+      const month = arr[0].yearOnly ? arr[0].date.getFullYear() : fmtMY(arr[0].date);
       const uniq = [...new Set(arr.map(o => o.country))];
       if (uniq.length === 1) {
         const add = (region === 'Africa (total)') ? (' to ' + arr[0].country) : '';
@@ -2025,7 +2025,7 @@ function exportShipmentsData(extension = 'csv') {
       efficacyPct = (VaccineEngine.getEfficacy(s.vaccine, yearsSinceThirdDose) * 100).toFixed(0);
     }
     rows.push([
-      date.toISOString().slice(0, 10),
+      s.yearOnly ? s.date.slice(0, 4) : date.toISOString().slice(0, 10),
       s.country,
       s.vaccine,
       s.doses,
@@ -2266,7 +2266,7 @@ function updateShipments(region) {
   const shipCompletionRate = VaccineEngine.getCompletionRate();
   const rows = shipments.map(s => {
     const date = new Date(s.date);
-    const dateStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    const dateStr = VaccineEngine.getShipmentDateLabel(s);
     const children = Math.round((s.doses / avgDosesPerChild) * shipCompletionRate);
     const effectivelyDelivered = VaccineEngine.isDelivered(s);
     const statusClass = effectivelyDelivered ? 'status-delivered' : 'status-scheduled';
@@ -2415,7 +2415,7 @@ function updateCountryDetail(country) {
 
   dom.cdShipmentsBody.innerHTML = countryShipments.length ? countryShipments.map(s => {
     const date = new Date(s.date);
-    const dateStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    const dateStr = VaccineEngine.getShipmentDateLabel(s);
     const children = Math.round((s.doses / avgDosesPerChild) * completionRate);
     const delivered = VaccineEngine.isDelivered(s);
     const statusClass = delivered ? 'status-delivered' : 'status-scheduled';

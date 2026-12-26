@@ -103,6 +103,9 @@ for i, s in enumerate(shipments):
         fail(f"{where}: unexpected vaccine '{s.get('vaccine')}'")
     if parse_date(s.get("date")) is None:
         fail(f"{where}: unparseable date '{s.get('date')}'")
+    if "yearOnly" in s and not (s["yearOnly"] is True and s.get("status") != "Delivered"
+                                and str(s.get("date")).endswith("-12-31")):
+        fail(f"{where}: 'yearOnly' is only for planned shipments, dated 31 December")
     doses = s.get("doses")
     if not isinstance(doses, (int, float)) or doses <= 0:
         fail(f"{where}: non-positive/invalid doses '{doses}'")

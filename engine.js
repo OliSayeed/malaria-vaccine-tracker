@@ -269,6 +269,15 @@ const VaccineEngine = (function() {
     return shipment.status ? `Scheduled (${shipment.status.toLowerCase()})` : 'Scheduled';
   }
 
+  // Date to show. Some shipments are planned for a year with no month; they are
+  // stored as 31 December, so they stay scheduled until a report dates them.
+  function getShipmentDateLabel(shipment) {
+    const d = new Date(shipment.date);
+    return shipment.yearOnly
+      ? String(d.getUTCFullYear())
+      : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
   async function loadData() {
     if (dataLoaded) return;
 
@@ -979,14 +988,16 @@ const VaccineEngine = (function() {
     for (const s of filteredShipments) {
       const d = parseDate(s.date);
       if (!d) continue;
-      const k = d.getFullYear() * 12 + d.getMonth();
+      // Year-only shipments get their own bucket, after that year's December
+      const k = d.getFullYear() * 12 + d.getMonth() + (s.yearOnly ? 0.5 : 0);
       if (!buckets[k]) buckets[k] = [];
       buckets[k].push({
         country: s.country,
         vaccine: s.vaccine,
         date: d,
         doses: s.doses,
-        status: s.status
+        status: s.status,
+        yearOnly: s.yearOnly
       });
     }
 
@@ -1436,6 +1447,7 @@ const VaccineEngine = (function() {
     getAvgDosesPerChild,
     isDelivered,
     getShipmentStatus,
+    getShipmentDateLabel,
 
     // Derived calculations (formulas from the spreadsheet)
     getCasesPerMillion,

@@ -11,8 +11,8 @@ below are as of that date and the August 2026 report.
   a report has confirmed that it arrived.
 - So a quarter of the doses the site counts as delivered (21.7 of 87.3 million)
   are planned shipments with no confirmed arrival.
-- **On 1 January 2027 another 9.1 million doses will turn "Delivered"**, though
-  UNICEF gives no month for them. See "Open decision".
+- Another 9.1 million doses are planned for "2027" with no month. They stay scheduled
+  until the end of 2027, or until a report gives a month.
 
 ## From UNICEF's report to our label
 
@@ -25,7 +25,7 @@ has been placed) and either an actual delivery date or a planned month.
 | On PO | Actual delivery date | `Delivered` | That day |
 | On PO | Planned month | `Purchased` | 1st of the month |
 | Forecast | Planned month | `Forecast` | 1st of the month |
-| Either | A year only, e.g. "2027" | `Purchased` or `Forecast` | **1 January of that year** |
+| Either | A year only, e.g. "2027" | `Purchased` or `Forecast` | 31 December of that year, marked `yearOnly` |
 
 "Delivered" means arrived in the country, not given to children. All 229 records
 match this rule.
@@ -108,24 +108,12 @@ purchase orders that had been re-cut were matched by hand.
 
 So the site runs somewhat ahead of real arrivals until a new report corrects it.
 
-## Open decision: shipments with only a year
+## Shipments with only a year
 
-20 lines (9,123,398 doses, all `Forecast`) are planned for "2027" with no month. We
-store them as 1 January 2027. The planned-month rule doesn't settle this, because
-there is no planned month. If nothing changes, on 1 January 2027:
+20 lines (9,123,398 doses, all `Forecast`) are planned for "2027" with no month, so
+the planned-month rule doesn't settle when to count them. **Decided 26 December 2026:**
+they are stored as 31 December 2027 with `"yearOnly": true`, and the site shows the date
+as "2027". They stay scheduled until a newer report gives a month.
 
-- doses delivered jump from 87.3 to 96.5 million (including 112,000 for Zambia that
-  really are planned for January);
-- coverage goes from 12.3% to 13.4%;
-- the table shows these shipments as "Delivered" and dated 1 January 2027.
-
-Lives saved barely move at first, but would then build up from a date that is probably
-too early.
-
-Options:
-
-1. **Count them from the end of the year (recommended).** Store them as 31 December
-   2027 and show the date as "2027". They stay scheduled until a report gives a month.
-2. **Count them from mid-year.** Better if they arrive evenly through the year, but the
-   site would still call them delivered on an arbitrary day.
-3. **Leave them at 1 January.**
+They were stored as 1 January 2027 before. On that day the site would have called all
+9.1 million doses delivered, and coverage would have risen from 12.3% to 13.4%.
