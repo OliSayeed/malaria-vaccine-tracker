@@ -200,7 +200,8 @@ let lastNeedsComparisonData = [];
 
 // ===== Utils
 const fmtNum = n => (n ?? 0).toLocaleString('en-US');
-const fmtMY  = d => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+// For shipment dates, which are stored in UTC
+const fmtMY  = d => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const plural = n => (n===1?'':'s');
 const fmtDur = s => {
   s = Math.ceil(s);
@@ -238,9 +239,10 @@ const debounce = (fn, ms) => {
   return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };
 };
 
+// For chart months, which are the 1st in local time
 const formatMonth = d => {
   const dt = d instanceof Date ? d : new Date(d);
-  return isValidDate(dt) ? dt.toISOString().slice(0, 7) : '';
+  return isValidDate(dt) ? `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}` : '';
 };
 
 function csvEscape(value) {
@@ -864,7 +866,7 @@ async function loadTicker(region){
     const formatDelivery = (head, arr) => {
       if (!arr) return '';
       const total = arr.reduce((s, o) => s + o.doses, 0);
-      const month = arr[0].yearOnly ? arr[0].date.getFullYear() : fmtMY(arr[0].date);
+      const month = arr[0].yearOnly ? arr[0].date.getUTCFullYear() : fmtMY(arr[0].date);
       const uniq = [...new Set(arr.map(o => o.country))];
       if (uniq.length === 1) {
         const add = (region === 'Africa (total)') ? (' to ' + arr[0].country) : '';

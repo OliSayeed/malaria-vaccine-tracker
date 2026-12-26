@@ -177,10 +177,6 @@ Running the collection:
 
 ## Shipments tracker
 
-- [ ] **Months are one early for visitors in the Americas.** Shipments stored as the
-  1st are read as UTC but grouped by local month, so in New York the "Next delivery"
-  line says Feb 2027 for a March shipment (the table is right). It also affects
-  the charts there. Fix: use UTC months throughout `engine.js` and `app.js`.
 - [ ] **17 shipments from Oct–Dec 2025 (7.3M doses) were never confirmed.** They count
   as delivered. Look for UNICEF's 2025 plan report as of end December 2025, or
   check against country returns.

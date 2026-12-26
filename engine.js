@@ -183,7 +183,7 @@ const VaccineEngine = (function() {
 
   // Year whose population and births the site uses: the current one.
   function getDemographicYear() {
-    return clampProjectionYear(new Date().getFullYear());
+    return clampProjectionYear(new Date().getUTCFullYear());
   }
 
   function getDemographicData(country, year = getDemographicYear()) {
@@ -388,6 +388,12 @@ const VaccineEngine = (function() {
     return isNaN(d.getTime()) ? null : d;
   }
 
+  // Months are counted in UTC, like the stored dates. In local time, a shipment
+  // dated the 1st would fall in the previous month west of Greenwich.
+  function monthKeyOf(date) {
+    return date.getUTCFullYear() * 12 + date.getUTCMonth();
+  }
+
   function yearsBetween(date1, date2) {
     return (date2 - date1) / (SECS_YEAR * 1000);
   }
@@ -500,7 +506,7 @@ const VaccineEngine = (function() {
     if (!d || d > now) return { casesAverted: 0, livesSaved: 0, childrenFullyVaccinated: 0 };
 
     // Check cache - key by shipment identity and month (not exact date)
-    const monthKey = now.getFullYear() * 12 + now.getMonth();
+    const monthKey = monthKeyOf(now);
     const cacheKey = `${shipment.country}|${shipment.date}|${shipment.doses}|${monthKey}`;
     if (impactCache.has(cacheKey)) {
       return impactCache.get(cacheKey);
@@ -784,7 +790,7 @@ const VaccineEngine = (function() {
       const d = parseDate(s.date);
       if (!d) continue;
 
-      const startKey = d.getFullYear() * 12 + d.getMonth();
+      const startKey = monthKeyOf(d);
       const perMonth = s.doses / currentRolloutMonths;
 
       // Spread doses over rollout period
@@ -808,7 +814,7 @@ const VaccineEngine = (function() {
 
     const by = buildMonthlyCohorts(region, vaccineFilter);
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
     const keys = [...by.keys()].sort((a, b) => a - b);
 
     const n = rangeMonths === 'all' || !rangeMonths
@@ -850,12 +856,12 @@ const VaccineEngine = (function() {
       const d = parseDate(s.date);
       if (!d) continue;
 
-      const key = d.getFullYear() * 12 + d.getMonth();
+      const key = monthKeyOf(d);
       by.set(key, (by.get(key) || 0) + s.doses);
     }
 
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
     const keys = [...by.keys()].sort((a, b) => a - b);
 
     const n = rangeMonths === 'all' || !rangeMonths
@@ -887,7 +893,7 @@ const VaccineEngine = (function() {
 
     const by = buildMonthlyCohorts(region, 'both');
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
     const keys = [...by.keys()].sort((a, b) => a - b);
 
     const n = rangeMonths === 'all' || !rangeMonths
@@ -928,14 +934,14 @@ const VaccineEngine = (function() {
       : shipments.filter(s => s.country === region);
 
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
 
     // Find first shipment
     let firstKey = null;
     for (const s of filteredShipments) {
       const d = parseDate(s.date);
       if (!d) continue;
-      const k = d.getFullYear() * 12 + d.getMonth();
+      const k = monthKeyOf(d);
       if (firstKey === null || k < firstKey) firstKey = k;
     }
 
@@ -949,7 +955,7 @@ const VaccineEngine = (function() {
     for (const s of filteredShipments) {
       const d = parseDate(s.date);
       if (!d) continue;
-      parsedShipments.push({ shipment: s, dateKey: d.getFullYear() * 12 + d.getMonth() });
+      parsedShipments.push({ shipment: s, dateKey: monthKeyOf(d) });
     }
 
     // Build time series using the full impact model at each month
@@ -957,7 +963,7 @@ const VaccineEngine = (function() {
     const cum = [];
 
     for (let k = start; k <= nowKey; k++) {
-      const pointDate = new Date(Math.floor(k / 12), k % 12, 28);
+      const pointDate = new Date(Date.UTC(Math.floor(k / 12), k % 12, 28));
       months.push(new Date(Math.floor(k / 12), k % 12, 1));
 
       // Sum actual model impact from all shipments delivered by this point
@@ -980,7 +986,7 @@ const VaccineEngine = (function() {
 
   function getShipmentsSummary(region = 'Africa (total)') {
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
 
     const filteredShipments = (region === 'Africa (total)')
       ? shipments
@@ -992,7 +998,7 @@ const VaccineEngine = (function() {
       const d = parseDate(s.date);
       if (!d) continue;
       // Year-only shipments get their own bucket, after that year's December
-      const k = d.getFullYear() * 12 + d.getMonth() + (s.yearOnly ? 0.5 : 0);
+      const k = monthKeyOf(d) + (s.yearOnly ? 0.5 : 0);
       if (!buckets[k]) buckets[k] = [];
       buckets[k].push({
         country: s.country,
