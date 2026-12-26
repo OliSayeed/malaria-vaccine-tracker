@@ -437,7 +437,7 @@ function applyStateFromHash() {
     if (el.tagName === 'SELECT' && !Array.from(el.options).some(o => o.value === value)) return;
     el.value = value;
   };
-  // Links made before December 2026 used UNICEF's labels for the status filter.
+  // Links made before December 2026 used the stored labels for the status filter.
   if (['Forecast', 'Purchased'].includes(params.get('shipmentStatus'))) params.set('shipmentStatus', 'Scheduled');
 
   setValue(dom.view, 'view');
@@ -2009,7 +2009,7 @@ function exportCountriesData(extension = 'csv') {
 function exportShipmentsData(extension = 'csv') {
   if (!lastShipmentsData.length) return;
   const rows = [
-    ['Date', 'Country', 'Vaccine', 'Doses', 'Children (est.)', 'Financing', 'Status', 'UNICEF label', 'Current efficacy %']
+    ['Date', 'Country', 'Vaccine', 'Doses', 'Children (est.)', 'Financing', 'Status', 'Label in our data', 'Current efficacy %']
   ];
   const now = new Date();
   const csvAvgDoses = VaccineEngine.getAvgDosesPerChild();

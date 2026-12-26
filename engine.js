@@ -262,7 +262,8 @@ const VaccineEngine = (function() {
   }
 
   // Status shown on the site. A planned shipment counts as arriving in its planned
-  // month, so UNICEF's own label (Forecast, Purchased) only matters until then.
+  // month, so our Forecast and Purchased labels only matter until then. See
+  // docs/SHIPMENT-LABELS.md.
   function getShipmentStatus(shipment) {
     if (isDelivered(shipment)) return 'Delivered';
     return shipment.status ? `Scheduled (${shipment.status.toLowerCase()})` : 'Scheduled';

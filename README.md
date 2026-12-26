@@ -56,7 +56,8 @@ No dependencies, no `npm install`, no compilation. Edit a file, refresh the page
   and a population-growth fallback. These epidemiological
   fields drive every burden, impact, and cost output.
 - **`shipments.json`** — one record per vaccine shipment (`country`, `vaccine`,
-  `financing`, `date`, `doses`, `status`). The roll-out timeline the model
+  `financing`, `date`, `doses`, `status`; labels explained in
+  `docs/SHIPMENT-LABELS.md`). The roll-out timeline the model
   integrates over.
 - **`config.json`** — model parameters: efficacy curves, dose-completion
   scenarios, roll-out months, dose timing, pricing, doses per child,

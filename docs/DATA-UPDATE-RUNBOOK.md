@@ -163,7 +163,9 @@ Supply Division / Gavi** shipment reporting.
 - `status` may be `Delivered`, `Purchased`, or `Forecast`; the engine also
   treats any past-dated shipment as delivered (see `isDelivered()` in
   `engine.js`). The site shows "Delivered" or "Scheduled (forecast)" and
-  "Scheduled (purchased)"; UNICEF's own label is kept in the CSV export.
+  "Scheduled (purchased)"; the CSV export also gives the stored label. What
+  the labels mean, and how they come from UNICEF's reports:
+  `docs/SHIPMENT-LABELS.md`.
 
 ---
 
