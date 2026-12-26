@@ -12,83 +12,23 @@
   "scenarios": {
     "Optimistic": {
       "Africa (total)": {
-        "casesAverted": 1699332,
-        "livesSaved": 3662
+        "casesAverted": 3794351,
+        "livesSaved": 16966
       },
       "Nigeria": {
-        "casesAverted": 120700,
-        "livesSaved": 312
+        "casesAverted": 271596,
+        "livesSaved": 1941
       },
       "DRC": {
-        "casesAverted": 319982,
-        "livesSaved": 1025
+        "casesAverted": 762197,
+        "livesSaved": 5332
       },
       "Mozambique": {
-        "casesAverted": 137325,
-        "livesSaved": 205
+        "casesAverted": 242866,
+        "livesSaved": 768
       }
     },
     "Average": {
-      "Africa (total)": {
-        "casesAverted": 1256426,
-        "livesSaved": 2708
-      },
-      "Nigeria": {
-        "casesAverted": 89568,
-        "livesSaved": 231
-      },
-      "DRC": {
-        "casesAverted": 230354,
-        "livesSaved": 738
-      },
-      "Mozambique": {
-        "casesAverted": 98088,
-        "livesSaved": 146
-      }
-    },
-    "Pessimistic": {
-      "Africa (total)": {
-        "casesAverted": 1236087,
-        "livesSaved": 2664
-      },
-      "Nigeria": {
-        "casesAverted": 88119,
-        "livesSaved": 227
-      },
-      "DRC": {
-        "casesAverted": 237004,
-        "livesSaved": 759
-      },
-      "Mozambique": {
-        "casesAverted": 101685,
-        "livesSaved": 152
-      }
-    }
-  },
-  "riskMethods": {
-    "all-ages": {
-      "Africa (total)": {
-        "casesAverted": 1256426,
-        "livesSaved": 2708
-      },
-      "Nigeria": {
-        "casesAverted": 89568,
-        "livesSaved": 231
-      },
-      "DRC": {
-        "casesAverted": 230354,
-        "livesSaved": 738
-      },
-      "Mozambique": {
-        "casesAverted": 98088,
-        "livesSaved": 146
-      },
-      "Ghana": {
-        "casesAverted": 85244,
-        "livesSaved": 136
-      }
-    },
-    "under-5": {
       "Africa (total)": {
         "casesAverted": 2808711,
         "livesSaved": 12543
@@ -104,10 +44,24 @@
       "Mozambique": {
         "casesAverted": 173473,
         "livesSaved": 549
+      }
+    },
+    "Pessimistic": {
+      "Africa (total)": {
+        "casesAverted": 2757700,
+        "livesSaved": 12348
       },
-      "Ghana": {
-        "casesAverted": 225546,
-        "livesSaved": 140
+      "Nigeria": {
+        "casesAverted": 198282,
+        "livesSaved": 1417
+      },
+      "DRC": {
+        "casesAverted": 564544,
+        "livesSaved": 3949
+      },
+      "Mozambique": {
+        "casesAverted": 179835,
+        "livesSaved": 569
       }
     }
   }

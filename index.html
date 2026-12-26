@@ -9,7 +9,6 @@
 </head>
 <body>
   <div id="dataStatus" class="status-banner hidden" role="status" aria-live="polite"></div>
-  <div id="riskNote" class="risk-note hidden" role="status"><span id="riskNoteText"></span> <button id="riskNoteReset" type="button">Reset</button></div>
 
   <!-- Info tab (right edge, always visible) -->
   <button id="infoBtn" class="info-btn" aria-label="About the model">
@@ -69,9 +68,9 @@
           <li><strong>Doses per child:</strong> Four (three primary doses + one booster twelve months after the third dose)</li>
           <li><strong>Roll-out model:</strong> Linear ramp-up over six or twelve months</li>
           <li><strong>Dose timing:</strong> Dose 2 at one month, dose 3 at two months, dose 4 at fourteen months after dose 1</li>
-          <li><strong>Malaria risk:</strong> There are two options. <em>All-ages average</em> gives vaccinated children the average risk of malaria for everyone living in areas at risk in their country. <em>Under-5s</em> uses young children's own risk, which is usually higher, until they turn five, and the risk for people aged five and over after that.</li>
-          <li><strong>Deaths in under-5s:</strong> Young children are much more likely than older people to die from malaria in most countries. For the <em>Under-5s</em> option, their risk of dying in each country comes from WHO estimates of malaria deaths by age (<a href="https://github.com/OliSayeed/malaria-vaccine-tracker/blob/main/reports/age-specific-risk.md" target="_blank" rel="noopener noreferrer">details</a>).</li>
-          <li><strong>Cases in under-5s:</strong> For the <em>Under-5s</em> option, their share of malaria cases is based on cases reported to WHO in each part of Africa: 33% in West Africa, 43% in Central Africa, 30% in East and Southern Africa, and 11% in six low-transmission countries (Botswana, Comoros, Eritrea, Eswatini, Namibia and South Africa). WHO groups Sudan, Somalia and Djibouti with countries outside sub-Saharan Africa, so the model uses the figure for African countries with similar malaria levels: 30% for Sudan, and 11% for Somalia and Djibouti.</li>
+          <li><strong>Malaria risk:</strong> Vaccinated children are given the risk of malaria for under-5s in their country until they turn five, and the risk for people aged five and over after that. In most countries, young children are much more likely than older people to die from malaria.</li>
+          <li><strong>Deaths in under-5s:</strong> Their risk of dying in each country comes from WHO estimates of malaria deaths by age (<a href="https://github.com/OliSayeed/malaria-vaccine-tracker/blob/main/reports/age-specific-risk.md" target="_blank" rel="noopener noreferrer">details</a>).</li>
+          <li><strong>Cases in under-5s:</strong> Their share of malaria cases is based on cases reported to WHO in each part of Africa: 33% in West Africa, 43% in Central Africa, 30% in East and Southern Africa, and 11% in six low-transmission countries (Botswana, Comoros, Eritrea, Eswatini, Namibia and South Africa). WHO groups Sudan, Somalia and Djibouti with countries outside sub-Saharan Africa, so the model uses the figure for African countries with similar malaria levels: 30% for Sudan, and 11% for Somalia and Djibouti.</li>
           <li><strong>Age at vaccination:</strong> Children are assumed to get their first dose at 12 months old and their third at 14 months. WHO recommends starting vaccination from five months, so this allows for delays and for older children catching up. It determines how long children are protected before they turn five.</li>
           <li><strong>Efficacy curve:</strong> Flat at initial level until year 1, then linear decay through data points, then exponential extrapolation</li>
           <li><strong>Three-dose efficacy:</strong> Same as four-dose until year 1, then shifted back by one year</li>
@@ -136,7 +135,7 @@
       <div class="about-section">
         <h3>Vaccination needs</h3>
         <ul class="assumptions-list">
-          <li>The Needs view estimates the current coverage gap based on doses delivered to date and 2023 baseline demographics.</li>
+          <li>The Needs view estimates the current coverage gap based on doses delivered to date and the UN's population and birth projections for the current year.</li>
           <li>The coverage gap is calculated as the number of eligible children in the selected age window minus children fully vaccinated from delivered doses.</li>
         </ul>
       </div>
@@ -162,7 +161,7 @@
         <ul class="sources-list">
           <li><strong>Shipment data:</strong> <a href="https://www.unicef.org/supply/documents/gavi-shipment-reports" target="_blank" rel="noopener noreferrer">UNICEF Supply Division shipment reports</a></li>
           <li><strong>Population at risk and malaria burden:</strong> <a href="https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2026" target="_blank" rel="noopener noreferrer">WHO World Malaria Report (2026), Annex 3-G</a></li>
-          <li><strong>Under-5 population and births:</strong> <a href="https://population.un.org/wpp/" target="_blank" rel="noopener noreferrer">UN World Population Prospects (2024)</a> via <a href="https://ourworldindata.org/population-growth" target="_blank" rel="noopener noreferrer">Our World in Data</a></li>
+          <li><strong>Under-5 population and births:</strong> <a href="https://population.un.org/wpp/" target="_blank" rel="noopener noreferrer">UN World Population Prospects (2024)</a> via <a href="https://ourworldindata.org/population-growth" target="_blank" rel="noopener noreferrer">Our World in Data</a> (estimates to 2023, medium projections after that)</li>
           <li><strong>Gavi eligibility:</strong> <a href="https://www.gavi.org/partner-countries/programmatic-policies/eligibility-policy" target="_blank" rel="noopener noreferrer">Gavi eligibility list (2026)</a></li>
           <li><strong>US malaria spending:</strong> <a href="https://foreignassistance.gov/data" target="_blank" rel="noopener noreferrer">ForeignAssistance.gov</a> (September 2026 release). Direct US spending on malaria in each country in fiscal year 2025 (October 2024 to September 2025), mostly through the President's Malaria Initiative. It leaves out US contributions to the Global Fund, regional and worldwide programs, and USAID's payments into its own internal fund. US aid was heavily disrupted that year.</li>
           <li><strong>Efficacy data:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/?term=RTS%2CS+Clinical+Trials+Partnership+2015" target="_blank" rel="noopener noreferrer">RTS,S Clinical Trials Partnership (2015)</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Datoo+2024+R21+malaria+vaccine" target="_blank" rel="noopener noreferrer">Datoo et al. (2024)</a></li>
@@ -363,19 +362,6 @@
             </svg>
           </button>
         </div>
-        <div>
-          <label class="lbl" for="riskMethod">Malaria risk</label>
-          <select id="riskMethod">
-            <option value="all-ages" selected>All-ages average</option>
-            <option value="under-5">Under-5s</option>
-          </select>
-          <button class="info-tooltip-btn" data-tooltip="malaria-risk" aria-label="More info">
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
-              <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M10 9v5M10 6v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </button>
-        </div>
       </div>
 
       <div class="metric">
@@ -476,14 +462,14 @@
       </div>
 
       <p class="methodology-note">
-        <strong>Methodology:</strong> Uses completion rates, dose reallocation, and 2023 baseline demographics.
+        <strong>Methodology:</strong> Uses completion rates, dose reallocation, and UN population projections for the current year.
         <button class="info-tooltip-btn" data-tooltip="needs-methodology" aria-label="Needs methodology details">
           <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
             <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
             <path d="M10 9v5M10 6v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </button>
-        <br><span id="projectionMeta">Based on current delivered doses and 2023 baseline demographics.</span>
+        <br><span id="projectionMeta">Based on doses delivered to date and UN population projections for the current year.</span>
       </p>
 
       <div class="needs-grid">
@@ -683,8 +669,7 @@
           <select id="shipmentStatus">
             <option value="all" selected>All shipments</option>
             <option value="Delivered">Delivered only</option>
-            <option value="Forecast">Forecast only</option>
-            <option value="Purchased">Purchased only</option>
+            <option value="Scheduled">Scheduled only</option>
           </select>
         </div>
         <div>
@@ -698,6 +683,7 @@
         <span class="sort-hint">Click column headers to sort</span>
       </div>
       <div class="shipments-summary" id="shipmentsSummary"></div>
+      <p class="methodology-note">Shipments count as delivered once their planned date has passed, even if UNICEF's reports haven't yet confirmed that they arrived. In the CSV export, the “Label in our data” column is “Delivered” only for confirmed arrivals. Confirmed arrivals show the exact day; planned shipments show only the month, or only the year if no month is given (those count from the end of the year).</p>
       <div class="table-actions">
         <button id="exportShipmentsCsv" class="download-btn">Export CSV</button>
       </div>
@@ -825,12 +811,6 @@
         One year: more conservative assumption.</p>
         <p>Third doses occur two months after first doses, so protection starts building between month 2 and month 8 (for six-month roll-out) or month 2 and month 14 (for twelve-month roll-out).</p>
       </div>
-      <div data-tooltip-id="malaria-risk">
-        <strong>Malaria risk</strong>
-        <p>How likely vaccinated children would be to get malaria, or die from it, without the vaccine.</p>
-        <p><strong>All-ages average:</strong> the average risk for everyone living in areas at risk in each country.<br>
-        <strong>Under-5s:</strong> young children's own risk in each country, until they turn five. In most countries young children are much more likely than older people to die from malaria.</p>
-      </div>
       <div data-tooltip-id="coverage-pct">
         <strong>Coverage percentage</strong>
         <p>Percentage of eligible children in the selected age window who have completed the full four-dose vaccination course.</p>
@@ -874,7 +854,7 @@
         <strong>Needs methodology</strong>
         <p>Coverage gap = eligible children in the selected age window who have not yet been fully vaccinated.</p>
         <p><strong>Dose reallocation:</strong> Unused doses from children who do not complete the full course are reassigned to other children over time.</p>
-        <p>Coverage is based on current delivered doses and 2023 baseline demographics.</p>
+        <p>Coverage is based on doses delivered to date and UN population projections for the current year.</p>
       </div>
 
       <div data-tooltip-id="map-metric">
@@ -1029,7 +1009,7 @@
     </div>
   </footer>
 
-  <script src="engine.js?v=20261223b"></script>
-  <script src="app.js?v=20261223b" defer></script>
+  <script src="engine.js?v=20261226b"></script>
+  <script src="app.js?v=20261226b" defer></script>
 </body>
 </html>

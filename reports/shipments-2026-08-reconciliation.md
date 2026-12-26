@@ -18,7 +18,8 @@ Mapping conventions are the same as in the May refresh:
 - On PO with an arrival date → `Delivered`, on that date.
 - On PO with only a planned month → `Purchased`, first of that month.
 - Forecast → `Forecast`.
-- A bare year ("2027") → 1 January of that year.
+- A bare year ("2027") → 1 January of that year. (Changed on 26 December 2026 to
+  31 December; see `docs/SHIPMENT-LABELS.md`.)
 
 For 18 of the 25 countries in the report, total 2026+ doses are **identical**
 to the May data. The changes are re-dating (planned → delivered, or delays) and

@@ -53,10 +53,6 @@ const dom = {
   // tracker controls
   trackerCompletion: document.getElementById('trackerCompletion'),
   rolloutPeriod: document.getElementById('rolloutPeriod'),
-  riskMethod: document.getElementById('riskMethod'),
-  riskNote: document.getElementById('riskNote'),
-  riskNoteText: document.getElementById('riskNoteText'),
-  riskNoteReset: document.getElementById('riskNoteReset'),
 
   // tracker metric DOM
   cTot: document.getElementById('caseTotal'),
@@ -204,7 +200,8 @@ let lastNeedsComparisonData = [];
 
 // ===== Utils
 const fmtNum = n => (n ?? 0).toLocaleString('en-US');
-const fmtMY  = d => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+// For shipment dates, which are stored in UTC
+const fmtMY  = d => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const plural = n => (n===1?'':'s');
 const fmtDur = s => {
   s = Math.ceil(s);
@@ -242,9 +239,10 @@ const debounce = (fn, ms) => {
   return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };
 };
 
+// For chart months, which are the 1st in local time
 const formatMonth = d => {
   const dt = d instanceof Date ? d : new Date(d);
-  return isValidDate(dt) ? dt.toISOString().slice(0, 7) : '';
+  return isValidDate(dt) ? `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}` : '';
 };
 
 function csvEscape(value) {
@@ -396,10 +394,6 @@ function updateHashFromState() {
   if (dom.trackerCompletion) params.set('trackerCompletion', dom.trackerCompletion.value);
   if (dom.rolloutPeriod) params.set('rollout', dom.rolloutPeriod.value);
   if (dom.chartRollout) params.set('chartRollout', dom.chartRollout.value);
-  // Only when changed, so ordinary links follow the default if that changes
-  if (VaccineEngine.getRiskMethod() !== VaccineEngine.getDefaultRiskMethod()) {
-    params.set('risk', VaccineEngine.getRiskMethod());
-  }
   if (trendSelectedCountries.length) params.set('trend', trendSelectedCountries.join(','));
   if (rankingSelectedCountries.length) params.set('ranking', rankingSelectedCountries.join(','));
   if (needsSelectedCountries.length) params.set('needsCompare', needsSelectedCountries.join(','));
@@ -432,32 +426,21 @@ async function copyCurrentShareLink() {
   }
 }
 
-// Set whose malaria risk is used, and show a note on every view when it isn't the default
-function applyRiskMethod(method) {
-  const valid = method === 'all-ages' || method === 'under-5';
-  VaccineEngine.setRiskMethod(valid ? method : null);
-  seriesCache.clear();
-  const current = VaccineEngine.getRiskMethod();
-  if (dom.riskMethod) dom.riskMethod.value = current;
-  if (dom.riskNote) {
-    dom.riskNote.classList.toggle('hidden', current === VaccineEngine.getDefaultRiskMethod());
-    dom.riskNoteText.textContent = current === 'under-5'
-      ? "Malaria risk is set to under-5s: figures use young children's own risk of malaria."
-      : "Malaria risk is set to the all-ages average: figures use the average risk for everyone in areas at risk.";
-  }
-}
-
 function applyStateFromHash() {
   const hash = window.location.hash.replace(/^#/, '');
   if (!hash) return;
   const params = new URLSearchParams(hash);
   isApplyingHash = true;
-  applyRiskMethod(params.get('risk'));
 
   const setValue = (el, key) => {
     const value = params.get(key);
-    if (el && value != null) el.value = value;
+    if (!el || value == null) return;
+    // Old links can carry options that no longer exist; keep the default then.
+    if (el.tagName === 'SELECT' && !Array.from(el.options).some(o => o.value === value)) return;
+    el.value = value;
   };
+  // Links made before December 2026 used the stored labels for the status filter.
+  if (['Forecast', 'Purchased'].includes(params.get('shipmentStatus'))) params.set('shipmentStatus', 'Scheduled');
 
   setValue(dom.view, 'view');
   setValue(dom.sel, 'country');
@@ -840,14 +823,12 @@ async function populateCountries(){
   if (list.includes(prev)) dom.sel.value = prev;
 
   if (dom.projectionYear) {
-    const years = (VaccineEngine.getProjectionYears && VaccineEngine.getProjectionYears()) || [];
-    const fallbackYears = years.length ? years : [2023];
+    const years = VaccineEngine.getProjectionYears();
     const prevYear = dom.projectionYear.value;
-    dom.projectionYear.innerHTML = fallbackYears
+    dom.projectionYear.innerHTML = years
       .map(y => `<option value="${y}">${y}</option>`)
       .join('');
-    if (fallbackYears.map(String).includes(prevYear)) dom.projectionYear.value = prevYear;
-    else dom.projectionYear.value = '2023';
+    if (years.map(String).includes(prevYear)) dom.projectionYear.value = prevYear;
   }
 }
 
@@ -885,7 +866,7 @@ async function loadTicker(region){
     const formatDelivery = (head, arr) => {
       if (!arr) return '';
       const total = arr.reduce((s, o) => s + o.doses, 0);
-      const month = fmtMY(arr[0].date);
+      const month = arr[0].yearOnly ? arr[0].date.getUTCFullYear() : fmtMY(arr[0].date);
       const uniq = [...new Set(arr.map(o => o.country))];
       if (uniq.length === 1) {
         const add = (region === 'Africa (total)') ? (' to ' + arr[0].country) : '';
@@ -1347,7 +1328,7 @@ async function fetchCompareData(metric, gaviFilter = 'all'){
       value = countryData?.populationAtRisk || 0;
     } else if (metric === 'pop_under_5') {
       matched = true;
-      value = countryData?.populationUnderFive || 0;
+      value = countryData ? VaccineEngine.getDemographicData(countryData).populationUnderFive : 0;
     }
 
     // Debug: log if metric didn't match any condition
@@ -1859,7 +1840,7 @@ function getAdjustedNeeds(region, ageGroup, vaccine, scenario, projectionYear) {
 
 function updateProjectionMeta(adjusted) {
   if (!dom.projectionMeta || !adjusted?.needs) return;
-  dom.projectionMeta.textContent = 'Based on current delivered doses and 2023 baseline demographics.';
+  dom.projectionMeta.textContent = `Based on doses delivered to date and UN population projections for ${adjusted.needs.projectionYear}.`;
 }
 
 function updateNeeds(region) {
@@ -1869,7 +1850,7 @@ function updateNeeds(region) {
   const ageGroup = dom.ageGroup?.value || '5-36';
   const vaccine = dom.needsVaccine?.value || 'R21';
   const scenario = dom.completionScenario?.value || 'Average';
-  const projectionYear = parseInt(dom.projectionYear?.value || '2023', 10);
+  const projectionYear = parseInt(dom.projectionYear?.value, 10) || VaccineEngine.getDemographicYear();
   const adjusted = getAdjustedNeeds(region, ageGroup, vaccine, scenario, projectionYear);
   updateProjectionMeta(adjusted);
 
@@ -1909,7 +1890,7 @@ function updateNeedsChart() {
   const topN = dom.needsChartTop?.value || '10';
   const ageGroup = dom.ageGroup?.value || '5-36';
   const vaccine = dom.needsVaccine?.value || 'R21';
-  const projectionYear = parseInt(dom.projectionYear?.value || '2023', 10);
+  const projectionYear = parseInt(dom.projectionYear?.value, 10) || VaccineEngine.getDemographicYear();
   // Get all country metrics
   const countries = VaccineEngine.getAllCountryMetrics(ageGroup, vaccine, projectionYear);
 
@@ -1968,7 +1949,7 @@ function updateNeedsComparison() {
   const ageGroup = dom.ageGroup?.value || '5-36';
   const vaccine = dom.needsVaccine?.value || 'R21';
   const scenario = dom.completionScenario?.value || 'Average';
-  const projectionYear = parseInt(dom.projectionYear?.value || '2023', 10);
+  const projectionYear = parseInt(dom.projectionYear?.value, 10) || VaccineEngine.getDemographicYear();
 
   if (!needsSelectedCountries.length) {
     dom.needsCompareBody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#666">No countries selected</td></tr>';
@@ -2030,7 +2011,7 @@ function exportCountriesData(extension = 'csv') {
 function exportShipmentsData(extension = 'csv') {
   if (!lastShipmentsData.length) return;
   const rows = [
-    ['Date', 'Country', 'Vaccine', 'Doses', 'Children (est.)', 'Financing', 'Status', 'Effective status', 'Current efficacy %']
+    ['Date', 'Country', 'Vaccine', 'Doses', 'Children (est.)', 'Financing', 'Status', 'Label in our data', 'Current efficacy %']
   ];
   const now = new Date();
   const csvAvgDoses = VaccineEngine.getAvgDosesPerChild();
@@ -2046,14 +2027,14 @@ function exportShipmentsData(extension = 'csv') {
       efficacyPct = (VaccineEngine.getEfficacy(s.vaccine, yearsSinceThirdDose) * 100).toFixed(0);
     }
     rows.push([
-      date.toISOString().slice(0, 10),
+      s.date.slice(0, s.yearOnly ? 4 : s.status === 'Delivered' ? 10 : 7),
       s.country,
       s.vaccine,
       s.doses,
       children,
       s.financing || '',
+      VaccineEngine.getShipmentStatus(s),
       s.status || '',
-      effective ? 'Delivered' : s.status || '',
       efficacyPct
     ]);
   });
@@ -2090,7 +2071,7 @@ function updateCountries() {
   const vaccine = dom.countriesVaccine?.value || 'R21';
 
   // Get country metrics with selected age group
-  let countries = VaccineEngine.getAllCountryMetrics(ageGroup, vaccine, 2023);
+  let countries = VaccineEngine.getAllCountryMetrics(ageGroup, vaccine);
 
   // Filter by Gavi group
   if (gaviFilter !== 'all') {
@@ -2246,7 +2227,7 @@ function updateShipments(region) {
 
   // Filter by status
   if (statusFilter !== 'all') {
-    shipments = shipments.filter(s => s.status === statusFilter);
+    shipments = shipments.filter(s => VaccineEngine.isDelivered(s) === (statusFilter === 'Delivered'));
   }
 
   // Filter by vaccine
@@ -2287,11 +2268,11 @@ function updateShipments(region) {
   const shipCompletionRate = VaccineEngine.getCompletionRate();
   const rows = shipments.map(s => {
     const date = new Date(s.date);
-    const dateStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    const dateStr = VaccineEngine.getShipmentDateLabel(s);
     const children = Math.round((s.doses / avgDosesPerChild) * shipCompletionRate);
     const effectivelyDelivered = VaccineEngine.isDelivered(s);
     const statusClass = effectivelyDelivered ? 'status-delivered' : 'status-scheduled';
-    const displayStatus = effectivelyDelivered ? 'Delivered' : s.status;
+    const displayStatus = VaccineEngine.getShipmentStatus(s);
 
     // Calculate current efficacy if effectively delivered
     let efficacyHtml = '<span class="efficacy-badge efficacy-na">N/A</span>';
@@ -2436,11 +2417,11 @@ function updateCountryDetail(country) {
 
   dom.cdShipmentsBody.innerHTML = countryShipments.length ? countryShipments.map(s => {
     const date = new Date(s.date);
-    const dateStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    const dateStr = VaccineEngine.getShipmentDateLabel(s);
     const children = Math.round((s.doses / avgDosesPerChild) * completionRate);
     const delivered = VaccineEngine.isDelivered(s);
     const statusClass = delivered ? 'status-delivered' : 'status-scheduled';
-    const displayStatus = delivered ? 'Delivered' : s.status;
+    const displayStatus = VaccineEngine.getShipmentStatus(s);
 
     let efficacyHtml = '<span class="efficacy-badge efficacy-na">N/A</span>';
     if (delivered) {
@@ -2880,15 +2861,6 @@ function wire(){
     });
   }
 
-  // Malaria risk toggle: affects every view
-  const changeRiskMethod = async (method) => {
-    applyRiskMethod(method);
-    await renderCurrentView();
-    scheduleHashUpdate();
-  };
-  if (dom.riskMethod) dom.riskMethod.addEventListener('change', () => changeRiskMethod(dom.riskMethod.value));
-  if (dom.riskNoteReset) dom.riskNoteReset.addEventListener('click', () => changeRiskMethod(null));
-
   // Needs view controls
   if (dom.ageGroup) {
     dom.ageGroup.addEventListener('change', ()=>{
@@ -3262,7 +3234,6 @@ function renderDataCurrency(){
     renderDataCurrency();
     await populateCountries();
     wire();
-    applyRiskMethod(null);
     applyStateFromHash();
     syncSelectionButtons();
     updateControlsVisibility();

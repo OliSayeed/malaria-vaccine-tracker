@@ -3,7 +3,7 @@
 
 Writes `under5ShareOfDeaths`, `under5ShareOfCases` and `under5ShareOfPopulation` to
 data/countries.json, and the working to sources/under5-risk-shares.csv. The engine
-uses them when the "Malaria risk" setting is on under-5s. Reasoning:
+uses them for the malaria risk of vaccinated children. Reasoning:
 reports/age-specific-risk.md.
 
     python3 scripts/build-under5-risk.py population.csv [--write]
@@ -99,8 +99,8 @@ def derive(method, d, p, d0, p0):
 
 
 def main():
-    births = (ROOT / "scripts" / "fetch-owid-births.py").read_text(encoding="utf-8")
-    iso = dict(re.findall(r'"([^"]+)": "([A-Z]{3})"', births))
+    codes = (ROOT / "scripts" / "fetch-owid-demographics.py").read_text(encoding="utf-8")
+    iso = dict(re.findall(r'"([^"]+)": "([A-Z]{3})"', codes))
     with open(sys.argv[1], encoding="utf-8") as f:
         pop = {r[-3]: float(r[-1]) for r in csv.reader(f) if r[-2] == "2023" and r[-3]}
 
@@ -145,7 +145,6 @@ def main():
     if sorted(group) != sorted(rows):
         sys.exit("CASE_GROUPS doesn't match the countries in countries.json")
 
-    text = path.read_text(encoding="utf-8")
     out = []
     for c in countries:
         n = c["name"]
@@ -163,18 +162,13 @@ def main():
         g, cshare = group[n]
         pshare = c["populationUnderFive"] / pop[k]
         out.append([n, k, year, d if year else "", round(u5) if year else "", basis, f"{share:.4f}", g, cshare, f"{pshare:.4f}"])
-        block = re.compile(r'(\{\s*"name": %s,[^{}]*?)((?:,\s*"under5ShareOf\w+": [\d.]+)*)(\s*\})'
-                           % re.escape(json.dumps(n, ensure_ascii=False)))
-        text, hits = block.subn(
-            lambda m: f'{m[1]},\n    "under5ShareOfDeaths": {share:.4f},\n    "under5ShareOfCases": {cshare},'
-                      f'\n    "under5ShareOfPopulation": {pshare:.4f}{m[3]}', text)
-        if hits != 1:
-            sys.exit(f"{n}: found {hits} times in countries.json")
-    json.loads(text)
+        yearly = c.pop("demographics")  # keep this long table last
+        c.update(under5ShareOfDeaths=round(share, 4), under5ShareOfCases=cshare,
+                 under5ShareOfPopulation=round(pshare, 4), demographics=yearly)
     for r in out:
         print(*r, sep=" | ")
     if "--write" in sys.argv:
-        path.write_text(text, encoding="utf-8")
+        path.write_text(json.dumps(countries, indent=2, ensure_ascii=False), encoding="utf-8")
         with (ROOT / "sources" / "under5-risk-shares.csv").open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["country", "code", "year", "all_age_malaria_deaths", "under5_malaria_deaths", "basis",

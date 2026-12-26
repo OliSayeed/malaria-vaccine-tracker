@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * How the under-5 risk setting's results compare with other assumptions. Behind
- * reports/age-specific-risk.md. It rescales the engine's all-ages results, country
- * by country, using the shares in data/countries.json (scripts/build-under5-risk.py).
+ * How the model's results compare with other assumptions about children's malaria
+ * risk. Behind reports/age-specific-risk.md. It works out results at the average risk
+ * for all ages (the method before under-5 risk), then rescales them country by country, using the shares in data/countries.json (scripts/build-under5-risk.py).
  *
  *   node scripts/age-risk-estimate.js [YYYY-MM-DD]
  */
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
-const { ROOT } = require("./lib/load-engine");
+const { ROOT, atAllAgesRisk } = require("./lib/load-engine");
 
 // WMR 2026 section 2.4: 75% of African Region deaths are under 5.
 const REGION_SHARE = 0.75;
@@ -49,8 +49,8 @@ const noLate3Dose = (src) => src.replace(
   "if (doses === 3 && yearsElapsed > 1.5) return 0; const curve = config.efficacy[vaccine];");
 
 function impactByCountry(E, scenario) {
-  E.setRiskMethod("all-ages");
   E.setCompletionScenario(scenario);
+  const restore = atAllAgesRisk(E);
   const by = {};
   for (const s of E.shipments) {
     const r = E.calculateShipmentImpact(s, now);
@@ -59,6 +59,7 @@ function impactByCountry(E, scenario) {
     b.cases += r.casesAverted;
     b.full += r.childrenFullyVaccinated;
   }
+  restore();
   return by;
 }
 

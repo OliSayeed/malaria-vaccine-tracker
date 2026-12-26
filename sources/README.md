@@ -53,7 +53,8 @@ The shipment reports behind `data/shipments.json`, checked line by line in
 
 Demographics (under-5 population and births) come from UN World Population
 Prospects via Our World in Data and aren't stored here:
-`scripts/fetch-owid-births.py` and `scripts/fetch-wpp-under5.py` fetch them
+`scripts/fetch-owid-demographics.py` fetches them, and
+`scripts/fetch-wpp-under5.py` cross-checks the under-5 figures
 (runbook §B).
 
 When refreshing data, commit the source file you worked from alongside the JSON

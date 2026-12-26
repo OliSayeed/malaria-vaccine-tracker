@@ -30,4 +30,20 @@ async function loadEngine() {
   }
 }
 
-module.exports = { loadEngine, ROOT };
+/**
+ * Give vaccinated children the average malaria risk for all ages, by setting under-5s'
+ * share of cases and deaths to their share of the population. For tests and comparisons;
+ * the site always uses under-5s' own risk. Returns a function that undoes it.
+ */
+function atAllAgesRisk(E) {
+  const saved = Object.values(E.countries).map(c => [c, c.under5ShareOfCases, c.under5ShareOfDeaths]);
+  const clearCaches = () => E.setCompletionScenario(E.getCompletionScenario());
+  for (const [c] of saved) c.under5ShareOfCases = c.under5ShareOfDeaths = c.under5ShareOfPopulation;
+  clearCaches();
+  return () => {
+    for (const [c, cases, deaths] of saved) { c.under5ShareOfCases = cases; c.under5ShareOfDeaths = deaths; }
+    clearCaches();
+  };
+}
+
+module.exports = { loadEngine, atAllAgesRisk, ROOT };

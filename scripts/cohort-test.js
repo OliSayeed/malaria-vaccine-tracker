@@ -8,7 +8,7 @@
  * Hand-checkable cases first, then a fixed synthetic series whose result is
  * locked in (GOLDEN): if that changes, the cohort model's behaviour changed.
  */
-const { loadEngine } = require("./lib/load-engine");
+const { loadEngine, atAllAgesRisk } = require("./lib/load-engine");
 
 const YEAR_MS = 365.25 * 24 * 3600 * 1000;
 let failures = 0;
@@ -37,7 +37,7 @@ function series(start, n, set = {}, figuresTo = null) {
 
 (async () => {
   const E = await loadEngine();
-  E.setRiskMethod("all-ages");  // the checks below use all-ages rates; under-5s' are tested at the end
+  const restore = atAllAgesRisk(E);  // simpler rates for the checks below; under-5s' are tested at the end
   const c = E.countries["Ghana"];
   const casesRate = c.malariaCasesPerYear / c.populationAtRisk;
   const deathsRate = c.malariaDeathsPerYear / c.populationAtRisk;
@@ -108,7 +108,7 @@ function series(start, n, set = {}, figuresTo = null) {
   const age5 = new Date(start + (60 - ageAtDose3) / 12 * YEAR_MS);
   const base1 = E.calculateCohortImpact("Ghana", s1, oneYear), baseAt5 = E.calculateCohortImpact("Ghana", s7, age5);
   const base7 = E.calculateCohortImpact("Ghana", s7, long);
-  E.setRiskMethod("under-5");
+  restore();
   const u1 = E.calculateCohortImpact("Ghana", s1, oneYear), u7 = E.calculateCohortImpact("Ghana", s7, long);
   const young = c.under5ShareOfDeaths / c.under5ShareOfPopulation;
   const older = (1 - c.under5ShareOfDeaths) / (1 - c.under5ShareOfPopulation);
@@ -121,7 +121,6 @@ function series(start, n, set = {}, figuresTo = null) {
   const r = E.getChildRates(c), w = c.under5ShareOfPopulation;
   check("under-5 and over-5 rates average back to the all-ages rate",
     close(r.under5.deaths * w + r.over5.deaths * (1 - w), deathsRate) && close(r.under5.cases * w + r.over5.cases * (1 - w), casesRate));
-  E.setRiskMethod(null);
 
   console.log(failures ? `\n${failures} test(s) failed.` : "\nAll cohort tests passed.");
   process.exit(failures ? 1 : 0);

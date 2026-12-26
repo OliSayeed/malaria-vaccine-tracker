@@ -21,10 +21,6 @@ const VaccineEngine = (function() {
   let currentRolloutMonths = 6;  // Can be set to 6 or 12
   let currentEligibilityMode = 'all';  // 'all' = all children in malaria areas; 'gavi' = Gavi target (85% of moderate/high transmission)
 
-  // Whose malaria risk vaccinated children carry: 'all-ages' = the average for everyone
-  // at risk; 'under-5' = under-5s' own. null = the default in config.json.
-  let currentRiskMethod = null;
-
   // Cache for getTotals results (cleared when settings change)
   const totalsCache = new Map();
 
@@ -88,24 +84,6 @@ const VaccineEngine = (function() {
   function setEligibilityMode(mode) {
     if (mode === 'all' || mode === 'gavi') {
       currentEligibilityMode = mode;
-      totalsCache.clear();
-      impactCache.clear();
-      seriesCache.clear();
-    }
-  }
-
-  function getDefaultRiskMethod() {
-    return config.childRisk?.default === 'under-5' ? 'under-5' : 'all-ages';
-  }
-
-  function getRiskMethod() {
-    return currentRiskMethod || getDefaultRiskMethod();
-  }
-
-  // Set the risk method: 'all-ages', 'under-5', or null for the default
-  function setRiskMethod(method) {
-    if (method === null || method === 'all-ages' || method === 'under-5') {
-      currentRiskMethod = method;
       totalsCache.clear();
       impactCache.clear();
       seriesCache.clear();
@@ -198,17 +176,13 @@ const VaccineEngine = (function() {
   }
 
   // Malaria cases and deaths per vaccinated child per year, before and after they turn 5.
-  // With the 'all-ages' method both are the country's average for everyone at risk.
-  // With 'under-5', the average is split using under-5s' share of cases or deaths and
+  // The country's average rate is split using under-5s' share of cases or deaths and
   // their share of the population (reports/age-specific-risk.md).
   function getChildRates(country) {
     const cases = getCasesPerMillion(country) / 1e6;
     const deaths = getDeathsPerMillion(country) / 1e6;
     const pop = country.under5ShareOfPopulation;
     const caseShare = country.under5ShareOfCases, deathShare = country.under5ShareOfDeaths;
-    if (getRiskMethod() === 'all-ages' || !(pop > 0 && pop < 1)) {
-      return { under5: { cases, deaths }, over5: { cases, deaths } };
-    }
     return {
       under5: { cases: cases * caseShare / pop, deaths: deaths * deathShare / pop },
       over5: { cases: cases * (1 - caseShare) / (1 - pop), deaths: deaths * (1 - deathShare) / (1 - pop) }
@@ -226,7 +200,12 @@ const VaccineEngine = (function() {
     return Math.max(DEMOGRAPHIC_BASE_YEAR, Math.min(DEMOGRAPHIC_MAX_YEAR, y));
   }
 
-  function getDemographicData(country, year = DEMOGRAPHIC_BASE_YEAR) {
+  // Year whose population and births the site uses: the current one.
+  function getDemographicYear() {
+    return clampProjectionYear(new Date().getUTCFullYear());
+  }
+
+  function getDemographicData(country, year = getDemographicYear()) {
     const c = typeof country === 'string' ? countries[country] : country;
     if (!c) {
       return {
@@ -274,10 +253,10 @@ const VaccineEngine = (function() {
   }
 
   function getProjectionYears() {
-    return [DEMOGRAPHIC_BASE_YEAR];
+    return [getDemographicYear()];
   }
 
-  function getEligiblePopulation(country, ageGroup = '6-60', year = DEMOGRAPHIC_BASE_YEAR) {
+  function getEligiblePopulation(country, ageGroup = '6-60', year = getDemographicYear()) {
     const fraction = AGE_GROUP_FRACTIONS[ageGroup] || AGE_GROUP_FRACTIONS['6-60'];
     const demo = getDemographicData(country, year);
     let pop = (demo.populationUnderFive || 0) * fraction;
@@ -299,6 +278,26 @@ const VaccineEngine = (function() {
     const shipmentDate = new Date(shipment.date);
     const now = new Date();
     return shipmentDate <= now;
+  }
+
+  // Status shown on the site. A planned shipment counts as arriving in its planned
+  // month, so our Forecast and Purchased labels only matter until then. See
+  // docs/SHIPMENT-LABELS.md.
+  function getShipmentStatus(shipment) {
+    if (isDelivered(shipment)) return 'Delivered';
+    return shipment.status ? `Scheduled (${shipment.status.toLowerCase()})` : 'Scheduled';
+  }
+
+  // Date to show, no more exact than UNICEF's report: the day for confirmed arrivals,
+  // the month for planned shipments (stored as the 1st), or the year alone (stored as
+  // 31 December, so they stay scheduled until a report dates them).
+  function getShipmentDateLabel(shipment) {
+    const d = new Date(shipment.date);
+    if (shipment.yearOnly) return String(d.getUTCFullYear());
+    // UTC, or the 1st becomes the previous month west of Greenwich
+    const format = { month: 'short', year: 'numeric', timeZone: 'UTC' };
+    if (shipment.status === 'Delivered') format.day = 'numeric';
+    return d.toLocaleDateString('en-GB', format);
   }
 
   async function loadData() {
@@ -406,6 +405,12 @@ const VaccineEngine = (function() {
   function parseDate(dateStr) {
     const d = new Date(dateStr);
     return isNaN(d.getTime()) ? null : d;
+  }
+
+  // Months are counted in UTC, like the stored dates. In local time, a shipment
+  // dated the 1st would fall in the previous month west of Greenwich.
+  function monthKeyOf(date) {
+    return date.getUTCFullYear() * 12 + date.getUTCMonth();
   }
 
   function yearsBetween(date1, date2) {
@@ -534,7 +539,7 @@ const VaccineEngine = (function() {
     if (!d || d > now) return { casesAverted: 0, livesSaved: 0, childrenFullyVaccinated: 0 };
 
     // Check cache - key by shipment identity and month (not exact date)
-    const monthKey = now.getFullYear() * 12 + now.getMonth();
+    const monthKey = monthKeyOf(now);
     const cacheKey = `${shipment.country}|${shipment.date}|${shipment.doses}|${monthKey}`;
     if (impactCache.has(cacheKey)) {
       return impactCache.get(cacheKey);
@@ -816,7 +821,7 @@ const VaccineEngine = (function() {
       const d = parseDate(s.date);
       if (!d) continue;
 
-      const startKey = d.getFullYear() * 12 + d.getMonth();
+      const startKey = monthKeyOf(d);
       const perMonth = s.doses / currentRolloutMonths;
 
       // Spread doses over rollout period
@@ -840,7 +845,7 @@ const VaccineEngine = (function() {
 
     const by = buildMonthlyCohorts(region, vaccineFilter);
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
     const keys = [...by.keys()].sort((a, b) => a - b);
 
     const n = rangeMonths === 'all' || !rangeMonths
@@ -882,12 +887,12 @@ const VaccineEngine = (function() {
       const d = parseDate(s.date);
       if (!d) continue;
 
-      const key = d.getFullYear() * 12 + d.getMonth();
+      const key = monthKeyOf(d);
       by.set(key, (by.get(key) || 0) + s.doses);
     }
 
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
     const keys = [...by.keys()].sort((a, b) => a - b);
 
     const n = rangeMonths === 'all' || !rangeMonths
@@ -919,7 +924,7 @@ const VaccineEngine = (function() {
 
     const by = buildMonthlyCohorts(region, 'both');
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
     const keys = [...by.keys()].sort((a, b) => a - b);
 
     const n = rangeMonths === 'all' || !rangeMonths
@@ -960,14 +965,14 @@ const VaccineEngine = (function() {
       : shipments.filter(s => s.country === region);
 
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
 
     // Find first shipment
     let firstKey = null;
     for (const s of filteredShipments) {
       const d = parseDate(s.date);
       if (!d) continue;
-      const k = d.getFullYear() * 12 + d.getMonth();
+      const k = monthKeyOf(d);
       if (firstKey === null || k < firstKey) firstKey = k;
     }
 
@@ -981,7 +986,7 @@ const VaccineEngine = (function() {
     for (const s of filteredShipments) {
       const d = parseDate(s.date);
       if (!d) continue;
-      parsedShipments.push({ shipment: s, dateKey: d.getFullYear() * 12 + d.getMonth() });
+      parsedShipments.push({ shipment: s, dateKey: monthKeyOf(d) });
     }
 
     // Build time series using the full impact model at each month
@@ -989,7 +994,7 @@ const VaccineEngine = (function() {
     const cum = [];
 
     for (let k = start; k <= nowKey; k++) {
-      const pointDate = new Date(Math.floor(k / 12), k % 12, 28);
+      const pointDate = new Date(Date.UTC(Math.floor(k / 12), k % 12, 28));
       months.push(new Date(Math.floor(k / 12), k % 12, 1));
 
       // Sum actual model impact from all shipments delivered by this point
@@ -1010,37 +1015,39 @@ const VaccineEngine = (function() {
 
   // ===== Shipment Info =====
 
+  // Shipments in the latest delivered month and the next scheduled one, using the
+  // same rule as the Shipments table (isDelivered).
   function getShipmentsSummary(region = 'Africa (total)') {
-    const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
-
     const filteredShipments = (region === 'Africa (total)')
       ? shipments
       : shipments.filter(s => s.country === region);
 
     // Group by month
-    const buckets = {};
+    const delivered = {};
+    const scheduled = {};
     for (const s of filteredShipments) {
       const d = parseDate(s.date);
       if (!d) continue;
-      const k = d.getFullYear() * 12 + d.getMonth();
+      // Year-only shipments get their own bucket, after that year's December
+      const k = monthKeyOf(d) + (s.yearOnly ? 0.5 : 0);
+      const buckets = isDelivered(s) ? delivered : scheduled;
       if (!buckets[k]) buckets[k] = [];
       buckets[k].push({
         country: s.country,
         vaccine: s.vaccine,
         date: d,
         doses: s.doses,
-        status: s.status
+        status: s.status,
+        yearOnly: s.yearOnly
       });
     }
 
-    const keys = Object.keys(buckets).map(Number).sort((a, b) => a - b);
-    const past = keys.filter(k => k < nowKey);
-    const future = keys.filter(k => k >= nowKey);
+    const past = Object.keys(delivered).map(Number);
+    const future = Object.keys(scheduled).map(Number);
 
     return {
-      lastDelivery: past.length ? buckets[past[past.length - 1]] : null,
-      nextDelivery: future.length ? buckets[future[0]] : null,
+      lastDelivery: past.length ? delivered[Math.max(...past)] : null,
+      nextDelivery: future.length ? scheduled[Math.min(...future)] : null,
       totalShipments: filteredShipments.length
     };
   }
@@ -1048,7 +1055,7 @@ const VaccineEngine = (function() {
   // ===== Coverage Gap =====
 
   function getCoverageGap(region = 'Africa (total)', ageGroup = '6-60') {
-    const projectionYear = DEMOGRAPHIC_BASE_YEAR;
+    const projectionYear = getDemographicYear();
     const avgDosesPerChild = getAvgDosesPerChild();
     const completionRate = getCompletionRate();
 
@@ -1124,7 +1131,7 @@ const VaccineEngine = (function() {
     const {
       ageGroup = '6-60',
       vaccine = 'R21',
-      projectionYear = DEMOGRAPHIC_BASE_YEAR,
+      projectionYear = getDemographicYear(),
     } = options;
 
     const pricePerDose = config.pricing[vaccine] || config.pricing['R21'];
@@ -1317,7 +1324,7 @@ const VaccineEngine = (function() {
   }
 
   // Get all countries with their metrics for display
-  function getAllCountryMetrics(ageGroup = '6-60', vaccine = 'R21', projectionYear = DEMOGRAPHIC_BASE_YEAR) {
+  function getAllCountryMetrics(ageGroup = '6-60', vaccine = 'R21', projectionYear = getDemographicYear()) {
     const results = [];
     const avgDosesPerChild = getAvgDosesPerChild();
     const completionRate = getCompletionRate();
@@ -1469,10 +1476,6 @@ const VaccineEngine = (function() {
     setEligibilityMode,
     getEligibilityMode: () => currentEligibilityMode,
 
-    // Whose malaria risk vaccinated children carry ('all-ages' or 'under-5')
-    setRiskMethod,
-    getRiskMethod,
-    getDefaultRiskMethod,
     getChildRates,
 
     // Model internals (for debugging/visualization)
@@ -1483,6 +1486,8 @@ const VaccineEngine = (function() {
     // Reallocation helpers
     getAvgDosesPerChild,
     isDelivered,
+    getShipmentStatus,
+    getShipmentDateLabel,
 
     // Derived calculations (formulas from the spreadsheet)
     getCasesPerMillion,
@@ -1490,7 +1495,7 @@ const VaccineEngine = (function() {
     getEligiblePopulation,
     getDemographicData,
     getProjectionYears,
-    getDemographicBaseYear: () => DEMOGRAPHIC_BASE_YEAR,
+    getDemographicYear,
     getDefaultAnnualGrowthRate: () => DEFAULT_ANNUAL_GROWTH_RATE,
 
     // For debugging

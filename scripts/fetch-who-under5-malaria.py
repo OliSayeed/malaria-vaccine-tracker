@@ -28,9 +28,9 @@ API = "https://ghoapi.azureedge.net/api/MORT_100"
 
 def main():
     year = int(sys.argv[1]) if len(sys.argv) > 1 else 2024
-    # Country codes are kept in the births script.
-    births = (ROOT / "scripts" / "fetch-owid-births.py").read_text(encoding="utf-8")
-    iso = dict(re.findall(r'"([^"]+)": "([A-Z]{3})"', births))
+    # Country codes are kept in the demographics script.
+    codes = (ROOT / "scripts" / "fetch-owid-demographics.py").read_text(encoding="utf-8")
+    iso = dict(re.findall(r'"([^"]+)": "([A-Z]{3})"', codes))
     data = {}
     for y in (year, year - 1):
         query = urllib.parse.urlencode(
