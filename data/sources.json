@@ -14,7 +14,7 @@
     },
     "K1": {
       "header": "Population under five (2023)",
-      "note": "2023 UN data, World Population Prospects (2024), via Our World in Data:\n\nhttps://ourworldindata.org/explorers/population-and-demography?tab=table&facet=none&Metric=Population&Sex=Both+sexes&Age+group=Under+5+years&Projection+Scenario=None"
+      "note": "2023 UN data, World Population Prospects (2024), via Our World in Data:\n\nhttps://ourworldindata.org/explorers/population-and-demography?tab=table&facet=none&Metric=Population&Sex=Both+sexes&Age+group=Under+5+years&Projection+Scenario=None\n\nThe demographics field has yearly figures for 2023-2030 (medium projections after 2023), from https://ourworldindata.org/grapher/population-by-age-group-with-projections. The site uses the current year's."
     },
     "L1": {
       "header": "Eligible population (2023, 6-60 months)",
@@ -54,7 +54,7 @@
     },
     "AS1": {
       "header": "Births per year (2023)",
-      "note": "2023 UN data, World Population Prospects (2024), via Our World in Data:\n\nhttps://ourworldindata.org/grapher/births-and-deaths-projected-to-2100"
+      "note": "2023 UN data, World Population Prospects (2024), via Our World in Data:\n\nhttps://ourworldindata.org/grapher/births-and-deaths-projected-to-2100\n\nThe demographics field has yearly figures for 2023-2030 (medium projections after 2023), from the same chart. The site uses the current year's."
     },
     "AR35": {
       "header": "Cost to save one life, R21",

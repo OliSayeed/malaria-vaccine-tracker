@@ -181,7 +181,12 @@ const VaccineEngine = (function() {
     return Math.max(DEMOGRAPHIC_BASE_YEAR, Math.min(DEMOGRAPHIC_MAX_YEAR, y));
   }
 
-  function getDemographicData(country, year = DEMOGRAPHIC_BASE_YEAR) {
+  // Year whose population and births the site uses: the current one.
+  function getDemographicYear() {
+    return clampProjectionYear(new Date().getFullYear());
+  }
+
+  function getDemographicData(country, year = getDemographicYear()) {
     const c = typeof country === 'string' ? countries[country] : country;
     if (!c) {
       return {
@@ -229,10 +234,10 @@ const VaccineEngine = (function() {
   }
 
   function getProjectionYears() {
-    return [DEMOGRAPHIC_BASE_YEAR];
+    return [getDemographicYear()];
   }
 
-  function getEligiblePopulation(country, ageGroup = '6-60', year = DEMOGRAPHIC_BASE_YEAR) {
+  function getEligiblePopulation(country, ageGroup = '6-60', year = getDemographicYear()) {
     const fraction = AGE_GROUP_FRACTIONS[ageGroup] || AGE_GROUP_FRACTIONS['6-60'];
     const demo = getDemographicData(country, year);
     let pop = (demo.populationUnderFive || 0) * fraction;
@@ -254,6 +259,23 @@ const VaccineEngine = (function() {
     const shipmentDate = new Date(shipment.date);
     const now = new Date();
     return shipmentDate <= now;
+  }
+
+  // Status shown on the site. A planned shipment counts as arriving in its planned
+  // month, so our Forecast and Purchased labels only matter until then. See
+  // docs/SHIPMENT-LABELS.md.
+  function getShipmentStatus(shipment) {
+    if (isDelivered(shipment)) return 'Delivered';
+    return shipment.status ? `Scheduled (${shipment.status.toLowerCase()})` : 'Scheduled';
+  }
+
+  // Date to show. Some shipments are planned for a year with no month; they are
+  // stored as 31 December, so they stay scheduled until a report dates them.
+  function getShipmentDateLabel(shipment) {
+    const d = new Date(shipment.date);
+    return shipment.yearOnly
+      ? String(d.getUTCFullYear())
+      : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
   async function loadData() {
@@ -966,14 +988,16 @@ const VaccineEngine = (function() {
     for (const s of filteredShipments) {
       const d = parseDate(s.date);
       if (!d) continue;
-      const k = d.getFullYear() * 12 + d.getMonth();
+      // Year-only shipments get their own bucket, after that year's December
+      const k = d.getFullYear() * 12 + d.getMonth() + (s.yearOnly ? 0.5 : 0);
       if (!buckets[k]) buckets[k] = [];
       buckets[k].push({
         country: s.country,
         vaccine: s.vaccine,
         date: d,
         doses: s.doses,
-        status: s.status
+        status: s.status,
+        yearOnly: s.yearOnly
       });
     }
 
@@ -991,7 +1015,7 @@ const VaccineEngine = (function() {
   // ===== Coverage Gap =====
 
   function getCoverageGap(region = 'Africa (total)', ageGroup = '6-60') {
-    const projectionYear = DEMOGRAPHIC_BASE_YEAR;
+    const projectionYear = getDemographicYear();
     const avgDosesPerChild = getAvgDosesPerChild();
     const completionRate = getCompletionRate();
 
@@ -1067,7 +1091,7 @@ const VaccineEngine = (function() {
     const {
       ageGroup = '6-60',
       vaccine = 'R21',
-      projectionYear = DEMOGRAPHIC_BASE_YEAR,
+      projectionYear = getDemographicYear(),
     } = options;
 
     const pricePerDose = config.pricing[vaccine] || config.pricing['R21'];
@@ -1262,7 +1286,7 @@ const VaccineEngine = (function() {
   }
 
   // Get all countries with their metrics for display
-  function getAllCountryMetrics(ageGroup = '6-60', vaccine = 'R21', projectionYear = DEMOGRAPHIC_BASE_YEAR) {
+  function getAllCountryMetrics(ageGroup = '6-60', vaccine = 'R21', projectionYear = getDemographicYear()) {
     const results = [];
     const avgDosesPerChild = getAvgDosesPerChild();
     const completionRate = getCompletionRate();
@@ -1422,6 +1446,8 @@ const VaccineEngine = (function() {
     // Reallocation helpers
     getAvgDosesPerChild,
     isDelivered,
+    getShipmentStatus,
+    getShipmentDateLabel,
 
     // Derived calculations (formulas from the spreadsheet)
     getCasesPerMillion,
@@ -1429,7 +1455,7 @@ const VaccineEngine = (function() {
     getEligiblePopulation,
     getDemographicData,
     getProjectionYears,
-    getDemographicBaseYear: () => DEMOGRAPHIC_BASE_YEAR,
+    getDemographicYear,
     getDefaultAnnualGrowthRate: () => DEFAULT_ANNUAL_GROWTH_RATE,
 
     // For debugging

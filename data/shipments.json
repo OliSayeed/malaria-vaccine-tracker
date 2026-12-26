@@ -963,17 +963,19 @@
     "country": "Benin",
     "vaccine": "RTS,S",
     "financing": "Co-financing",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 10900,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Benin",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 155200,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Burkina Faso",
@@ -1043,9 +1045,10 @@
     "country": "Burundi",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 521850,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Cameroon",
@@ -1067,17 +1070,19 @@
     "country": "Cameroon",
     "vaccine": "RTS,S",
     "financing": "Co-financing",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 12200,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Cameroon",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 113300,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Central African Republic",
@@ -1243,9 +1248,10 @@
     "country": "DRC",
     "vaccine": "R21",
     "financing": "Gavi",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 2904500,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Ethiopia",
@@ -1315,9 +1321,10 @@
     "country": "Ghana",
     "vaccine": "R21",
     "financing": "Co-financing",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 500000,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Guinea",
@@ -1339,17 +1346,19 @@
     "country": "Guinea",
     "vaccine": "RTS,S",
     "financing": "Co-financing",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 16500,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Guinea",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 902300,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Guinea-Bissau",
@@ -1363,25 +1372,28 @@
     "country": "Guinea-Bissau",
     "vaccine": "RTS,S",
     "financing": "Co-financing",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 3000,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Guinea-Bissau",
     "vaccine": "RTS,S",
     "financing": "Co-financing",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 3000,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Guinea-Bissau",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 111400,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Kenya",
@@ -1403,9 +1415,10 @@
     "country": "Kenya",
     "vaccine": "R21",
     "financing": "Co-financing",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 520700,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Liberia",
@@ -1443,17 +1456,19 @@
     "country": "Malawi",
     "vaccine": "RTS,S",
     "financing": "Co-financing",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 14000,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Malawi",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 403750,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Mali",
@@ -1579,17 +1594,19 @@
     "country": "Niger",
     "vaccine": "RTS,S",
     "financing": "Co-financing",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 15000,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Niger",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 531150,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Nigeria",
@@ -1627,9 +1644,10 @@
     "country": "Sierra Leone",
     "vaccine": "RTS,S",
     "financing": "Gavi",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 568800,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "South Sudan",
@@ -1675,9 +1693,10 @@
     "country": "Sudan",
     "vaccine": "R21",
     "financing": "Gavi",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 1002500,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Togo",
@@ -1787,9 +1806,10 @@
     "country": "Uganda",
     "vaccine": "R21",
     "financing": "Gavi",
-    "date": "2027-01-01",
+    "date": "2027-12-31",
     "doses": 813348,
-    "status": "Forecast"
+    "status": "Forecast",
+    "yearOnly": true
   },
   {
     "country": "Zambia",

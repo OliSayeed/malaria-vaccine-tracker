@@ -93,23 +93,18 @@ This is the artefact that makes next year's refresh fast.
 
 ## B. Demographics refresh (under-5 population & births)
 
-`populationUnderFive` and `birthsPerYear` come from **UN World Population
-Prospects** (via Our World in Data), *not* from the WMR:
+Under-5 population and births come from **UN World Population Prospects** (via
+Our World in Data), *not* from the WMR. In `data/countries.json`:
 
-- `populationUnderFive`: OWID's population table, age group "Under 5 years"
-  (WPP estimates, 1 July).
-- `birthsPerYear`: OWID's births series (WPP estimates), fetched with
-  `python3 scripts/fetch-owid-births.py YEAR --apply`. Until December 2026 this
-  field was approximated as `populationUnderFive / 5`, which understated births
-  by a median of about 8% (child deaths and growing cohorts mean five years of
-  births exceed the under-5 population). Keep both fields on the same year.
+- `populationUnderFive` (1 July) and `birthsPerYear`: 2023, WPP 2024's last
+  *estimate* year. The allocator still uses these.
+- `demographics`: both figures for each year from 2023 to 2030, using WPP's
+  medium-variant *projections* after 2023. Coverage and vaccination needs use
+  the current year's row (`getDemographicYear()` in `engine.js`), so they move
+  on each January without an edit. After 2030 the last row would be used.
 
-These should be refreshed from the WPP revision that **matches the WMR burden
-year**, so demographics and burden line up.
-
-**Status:** burden is on 2025 (WMR 2026) but demographics are on 2023, so the
-tool is mixed-vintage. As of December 2026 OWID still carries WPP 2024, whose
-estimates stop at 2023 (its next update is due July 2027).
+`python3 scripts/fetch-owid-demographics.py` fetches everything; add `--apply`
+to write it. Impact figures (cases averted, lives saved) don't use any of this.
 
 **Togo uses the UN's January 2026 revision.** On 19 January 2026 the UN
 Population Division issued an interim update to WPP 2024 for Togo alone,
@@ -123,29 +118,20 @@ under-5 figure on 20 December 2026; before that it held the original release's
 release, so it now exceeds the revised total population. Impact uses cases
 and deaths per person at risk, both from the WMR, so it isn't affected.
 
-**Source note / gotcha:** OWID (the cited source) only carries WPP through 2023,
-because **2023 is WPP 2024's last *estimate* year — 2024 is a projection.** The
-matching 2024 under-five figure is the WPP 2024 *medium-variant projection*. Use
-`scripts/fetch-wpp-under5.py` (pulls the single-age tables from the
-`PPgp/wpp2024` GitHub data package, sums ages 0–4 and converts to 1 July); `python3 scripts/fetch-wpp-under5.py
-2024 --json out.json` writes the per-country figures. Re-cite the source as "WPP
-2024 (medium variant), 2024" rather than OWID.
+**Cross-check.** `scripts/fetch-wpp-under5.py YEAR` gets under-5 population from
+the UN's own data package. On 26 December 2026 it matched OWID for 2023 and 2026
+in every country but Togo, which it skips.
 
-When you apply it, the full edit set is:
+When OWID moves to the next WPP revision (listed for July 2027):
 
-1. `data/countries.json` — for all 45 countries, update **`populationUnderFive`**
-   and **`birthsPerYear`** to the new year's figures (`fetch-owid-births.py`
-   for births; for a projection year, take births from WPP's medium variant).
-2. `engine.js` — bump **`DEMOGRAPHIC_BASE_YEAR`** (currently `2023`) and
-   re-check `DEMOGRAPHIC_MAX_YEAR` and the projection maths around it.
-3. `index.html` — update the **"2023 baseline demographics"** wording in all
-   four places (the Needs note, the Methodology line, `#projectionMeta`, and the
-   coverage note) and the "UN World Population Prospects (20XX)" citation line.
-4. `data/sources.json` — bump the under-5/births provenance notes to the new
-   year.
-5. Re-run `scripts/validate-data.py` (it flags any country where five years of
-   births fall outside 0.9–1.35× the under-5 population) and regenerate the
-   snapshot.
+1. In `scripts/fetch-owid-demographics.py`, set `BASE_YEAR` to the new last
+   estimate year and extend `LAST_YEAR`; run it with `--apply`.
+2. In `engine.js`, set `DEMOGRAPHIC_BASE_YEAR` to match. Update the years in
+   `scripts/validate-data.py` too.
+3. Update the "UN World Population Prospects" line in `index.html` and the notes
+   in `data/sources.json`.
+4. Run `scripts/validate-data.py`. It also flags any country where five years of
+   births fall outside 0.9–1.35× the under-5 population.
 
 ---
 
@@ -174,9 +160,14 @@ Supply Division / Gavi** shipment reporting.
   field drives the "data current as of …" text in both the About panel and the
   footer — `app.js` renders it into the `.js-asof` spans, so you no longer edit
   the HTML strings by hand.
+- A shipment planned for a year with no month is dated 31 December of that year,
+  with `"yearOnly": true`. The site shows just the year.
 - `status` may be `Delivered`, `Purchased`, or `Forecast`; the engine also
   treats any past-dated shipment as delivered (see `isDelivered()` in
-  `engine.js`).
+  `engine.js`). The site shows "Delivered" or "Scheduled (forecast)" and
+  "Scheduled (purchased)"; the CSV export also gives the stored label. What
+  the labels mean, and how they come from UNICEF's reports:
+  `docs/SHIPMENT-LABELS.md`.
 
 ---
 
