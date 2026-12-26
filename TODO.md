@@ -177,12 +177,10 @@ Running the collection:
 
 ## Shipments tracker
 
-- [ ] **DRC: remove two double-counted lines?** 2,409,300 and 453,400 R21 doses,
-  forecast for Dec 2025, seem to have reappeared in 2026 as smaller deliveries. Removing
-  them makes our 2025 total match WHO's (31.4M). Evidence: `docs/SHIPMENT-LABELS.md`.
-  Average scenario, all Africa: lives saved 4,974 → 4,764, coverage 12.3% → 11.9%. If
-  removed, add both to `REPLACED` in `scripts/shipments/reconcile.py`, update the
-  snapshot, and rebuild the DRC workbook, which is pre-filled with them.
+- [ ] **Decide on a rule for duplicate shipments.** Proposed 26 Dec 2026 in
+  `reports/shipment-duplicates-proposal.md`; to revisit. Two DRC lines (2.9M doses) are
+  probably counted twice until then. Settle this before sending the DRC workbook, which
+  is pre-filled with them.
 - [ ] **UNICEF reports to look for.** None found by search on 26 Dec 2026 from
   Sep–Dec 2025, or newer than August 2026. Check UNICEF's page by hand.
 - [ ] **Year-specific burden (low priority).** Impact uses one year's

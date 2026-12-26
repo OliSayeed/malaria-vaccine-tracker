@@ -82,7 +82,8 @@ Without those two lines our 2025 total is 31.38 million, matching WHO's. Other
 combinations of the 17 would match too, so the total alone doesn't prove it; the
 reappearing orders are what point to these two. If so, we count them twice. The December
 2026 rule for Uganda and Mozambique (later lines replace the original) would remove them.
-That check missed them. **Not yet changed: awaiting a decision** (see `TODO.md`).
+That check missed them. **Not yet changed:** see the proposed rule
+in `reports/shipment-duplicates-proposal.md`.
 
 One figure pulls slightly the other way. UNICEF said on 22 October 2026 that more than 74
 million doses had been delivered. Without the two lines, our total for that date is at most
