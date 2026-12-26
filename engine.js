@@ -256,6 +256,13 @@ const VaccineEngine = (function() {
     return shipmentDate <= now;
   }
 
+  // Status shown on the site. A planned shipment counts as arriving in its planned
+  // month, so UNICEF's own label (Forecast, Purchased) only matters until then.
+  function getShipmentStatus(shipment) {
+    if (isDelivered(shipment)) return 'Delivered';
+    return shipment.status ? `Scheduled (${shipment.status.toLowerCase()})` : 'Scheduled';
+  }
+
   async function loadData() {
     if (dataLoaded) return;
 
@@ -1422,6 +1429,7 @@ const VaccineEngine = (function() {
     // Reallocation helpers
     getAvgDosesPerChild,
     isDelivered,
+    getShipmentStatus,
 
     // Derived calculations (formulas from the spreadsheet)
     getCasesPerMillion,

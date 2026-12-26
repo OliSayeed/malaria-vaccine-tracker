@@ -432,8 +432,13 @@ function applyStateFromHash() {
 
   const setValue = (el, key) => {
     const value = params.get(key);
-    if (el && value != null) el.value = value;
+    if (!el || value == null) return;
+    // Old links can carry options that no longer exist; keep the default then.
+    if (el.tagName === 'SELECT' && !Array.from(el.options).some(o => o.value === value)) return;
+    el.value = value;
   };
+  // Links made before December 2026 used UNICEF's labels for the status filter.
+  if (['Forecast', 'Purchased'].includes(params.get('shipmentStatus'))) params.set('shipmentStatus', 'Scheduled');
 
   setValue(dom.view, 'view');
   setValue(dom.sel, 'country');
@@ -2006,7 +2011,7 @@ function exportCountriesData(extension = 'csv') {
 function exportShipmentsData(extension = 'csv') {
   if (!lastShipmentsData.length) return;
   const rows = [
-    ['Date', 'Country', 'Vaccine', 'Doses', 'Children (est.)', 'Financing', 'Status', 'Effective status', 'Current efficacy %']
+    ['Date', 'Country', 'Vaccine', 'Doses', 'Children (est.)', 'Financing', 'Status', 'UNICEF label', 'Current efficacy %']
   ];
   const now = new Date();
   const csvAvgDoses = VaccineEngine.getAvgDosesPerChild();
@@ -2028,8 +2033,8 @@ function exportShipmentsData(extension = 'csv') {
       s.doses,
       children,
       s.financing || '',
+      VaccineEngine.getShipmentStatus(s),
       s.status || '',
-      effective ? 'Delivered' : s.status || '',
       efficacyPct
     ]);
   });
@@ -2222,7 +2227,7 @@ function updateShipments(region) {
 
   // Filter by status
   if (statusFilter !== 'all') {
-    shipments = shipments.filter(s => s.status === statusFilter);
+    shipments = shipments.filter(s => VaccineEngine.isDelivered(s) === (statusFilter === 'Delivered'));
   }
 
   // Filter by vaccine
@@ -2267,7 +2272,7 @@ function updateShipments(region) {
     const children = Math.round((s.doses / avgDosesPerChild) * shipCompletionRate);
     const effectivelyDelivered = VaccineEngine.isDelivered(s);
     const statusClass = effectivelyDelivered ? 'status-delivered' : 'status-scheduled';
-    const displayStatus = effectivelyDelivered ? 'Delivered' : s.status;
+    const displayStatus = VaccineEngine.getShipmentStatus(s);
 
     // Calculate current efficacy if effectively delivered
     let efficacyHtml = '<span class="efficacy-badge efficacy-na">N/A</span>';
@@ -2416,7 +2421,7 @@ function updateCountryDetail(country) {
     const children = Math.round((s.doses / avgDosesPerChild) * completionRate);
     const delivered = VaccineEngine.isDelivered(s);
     const statusClass = delivered ? 'status-delivered' : 'status-scheduled';
-    const displayStatus = delivered ? 'Delivered' : s.status;
+    const displayStatus = VaccineEngine.getShipmentStatus(s);
 
     let efficacyHtml = '<span class="efficacy-badge efficacy-na">N/A</span>';
     if (delivered) {

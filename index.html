@@ -665,8 +665,7 @@
           <select id="shipmentStatus">
             <option value="all" selected>All shipments</option>
             <option value="Delivered">Delivered only</option>
-            <option value="Forecast">Forecast only</option>
-            <option value="Purchased">Purchased only</option>
+            <option value="Scheduled">Scheduled only</option>
           </select>
         </div>
         <div>
@@ -680,6 +679,7 @@
         <span class="sort-hint">Click column headers to sort</span>
       </div>
       <div class="shipments-summary" id="shipmentsSummary"></div>
+      <p class="methodology-note">Shipments count as delivered once their planned date in UNICEF's reports has passed. The CSV export also gives UNICEF's own label for each one.</p>
       <div class="table-actions">
         <button id="exportShipmentsCsv" class="download-btn">Export CSV</button>
       </div>
@@ -1005,7 +1005,7 @@
     </div>
   </footer>
 
-  <script src="engine.js?v=20260519a"></script>
-  <script src="app.js?v=20260519a" defer></script>
+  <script src="engine.js?v=20261226a"></script>
+  <script src="app.js?v=20261226a" defer></script>
 </body>
 </html>

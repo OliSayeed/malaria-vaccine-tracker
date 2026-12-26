@@ -177,11 +177,6 @@ Running the collection:
 
 ## Shipments tracker
 
-- [ ] **Status column.** The model counts any shipment whose date has passed as
-  delivered, which is the intended method: a planned shipment counts as
-  arriving in its planned month. The labels (`Forecast`, `Purchased`) are
-  copied from UNICEF's tables and read oddly once the month has passed. Decide
-  how to label or display them.
 - [ ] **Demographics refresh** (`docs/DATA-UPDATE-RUNBOOK.md` §B): under-5
   population and births are still UN WPP 2024 figures for 2023, against 2025
   burden. OWID has no estimates past 2023 until WPP's next revision (OWID
