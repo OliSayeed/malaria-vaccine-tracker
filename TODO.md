@@ -177,9 +177,14 @@ Running the collection:
 
 ## Shipments tracker
 
-- [ ] **17 shipments from Oct–Dec 2025 (7.3M doses) were never confirmed.** They count
-  as delivered. Look for UNICEF's 2025 plan report as of end December 2025, or
-  check against country returns.
+- [ ] **DRC: remove two double-counted lines?** 2,409,300 and 453,400 R21 doses,
+  forecast for Dec 2025, seem to have reappeared in 2026 as smaller deliveries. Removing
+  them makes our 2025 total match WHO's (31.4M). Evidence: `docs/SHIPMENT-LABELS.md`.
+  Average scenario, all Africa: lives saved 4,974 → 4,764, coverage 12.3% → 11.9%. If
+  removed, add both to `REPLACED` in `scripts/shipments/reconcile.py`, update the
+  snapshot, and rebuild the DRC workbook, which is pre-filled with them.
+- [ ] **UNICEF reports to look for.** None found by search on 26 Dec 2026 from
+  Sep–Dec 2025, or newer than August 2026. Check UNICEF's page by hand.
 - [ ] **Year-specific burden (low priority).** Impact uses one year's
   incidence (2025 cases and deaths per person at risk) for every month of
   protection since 2019. Annex 3G has every year from 2000, so each month could
