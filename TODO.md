@@ -177,9 +177,12 @@ Running the collection:
 
 ## Shipments tracker
 
-- [ ] **17 shipments from Oct–Dec 2025 (7.3M doses) were never confirmed.** They count
-  as delivered. Look for UNICEF's 2025 plan report as of end December 2025, or
-  check against country returns.
+- [ ] **Decide on a rule for duplicate shipments.** Proposed 26 Dec 2026 in
+  `reports/shipment-duplicates-proposal.md`; to revisit. Two DRC lines (2.9M doses) are
+  probably counted twice until then. Settle this before sending the DRC workbook, which
+  is pre-filled with them.
+- [ ] **UNICEF reports to look for.** None found by search on 26 Dec 2026 from
+  Sep–Dec 2025, or newer than August 2026. Check UNICEF's page by hand.
 - [ ] **Year-specific burden (low priority).** Impact uses one year's
   incidence (2025 cases and deaths per person at risk) for every month of
   protection since 2019. Annex 3G has every year from 2000, so each month could

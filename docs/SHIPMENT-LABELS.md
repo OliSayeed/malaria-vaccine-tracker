@@ -60,19 +60,35 @@ does the same, and its "Label in our data" column gives the stored `status`.
 | Planned for January or March 2027 | 2 | 1,345,920 | Scheduled |
 
 **The 17 from late 2025.** We have no report between August 2025 and April 2026, and
-the 2026 reports cover only the 2026 plan. So nothing we hold says whether these arrived.
-Most probably did:
+the 2026 reports cover only the 2026 plan. Searches on 26 December 2026 found no UNICEF
+report from September to December 2025. But WHO's World Malaria Report 2026 says UNICEF
+shipped 31.4 million doses in 2025 and 10.5 million in 2024:
 
-- If they had slipped into 2026, the 2026 reports should list them, as they do for 10
-  other lines from the same August 2025 report.
-- UNICEF said on 22 October 2026 that more than 74 million doses had been delivered.
-  Confirmed arrivals come to 65.6 million, or 73.0 million with these 17. Shipments
-  planned for September and October 2026 would add up to 3.7 million. Without the 17,
-  the most we could reach is 69.3 million. This isn't proof: UNICEF may count
-  doses we don't, such as those for the pilots.
+| | WHO | Ours, confirmed | Ours, with unconfirmed |
+|---|--:|--:|--:|
+| 2024 | 10.5m | 10.54m | 10.54m |
+| 2025 | 31.4m | 26.89m | 34.24m |
 
-The largest are in the DRC (2,409,300, 2,000,000 and 453,400 doses). The 2025 plan
-report as of end December 2025, if it exists, would settle it.
+So about 4.5 of the 7.3 million unconfirmed doses did ship in 2025, and about 2.8 million
+didn't. **Two DRC lines are probably the ones that didn't**, because the same orders (same
+funding and approval year) reappear in the 2026 reports with smaller amounts:
+
+| DRC order, approval 2025 | August 2025 report | 2026 reports |
+|---|--:|--:|
+| R21, Gavi | 2,409,300, forecast Dec 2025 | 1,000,000, arrived 20 Feb 2026 |
+| R21, co-financing | 453,400, forecast Dec 2025 | 223,300, arrived 8 Jul 2026 |
+
+Without those two lines our 2025 total is 31.38 million, matching WHO's. Other
+combinations of the 17 would match too, so the total alone doesn't prove it; the
+reappearing orders are what point to these two. If so, we count them twice. The December
+2026 rule for Uganda and Mozambique (later lines replace the original) would remove them.
+That check missed them. **Not yet changed:** see the proposed rule
+in `reports/shipment-duplicates-proposal.md`.
+
+One figure pulls slightly the other way. UNICEF said on 22 October 2026 that more than 74
+million doses had been delivered. Without the two lines, our total for that date is at most
+73.8 million. The gap is small, and UNICEF may count doses we don't, such as those for the
+pilots.
 
 **The 29 from late 2026** are simply newer than our last report. The next one will
 confirm or re-date them.
