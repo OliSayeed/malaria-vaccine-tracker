@@ -183,7 +183,7 @@ const VaccineEngine = (function() {
 
   // Year whose population and births the site uses: the current one.
   function getDemographicYear() {
-    return clampProjectionYear(new Date().getFullYear());
+    return clampProjectionYear(new Date().getUTCFullYear());
   }
 
   function getDemographicData(country, year = getDemographicYear()) {
@@ -269,13 +269,16 @@ const VaccineEngine = (function() {
     return shipment.status ? `Scheduled (${shipment.status.toLowerCase()})` : 'Scheduled';
   }
 
-  // Date to show. Some shipments are planned for a year with no month; they are
-  // stored as 31 December, so they stay scheduled until a report dates them.
+  // Date to show, no more exact than UNICEF's report: the day for confirmed arrivals,
+  // the month for planned shipments (stored as the 1st), or the year alone (stored as
+  // 31 December, so they stay scheduled until a report dates them).
   function getShipmentDateLabel(shipment) {
     const d = new Date(shipment.date);
-    return shipment.yearOnly
-      ? String(d.getUTCFullYear())
-      : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    if (shipment.yearOnly) return String(d.getUTCFullYear());
+    // UTC, or the 1st becomes the previous month west of Greenwich
+    const format = { month: 'short', year: 'numeric', timeZone: 'UTC' };
+    if (shipment.status === 'Delivered') format.day = 'numeric';
+    return d.toLocaleDateString('en-GB', format);
   }
 
   async function loadData() {
@@ -383,6 +386,12 @@ const VaccineEngine = (function() {
   function parseDate(dateStr) {
     const d = new Date(dateStr);
     return isNaN(d.getTime()) ? null : d;
+  }
+
+  // Months are counted in UTC, like the stored dates. In local time, a shipment
+  // dated the 1st would fall in the previous month west of Greenwich.
+  function monthKeyOf(date) {
+    return date.getUTCFullYear() * 12 + date.getUTCMonth();
   }
 
   function yearsBetween(date1, date2) {
@@ -497,7 +506,7 @@ const VaccineEngine = (function() {
     if (!d || d > now) return { casesAverted: 0, livesSaved: 0, childrenFullyVaccinated: 0 };
 
     // Check cache - key by shipment identity and month (not exact date)
-    const monthKey = now.getFullYear() * 12 + now.getMonth();
+    const monthKey = monthKeyOf(now);
     const cacheKey = `${shipment.country}|${shipment.date}|${shipment.doses}|${monthKey}`;
     if (impactCache.has(cacheKey)) {
       return impactCache.get(cacheKey);
@@ -781,7 +790,7 @@ const VaccineEngine = (function() {
       const d = parseDate(s.date);
       if (!d) continue;
 
-      const startKey = d.getFullYear() * 12 + d.getMonth();
+      const startKey = monthKeyOf(d);
       const perMonth = s.doses / currentRolloutMonths;
 
       // Spread doses over rollout period
@@ -805,7 +814,7 @@ const VaccineEngine = (function() {
 
     const by = buildMonthlyCohorts(region, vaccineFilter);
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
     const keys = [...by.keys()].sort((a, b) => a - b);
 
     const n = rangeMonths === 'all' || !rangeMonths
@@ -847,12 +856,12 @@ const VaccineEngine = (function() {
       const d = parseDate(s.date);
       if (!d) continue;
 
-      const key = d.getFullYear() * 12 + d.getMonth();
+      const key = monthKeyOf(d);
       by.set(key, (by.get(key) || 0) + s.doses);
     }
 
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
     const keys = [...by.keys()].sort((a, b) => a - b);
 
     const n = rangeMonths === 'all' || !rangeMonths
@@ -884,7 +893,7 @@ const VaccineEngine = (function() {
 
     const by = buildMonthlyCohorts(region, 'both');
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
     const keys = [...by.keys()].sort((a, b) => a - b);
 
     const n = rangeMonths === 'all' || !rangeMonths
@@ -925,14 +934,14 @@ const VaccineEngine = (function() {
       : shipments.filter(s => s.country === region);
 
     const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
+    const nowKey = monthKeyOf(now);
 
     // Find first shipment
     let firstKey = null;
     for (const s of filteredShipments) {
       const d = parseDate(s.date);
       if (!d) continue;
-      const k = d.getFullYear() * 12 + d.getMonth();
+      const k = monthKeyOf(d);
       if (firstKey === null || k < firstKey) firstKey = k;
     }
 
@@ -946,7 +955,7 @@ const VaccineEngine = (function() {
     for (const s of filteredShipments) {
       const d = parseDate(s.date);
       if (!d) continue;
-      parsedShipments.push({ shipment: s, dateKey: d.getFullYear() * 12 + d.getMonth() });
+      parsedShipments.push({ shipment: s, dateKey: monthKeyOf(d) });
     }
 
     // Build time series using the full impact model at each month
@@ -954,7 +963,7 @@ const VaccineEngine = (function() {
     const cum = [];
 
     for (let k = start; k <= nowKey; k++) {
-      const pointDate = new Date(Math.floor(k / 12), k % 12, 28);
+      const pointDate = new Date(Date.UTC(Math.floor(k / 12), k % 12, 28));
       months.push(new Date(Math.floor(k / 12), k % 12, 1));
 
       // Sum actual model impact from all shipments delivered by this point
@@ -975,21 +984,22 @@ const VaccineEngine = (function() {
 
   // ===== Shipment Info =====
 
+  // Shipments in the latest delivered month and the next scheduled one, using the
+  // same rule as the Shipments table (isDelivered).
   function getShipmentsSummary(region = 'Africa (total)') {
-    const now = new Date();
-    const nowKey = now.getFullYear() * 12 + now.getMonth();
-
     const filteredShipments = (region === 'Africa (total)')
       ? shipments
       : shipments.filter(s => s.country === region);
 
     // Group by month
-    const buckets = {};
+    const delivered = {};
+    const scheduled = {};
     for (const s of filteredShipments) {
       const d = parseDate(s.date);
       if (!d) continue;
       // Year-only shipments get their own bucket, after that year's December
-      const k = d.getFullYear() * 12 + d.getMonth() + (s.yearOnly ? 0.5 : 0);
+      const k = monthKeyOf(d) + (s.yearOnly ? 0.5 : 0);
+      const buckets = isDelivered(s) ? delivered : scheduled;
       if (!buckets[k]) buckets[k] = [];
       buckets[k].push({
         country: s.country,
@@ -1001,13 +1011,12 @@ const VaccineEngine = (function() {
       });
     }
 
-    const keys = Object.keys(buckets).map(Number).sort((a, b) => a - b);
-    const past = keys.filter(k => k < nowKey);
-    const future = keys.filter(k => k >= nowKey);
+    const past = Object.keys(delivered).map(Number);
+    const future = Object.keys(scheduled).map(Number);
 
     return {
-      lastDelivery: past.length ? buckets[past[past.length - 1]] : null,
-      nextDelivery: future.length ? buckets[future[0]] : null,
+      lastDelivery: past.length ? delivered[Math.max(...past)] : null,
+      nextDelivery: future.length ? scheduled[Math.min(...future)] : null,
       totalShipments: filteredShipments.length
     };
   }
