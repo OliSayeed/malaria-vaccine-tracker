@@ -39,12 +39,11 @@ No dependencies, no `npm install`, no compilation. Edit a file, refresh the page
 | File | Role |
 |---|---|
 | `index.html` | Main UI — the impact tracker, charts, and the "About the model" panel (methodology, assumptions, and data-source citations live inline here). |
-| `allocator.html` | Secondary, self-contained tool for exploring dose allocation. Has its own inline script that mirrors the engine's dose-accounting logic. |
 | `engine.js` | **The model.** An IIFE exposing the global `VaccineEngine`. Owns all the maths: demographics, eligible population, efficacy/waning curves, completion + dose-reallocation, impact (cases/lives), coverage needs, and costs. No DOM. |
 | `app.js` | **The UI layer.** Loads the data, wires up controls/scenarios, and calls `VaccineEngine.*` to render views, charts, tables, and the data export. Loaded after `engine.js`. |
 | `app.css` | Styles. |
 | `data/*.json` | All inputs (see below). The site reads these at runtime; nothing is hard-coded in the JS. |
-| `drafts/` | Non-production modelling drafts (e.g. the Gavi 6.0 cost model, the MAP target-population schema). **Not loaded by the live site.** |
+| `drafts/` | Non-production modelling drafts (e.g. the Gavi 6.0 cost model, the MAP target-population schema) and the retired Grant Allocator. **Not loaded by the live site.** |
 | `reports/` | Analysis write-ups (e.g. the WMR 2024→2025 data-comparison and refresh log). |
 | `sources/` | Source spreadsheets the JSON is derived from (reference material, not loaded by the site). |
 
@@ -98,7 +97,7 @@ Corrections and contributions are welcome. Practical notes:
 - **Model logic lives in `engine.js`**, presentation in `app.js`. Try not to put
   calculations in the UI layer.
 - **Drafts go in `drafts/`** until they're wired in — see `drafts/README.md`.
-- Test by serving locally and clicking through the main views and the allocator.
+- Test by serving locally and clicking through the main views.
   There is no UI test suite, but two scripts guard the important bits:
   - `python3 scripts/validate-data.py` — after any change under `data/`. Checks
     parsing, country count, shipment cross-references, dates/doses, and
