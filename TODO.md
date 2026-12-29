@@ -178,7 +178,8 @@ Running the collection:
 ## Shipments tracker
 
 - [ ] **Decide on a rule for duplicate shipments.** Proposed 26 Dec 2026 in
-  `reports/shipment-duplicates-proposal.md`; to revisit. Two DRC lines (2.9M doses) are
+  `reports/shipment-duplicates-proposal.md`; rewritten 29 Dec 2026 so that resized
+  shipments are flagged for a person to decide. Awaiting Ollie's go-ahead to adopt. Two DRC lines (2.9M doses) are
   probably counted twice until then. Settle this before sending the DRC workbook, which
   is pre-filled with them.
 - [ ] **UNICEF reports to look for.** None found by search on 26 Dec 2026 from
