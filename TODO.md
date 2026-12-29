@@ -108,9 +108,9 @@ By area sheet. Payment is in the covering email, not the workbook. Angola gets t
 standard workbook with no shipment rows, and its email explains why. Headings
 stay unlocked in Google Sheets: the instructions are clear enough. The
 respondent gets two weeks once identified. Clarification questions are asked
-informally, alongside payment, not as a condition of it. Resized orders: later
-lines replace the originals for Uganda and Mozambique, and add to them for
-Guinea and Guinea-Bissau.
+informally, alongside payment, not as a condition of it. Duplicate
+shipments: one rule since 29 Dec 2026
+(`reports/shipment-duplicates-proposal.md`), with no manual decisions.
 
 Before the other 11 workbooks go out:
 
@@ -177,10 +177,6 @@ Running the collection:
 
 ## Shipments tracker
 
-- [ ] **Decide on a rule for duplicate shipments.** Proposed 26 Dec 2026 in
-  `reports/shipment-duplicates-proposal.md`; to revisit. Two DRC lines (2.9M doses) are
-  probably counted twice until then. Settle this before sending the DRC workbook, which
-  is pre-filled with them.
 - [ ] **UNICEF reports to look for.** None found by search on 26 Dec 2026 from
   Sep–Dec 2025, or newer than August 2026. Check UNICEF's page by hand.
 - [ ] **Year-specific burden (low priority).** Impact uses one year's
@@ -204,7 +200,9 @@ Running the collection:
   `claude/dazzling-mendel-v0i72j`; it is deliberately not merged. Agreed in
   principle that it should become the only method, but Zach should hear first.
   Then: drop the all-ages option and the setting, rewrite the site text to
-  describe the one model on its own terms, and merge. The allocator doesn't use
+  describe the one model on its own terms, and merge. Before merging, bring in the
+  29 Dec 2026 removal of four duplicate shipments, and update the snapshot and the
+  figures in `reports/age-specific-risk.md`. The allocator doesn't use
   it yet.
 
 ## Allocator

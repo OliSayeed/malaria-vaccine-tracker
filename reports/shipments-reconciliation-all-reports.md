@@ -4,6 +4,11 @@ Every record in `data/shipments.json` was checked against the malaria-vaccine
 lines of all seven UNICEF/Gavi shipment reports in `sources/` (2023, 2024,
 January 2025, August 2025, April 2026, May 2026, August 2026).
 
+> **Superseded in part, 29 December 2026.** One rule now covers shipments that reappear in a
+> later year (`shipment-duplicates-proposal.md`). It removed four more lines: two for the DRC,
+> which this check missed, and the December 2025 lines for Guinea and Guinea-Bissau, which were
+> kept below. The tracker now has 225 records, and `REPLACED` is gone from `reconcile.py`.
+
 ## Method
 
 The tracker's rule: each shipment is recorded as the **latest report** lists

@@ -504,14 +504,6 @@
     "status": "Delivered"
   },
   {
-    "country": "DRC",
-    "vaccine": "R21",
-    "financing": "Co-financing",
-    "date": "2025-12-01",
-    "doses": 453400,
-    "status": "Forecast"
-  },
-  {
     "country": "Ethiopia",
     "vaccine": "R21",
     "financing": "Gavi",
@@ -816,14 +808,6 @@
     "status": "Purchased"
   },
   {
-    "country": "DRC",
-    "vaccine": "R21",
-    "financing": "Gavi",
-    "date": "2025-12-01",
-    "doses": 2409300,
-    "status": "Forecast"
-  },
-  {
     "country": "Ghana",
     "vaccine": "RTS,S",
     "financing": "Gavi",
@@ -910,22 +894,6 @@
     "date": "2025-08-28",
     "doses": 132300,
     "status": "Delivered"
-  },
-  {
-    "country": "Guinea",
-    "vaccine": "RTS,S",
-    "financing": "Co-financing",
-    "date": "2025-12-01",
-    "doses": 10700,
-    "status": "Forecast"
-  },
-  {
-    "country": "Guinea-Bissau",
-    "vaccine": "RTS,S",
-    "financing": "Co-financing",
-    "date": "2025-12-01",
-    "doses": 2000,
-    "status": "Forecast"
   },
   {
     "country": "Benin",
