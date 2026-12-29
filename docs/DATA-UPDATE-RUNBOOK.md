@@ -156,6 +156,11 @@ When OWID moves to the next WPP revision (listed for July 2027):
 Supply Division / Gavi** shipment reporting.
 
 - Append new shipments; correct any previously estimated ones.
+- Within a plan year, the latest report replaces earlier ones. When a new plan year's
+  report comes out, shipments still undelivered in the old year's last report may appear in
+  both. `scripts/shipments/reconcile.py` applies the rule for these and lists any
+  differences from `data/shipments.json`; the rule is in
+  `reports/shipment-duplicates-proposal.md`. Add the new report to `LATEST` in the script.
 - Bump **`lastUpdated`** in `data/config.json` (format `YYYY-MM`). That single
   field drives the "data current as of …" text in both the About panel and the
   footer — `app.js` renders it into the `.js-asof` spans, so you no longer edit

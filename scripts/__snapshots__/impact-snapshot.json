@@ -4,7 +4,7 @@
     "note": "Golden master. Regenerate intentionally after a data refresh: node scripts/snapshot-test.js --update",
     "dataFingerprint": {
       "countries": 45,
-      "shipments": 229,
+      "shipments": 225,
       "totalCases": 276785327,
       "totalDeaths": 619462
     }
@@ -12,16 +12,16 @@
   "scenarios": {
     "Optimistic": {
       "Africa (total)": {
-        "casesAverted": 1699332,
-        "livesSaved": 3662
+        "casesAverted": 1679815,
+        "livesSaved": 3600
       },
       "Nigeria": {
         "casesAverted": 120700,
         "livesSaved": 312
       },
       "DRC": {
-        "casesAverted": 319982,
-        "livesSaved": 1025
+        "casesAverted": 300520,
+        "livesSaved": 962
       },
       "Mozambique": {
         "casesAverted": 137325,
@@ -30,16 +30,16 @@
     },
     "Average": {
       "Africa (total)": {
-        "casesAverted": 1256426,
-        "livesSaved": 2708
+        "casesAverted": 1245272,
+        "livesSaved": 2672
       },
       "Nigeria": {
         "casesAverted": 89568,
         "livesSaved": 231
       },
       "DRC": {
-        "casesAverted": 230354,
-        "livesSaved": 738
+        "casesAverted": 219232,
+        "livesSaved": 702
       },
       "Mozambique": {
         "casesAverted": 98088,
@@ -48,16 +48,16 @@
     },
     "Pessimistic": {
       "Africa (total)": {
-        "casesAverted": 1236087,
-        "livesSaved": 2664
+        "casesAverted": 1220501,
+        "livesSaved": 2614
       },
       "Nigeria": {
         "casesAverted": 88119,
         "livesSaved": 227
       },
       "DRC": {
-        "casesAverted": 237004,
-        "livesSaved": 759
+        "casesAverted": 221462,
+        "livesSaved": 709
       },
       "Mozambique": {
         "casesAverted": 101685,
