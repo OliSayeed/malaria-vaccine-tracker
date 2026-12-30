@@ -15,7 +15,7 @@ The tracker's outputs are only as fresh as four moving inputs:
 
 **Golden rule:** every number you change must be matched by (1) a note in
 `data/sources.json` and (2) the user-visible "Data sources" / pricing text in the
-About panel of `index.html` (and `allocator.html` where it repeats). Data and
+About panel of `index.html`. Data and
 provenance move together, or the tool lies about itself.
 
 ---
@@ -57,7 +57,7 @@ Tanzania`, `Sao Tome and Principe`).
 - In `data/sources.json`, bump every WMR citation from the old cycle to the new
   one (e.g. `"World Malaria Report (2024), Annex 4 – F"` →
   `"... (2025), Annex 4 – H"`, `"cases per year (2023)"` → `"... (2024)"`).
-- In `index.html` (and `allocator.html`), update the matching "Data sources"
+- In `index.html`, update the matching "Data sources"
   line and any "20XX baseline demographics" wording.
 
 **Deliberate choice, not a bug:** impact applies the all-ages rate (cases or
@@ -97,7 +97,8 @@ Under-5 population and births come from **UN World Population Prospects** (via
 Our World in Data), *not* from the WMR. In `data/countries.json`:
 
 - `populationUnderFive` (1 July) and `birthsPerYear`: 2023, WPP 2024's last
-  *estimate* year. The allocator still uses these.
+  *estimate* year. Only the retired
+  allocator (`drafts/allocator.html`) still relies on the 2023 births.
 - `demographics`: both figures for each year from 2023 to 2030, using WPP's
   medium-variant *projections* after 2023. Coverage and vaccination needs use
   the current year's row (`getDemographicYear()` in `engine.js`), so they move
@@ -209,12 +210,12 @@ After any data change:
 - [ ] All 45 countries still present in `countries.json`; numbers are **Point**
       estimates, not Lower/Upper.
 - [ ] `data/sources.json` citations updated to the new cycle/year.
-- [ ] About panel in `index.html` (+ `allocator.html`) updated: data-source
+- [ ] About panel in `index.html` updated: data-source
       lines, year wording, pricing/co-financing tables.
 - [ ] Zero-deaths "undefined cost-to-save-a-life" note points at the right
       country for this cycle.
 - [ ] Serve locally (`python3 -m http.server`) and click through: impact view,
-      needs/coverage view, the allocator, and the JSON export.
+      needs/coverage view, and the JSON export.
 - [ ] Bump the `?v=YYYYMMDDx` cache-busting suffix on the `engine.js`/`app.js`
       tags in `index.html` so visitors don't get a stale build.
 - [ ] Commit the source `.xlsx` alongside the JSON change for traceability, and

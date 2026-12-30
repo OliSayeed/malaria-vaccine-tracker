@@ -208,8 +208,6 @@ real returns are in:
 - Do we want a country-reported view at all for a country that chooses
   "credited" but returns only partial data? Or is there a minimum, e.g. at
   least 6 months of dose 1 and dose 3?
-- Should the switch also appear on `allocator.html`? Its cost-effectiveness
-  figures would change with observed completion and wastage.
 - Context questions 2 and 5 (vaccinating areas and their eligible population)
   would let us use area-level malaria burden rather than the national average.
   The national average probably understates impact where the vaccine is

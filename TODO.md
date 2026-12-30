@@ -202,22 +202,7 @@ Running the collection:
   Then: drop the all-ages option and the setting, rewrite the site text to
   describe the one model on its own terms, and merge. Before merging, bring in the
   29 Dec 2026 removal of four duplicate shipments, and update the snapshot and the
-  figures in `reports/age-specific-risk.md`. The allocator doesn't use
-  it yet.
-
-## Allocator
-
-- [ ] **Unify the allocator's cost-effectiveness metric (Option B in
-  `reports/allocator-engine-refactor.md`).** The allocator shares the
-  engine's data loading, doses per child and efficacy (Option A, done), but
-  still computes cost per death or case averted its own way, dividing by
-  births where the tracker uses population at risk. Switching changes the
-  allocator's numbers and possibly its rankings, so it needs a deliberate
-  decision. It also still uses 2023 births, where the tracker has
-  used the current year's UN projections since 26 Dec 2026.
-- [ ] **Keep or retire the allocator?** If it might be retired, the report
-  suggests a cheap guard instead (Option C): a test that fails if the
-  allocator's doses per child or efficacy drift from the engine's.
+  figures in `reports/age-specific-risk.md`.
 
 ## Drafts not yet on the site
 
@@ -233,6 +218,8 @@ Running the collection:
   moderate-to-high transmission areas, the Gavi/WHO measure, alongside the
   current national 6–60-month figure. Blocked on district-level data from the
   Malaria Atlas Project.
+- **Grant Allocator: retired 30 Dec 2026,** kept in `drafts/allocator.html`. Nothing
+  to do unless it is revived; `drafts/README.md` says what that would take.
 
 ## Recurring
 
