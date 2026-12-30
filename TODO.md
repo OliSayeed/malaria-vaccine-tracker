@@ -194,15 +194,13 @@ Running the collection:
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
   limits support to up to 70% of moderate- and high-transmission areas. The
   engine's `gavi` mode uses it, but the site doesn't offer that mode.
-- [ ] **Age-specific risk: tell Zach, then switch.** Impact applies the all-ages
-  rate to vaccinated young children, which understates it. A version using
-  under-5 risk was built on 23 Dec 2026 on the branch
-  `claude/dazzling-mendel-v0i72j`; it is deliberately not merged. Agreed in
-  principle that it should become the only method, but Zach should hear first.
-  Then: drop the all-ages option and the setting, rewrite the site text to
-  describe the one model on its own terms, and merge. Before merging, bring in the
-  29 Dec 2026 removal of four duplicate shipments, and update the snapshot and the
-  figures in `reports/age-specific-risk.md`.
+- [ ] **Age-specific risk: tell Zach, then merge.** Impact applies the all-ages
+  rate to vaccinated young children, which understates it. The branch
+  `claude/dazzling-mendel-v0i72j` makes under-5 risk the only method, with the
+  site text rewritten to match. It was brought up to date with main on 30 Dec 2026
+  and is ready, but deliberately not merged: Zach should hear first. If shipments
+  or the model change on main before then, bring those in and update the snapshot
+  and the figures in `reports/age-specific-risk.md` again.
 
 ## Drafts not yet on the site
 
