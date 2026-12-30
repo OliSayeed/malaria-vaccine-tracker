@@ -109,9 +109,9 @@ By area sheet. Payment is in the covering email, not the workbook. Angola gets t
 standard workbook with no shipment rows, and its email explains why. Headings
 stay unlocked in Google Sheets: the instructions are clear enough. The
 respondent gets two weeks once identified. Clarification questions are asked
-informally, alongside payment, not as a condition of it. Resized orders: later
-lines replace the originals for Uganda and Mozambique, and add to them for
-Guinea and Guinea-Bissau.
+informally, alongside payment, not as a condition of it. Duplicate
+shipments: one rule since 29 Dec 2026
+(`reports/shipment-duplicates-proposal.md`), with no manual decisions.
 
 Before the other 11 workbooks go out:
 
@@ -178,9 +178,8 @@ Running the collection:
 
 ## Shipments tracker
 
-- [ ] **17 shipments from Oct–Dec 2025 (7.3M doses) were never confirmed.** They count
-  as delivered. Look for UNICEF's 2025 plan report as of end December 2025, or
-  check against country returns.
+- [ ] **UNICEF reports to look for.** None found by search on 26 Dec 2026 from
+  Sep–Dec 2025, or newer than August 2026. Check UNICEF's page by hand.
 - [ ] **Year-specific burden (low priority).** Impact uses one year's
   incidence (2025 cases and deaths per person at risk) for every month of
   protection since 2019. Annex 3G has every year from 2000, so each month could
@@ -197,20 +196,6 @@ Running the collection:
   limits support to up to 70% of moderate- and high-transmission areas. The
   engine's `gavi` mode uses it, but the site doesn't offer that mode.
 
-## Allocator
-
-- [ ] **Unify the allocator's cost-effectiveness metric (Option B in
-  `reports/allocator-engine-refactor.md`).** The allocator shares the
-  engine's data loading, doses per child and efficacy (Option A, done), but
-  still computes cost per death or case averted its own way, dividing by
-  births where the tracker uses population at risk. Switching changes the
-  allocator's numbers and possibly its rankings, so it needs a deliberate
-  decision. It also still uses 2023 births, where the tracker has
-  used the current year's UN projections since 26 Dec 2026.
-- [ ] **Keep or retire the allocator?** If it might be retired, the report
-  suggests a cheap guard instead (Option C): a test that fails if the
-  allocator's doses per child or efficacy drift from the engine's.
-
 ## Drafts not yet on the site
 
 - [ ] **Seasonality.** The seasonal-adjustment work (prototype, per-country
@@ -225,6 +210,8 @@ Running the collection:
   moderate-to-high transmission areas, the Gavi/WHO measure, alongside the
   current national 6–60-month figure. Blocked on district-level data from the
   Malaria Atlas Project.
+- **Grant Allocator: retired 30 Dec 2026,** kept in `drafts/allocator.html`. Nothing
+  to do unless it is revived; `drafts/README.md` says what that would take.
 
 ## Recurring
 

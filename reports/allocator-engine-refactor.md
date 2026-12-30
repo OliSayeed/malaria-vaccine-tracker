@@ -1,5 +1,8 @@
 # Can `allocator.html` import `engine.js`? — investigation & recommendation
 
+> **Retired 30 December 2026:** the allocator now lives in `drafts/allocator.html`,
+> unmaintained. Options B and C matter only if it is revived.
+>
 > **Status:** Option A (below) is **implemented** — `allocator.html` now loads
 > `engine.js` and sources data, average-doses, and year-1 efficacy from it.
 > Verified behaviour-preserving (all 264 per-country cost-per-death-averted
