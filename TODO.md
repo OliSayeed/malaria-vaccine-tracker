@@ -191,6 +191,11 @@ Running the collection:
   shows actual US spending in fiscal 2025 (ForeignAssistance.gov), a heavily
   disrupted year, in place of PMI's 2023 figures. The latest release only runs
   to June 2026. Refresh once all of FY2026 is published (runbook §B2).
+- [ ] **R21 efficacy at non-seasonal sites.** The model uses 75% first-year efficacy
+  for R21 in every country. In the phase 3 trial (Datoo et al. 2024) that was the result
+  at seasonal sites; at standard sites it was 68%. So R21's first-year protection may be
+  overstated by about a tenth where malaria is year-round, such as the DRC and Uganda.
+  Read the full paper, then decide whether to use 68% for some or all countries.
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
   limits support to up to 70% of moderate- and high-transmission areas. The
   engine's `gavi` mode uses it, but the site doesn't offer that mode.
@@ -204,11 +209,6 @@ Running the collection:
 
 ## Drafts not yet on the site
 
-- [ ] **Seasonality.** The seasonal-adjustment work (prototype, per-country
-  comparison, sensitivity analyses, fallback profile) was merged into the
-  branch `claude/explore-malaria-data-AFeF9`, not into main (PR #98 targeted
-  that branch). The site doesn't model seasonality, as its limitations list
-  says. Decide whether to bring the work into main, or drop it.
 - [ ] **Gavi 6.0 cost model** (`drafts/gavi6-cost-model-draft.js`).
   Bug-fixed but not wired into the site. Decide whether to integrate it.
 - [ ] **Narrower target population**
@@ -218,6 +218,8 @@ Running the collection:
   Malaria Atlas Project.
 - **Grant Allocator: retired 30 Dec 2026,** kept in `drafts/allocator.html`. Nothing
   to do unless it is revived; `drafts/README.md` says what that would take.
+- **Seasonality: dropped 30 Dec 2026.** It would change the totals by about 2%.
+  Findings, and where the work is kept: `reports/seasonality.md`.
 
 ## Recurring
 
