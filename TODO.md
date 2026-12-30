@@ -191,11 +191,14 @@ Running the collection:
   shows actual US spending in fiscal 2025 (ForeignAssistance.gov), a heavily
   disrupted year, in place of PMI's 2023 figures. The latest release only runs
   to June 2026. Refresh once all of FY2026 is published (runbook §B2).
-- [ ] **R21 efficacy at non-seasonal sites.** The model uses 75% first-year efficacy
-  for R21 in every country. In the phase 3 trial (Datoo et al. 2024) that was the result
-  at seasonal sites; at standard sites it was 68%. So R21's first-year protection may be
-  overstated by about a tenth where malaria is year-round, such as the DRC and Uganda.
-  Read the full paper, then decide whether to use 68% for some or all countries.
+- [ ] **How efficacy falls after year 1.** Checked 30 Dec 2026: the site's figures
+  match Duncombe, Elabd and Sandefur (2024), table 1, and R21's 75% is right (year-round
+  sites, ages 5–17 months), so it stays. But in the RTS,S trial (2015, table 1), 44% and
+  36% are averages from month 0 to month 32 and to study end. The model uses them as the
+  level at that time, so later protection is too high: with four doses, the trial found
+  12% from month 33 on. R21's later figures are scaled from these. Rough effect of reading
+  them as averages: 7–8% fewer lives saved to date, and about 25% fewer by the end of 2030.
+  Decide whether to change the curve.
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
   limits support to up to 70% of moderate- and high-transmission areas. The
   engine's `gavi` mode uses it, but the site doesn't offer that mode.
