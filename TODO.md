@@ -191,14 +191,11 @@ Running the collection:
   shows actual US spending in fiscal 2025 (ForeignAssistance.gov), a heavily
   disrupted year, in place of PMI's 2023 figures. The latest release only runs
   to June 2026. Refresh once all of FY2026 is published (runbook §B2).
-- [ ] **How efficacy falls after year 1.** Checked 30 Dec 2026: the site's figures
-  match Duncombe, Elabd and Sandefur (2024), table 1, and R21's 75% is right (year-round
-  sites, ages 5–17 months), so it stays. But in the RTS,S trial (2015, table 1), 44% and
-  36% are averages from month 0 to month 32 and to study end. The model uses them as the
-  level at that time, so later protection is too high: with four doses, the trial found
-  12% from month 33 on. R21's later figures are scaled from these. Rough effect of reading
-  them as averages: 7–8% fewer lives saved to date, and about 25% fewer by the end of 2030.
-  Decide whether to change the curve.
+- [ ] **Efficacy after year 1: fixed on the under-5 risk branch.** The RTS,S trial's 44%
+  and 36% are averages since the first dose, but the model used them as the level at 32
+  and 48 months, so protection fades too slowly. The fix goes live with under-5 risk
+  (below); see `reports/efficacy-curve.md` on `claude/dazzling-mendel-v0i72j`. It lowers lives
+  saved by about 5% to date and 30% by the end of 2030. R21's 75% is right.
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
   limits support to up to 70% of moderate- and high-transmission areas. The
   engine's `gavi` mode uses it, but the site doesn't offer that mode.
