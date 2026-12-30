@@ -48,18 +48,18 @@
       </div>
       <div class="about-section">
         <h3>Vaccine efficacy curves</h3>
-        <p>The model accounts for waning vaccine efficacy over time. The R21 year-1 figure comes from <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Datoo+2024+R21+malaria+vaccine" target="_blank" rel="noopener noreferrer">Datoo et al. (2024)</a>; all RTS,S figures come from <a href="https://pubmed.ncbi.nlm.nih.gov/?term=RTS%2CS+Clinical+Trials+Partnership+2015" target="_blank" rel="noopener noreferrer">RTS,S Clinical Trials Partnership (2015)</a>.</p>
+        <p>The model accounts for waning vaccine efficacy over time. The table shows how well children who get all four doses are protected at each point in time. The RTS,S figures come from <a href="https://pubmed.ncbi.nlm.nih.gov/?term=RTS%2CS+Clinical+Trials+Partnership+2015" target="_blank" rel="noopener noreferrer">RTS,S Clinical Trials Partnership (2015)</a>, and the R21 figure for year 1 from <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Datoo+2024+R21+malaria+vaccine" target="_blank" rel="noopener noreferrer">Datoo et al. (2024)</a>. Both trials' figures are for children vaccinated at 5&ndash;17 months old.</p>
         <table class="efficacy-table">
           <thead>
             <tr><th>Years since dose 3</th><th>R21</th><th>RTS,S</th></tr>
           </thead>
           <tbody>
             <tr><td>1 year</td><td>75.0%</td><td>56.0%</td></tr>
-            <tr><td>2 years 8 months</td><td>58.9%†</td><td>44.0%</td></tr>
-            <tr><td>4 years</td><td>48.2%†</td><td>36.0%</td></tr>
+            <tr><td>2 years</td><td>50.1%†</td><td>37.4%</td></tr>
+            <tr><td>3 years 2 months</td><td>16.5%†</td><td>12.3%</td></tr>
           </tbody>
         </table>
-        <p class="efficacy-note">† Extrapolated from the RTS,S waning curve.<br>Efficacy is held flat from vaccination until year 1, then linearly interpolated between data points, then extrapolated beyond year 4. See <em>Model assumptions</em> below for detail on the dose-3 vs dose-4 curve.</p>
+        <p class="efficacy-note">† Assumes R21 protection falls at the same rate as RTS,S, because longer-term R21 results aren't available yet.<br>Efficacy is held flat from the third dose until year 1, then linearly interpolated between data points, then extrapolated beyond the last one. The trial measured RTS,S efficacy separately for months 21&ndash;32 and month 33 to the end of the study (about month 48), counted from the first dose. The model places each figure at the middle of its period. See <em>Model assumptions</em> below for detail on the dose-3 vs dose-4 curve.</p>
       </div>
 
       <div class="about-section">
@@ -146,7 +146,8 @@
           <li><strong>Administration timing:</strong> The model assumes linear roll-out of doses over 6-12 months. Actual timing varies by country and may be faster or slower.</li>
           <li><strong>Completion rates:</strong> Based on limited real-world data from early roll-outs. Rates may improve as programs mature.</li>
           <li><strong>Malaria by age:</strong> Estimates of how malaria cases and deaths divide between age groups are uncertain. WHO doesn't publish malaria deaths in under-5s for 17 of the 45 countries, including the DRC and Ethiopia, so the model works those out from WHO's methods. Cases reported by health services may not reflect the ages of everyone who gets malaria.</li>
-          <li><strong>Efficacy extrapolation:</strong> Long-term efficacy (beyond clinical trial follow-up) is extrapolated and uncertain.</li>
+          <li><strong>Long-term efficacy:</strong> R21's protection after the first year is assumed to fall as fast as RTS,S's did in its trial. If R21 lasts longer, cases averted and lives saved are underestimates. Efficacy beyond about four years is extrapolated for both vaccines.</li>
+          <li><strong>Timing of the fourth dose:</strong> In the RTS,S trial, children got their fourth dose 18 months after the third. The model assumes 12 months, but uses the trial's figures unchanged.</li>
           <li><strong>Uniform efficacy:</strong> The model assumes vaccine efficacy is the same across all countries. Real-world efficacy may vary by malaria transmission intensity.</li>
           <li><strong>No seasonality:</strong> Malaria transmission seasonality is not modeled; incidence is treated as uniform throughout the year.</li>
           <li><strong>Data lag:</strong> Shipment data may be behind real-world deliveries. Some shipments may not be publicly reported.</li>
@@ -793,7 +794,7 @@
       <div data-tooltip-id="current-efficacy">
         <strong>Current efficacy</strong>
         <p>Average vaccine efficacy across the cohort, accounting for the linear roll-out of doses and waning efficacy over time.</p>
-        <p>Efficacy is flat at the initial level (75% for R21, 56% for RTS,S) until year 1, then decays according to clinical trial data.</p>
+        <p>Efficacy is flat at the initial level (75% for R21, 56% for RTS,S) until year 1, then falls as it did in the RTS,S clinical trial: to about two-thirds of the initial level by year 2, and about a fifth by 3 years 2 months.</p>
         <p>Children who complete only three doses (no booster) have faster-waning efficacy: their protection at time t equals four-dose efficacy at time t+1.</p>
       </div>
       <div data-tooltip-id="completion-rate">
@@ -1009,7 +1010,7 @@
     </div>
   </footer>
 
-  <script src="engine.js?v=20261226b"></script>
-  <script src="app.js?v=20261226b" defer></script>
+  <script src="engine.js?v=20261230a"></script>
+  <script src="app.js?v=20261230a" defer></script>
 </body>
 </html>

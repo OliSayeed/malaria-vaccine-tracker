@@ -12,56 +12,56 @@
   "scenarios": {
     "Optimistic": {
       "Africa (total)": {
-        "casesAverted": 3747872,
-        "livesSaved": 16642
+        "casesAverted": 3659734,
+        "livesSaved": 16287
       },
       "Nigeria": {
-        "casesAverted": 271596,
-        "livesSaved": 1941
+        "casesAverted": 269178,
+        "livesSaved": 1924
       },
       "DRC": {
-        "casesAverted": 715838,
-        "livesSaved": 5008
+        "casesAverted": 709849,
+        "livesSaved": 4966
       },
       "Mozambique": {
-        "casesAverted": 242866,
-        "livesSaved": 768
+        "casesAverted": 239059,
+        "livesSaved": 756
       }
     },
     "Average": {
       "Africa (total)": {
-        "casesAverted": 2782149,
-        "livesSaved": 12358
+        "casesAverted": 2703924,
+        "livesSaved": 12043
       },
       "Nigeria": {
-        "casesAverted": 201543,
-        "livesSaved": 1440
+        "casesAverted": 199424,
+        "livesSaved": 1425
       },
       "DRC": {
-        "casesAverted": 522209,
-        "livesSaved": 3653
+        "casesAverted": 516912,
+        "livesSaved": 3616
       },
       "Mozambique": {
-        "casesAverted": 173473,
-        "livesSaved": 549
+        "casesAverted": 170123,
+        "livesSaved": 538
       }
     },
     "Pessimistic": {
       "Africa (total)": {
-        "casesAverted": 2720582,
-        "livesSaved": 12088
+        "casesAverted": 2581293,
+        "livesSaved": 11519
       },
       "Nigeria": {
-        "casesAverted": 198282,
-        "livesSaved": 1417
+        "casesAverted": 193236,
+        "livesSaved": 1381
       },
       "DRC": {
-        "casesAverted": 527522,
-        "livesSaved": 3690
+        "casesAverted": 516443,
+        "livesSaved": 3613
       },
       "Mozambique": {
-        "casesAverted": 179835,
-        "livesSaved": 569
+        "casesAverted": 173042,
+        "livesSaved": 547
       }
     }
   }

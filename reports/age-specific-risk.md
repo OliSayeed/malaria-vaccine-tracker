@@ -2,18 +2,20 @@
 
 **Prepared:** 23 December 2026; updated 30 December 2026. **Status:** on this branch,
 under-5 risk is the model's only method. To be merged once Zach (1Day Africa) has been told.
-Below, "now" and "all-ages" mean the method on the site before this change.
+Below, "now" and "all-ages" mean using the average risk for all ages, as the site did before this
+change. Every figure uses the corrected efficacy curve (`efficacy-curve.md`), so "now" is about 5%
+below what the site showed.
 
 ## Summary
 
 - The tracker has given each vaccinated child the average malaria risk of a
   person of any age. Under-5s are about 15% of the population but 75% of malaria deaths
   in the WHO African Region, so this understates lives saved.
-- Using under-5s' own risk raises **lives saved to date from about 4,800 to about
-  22,100** (Average scenario). Assuming the vaccine protects less well against death
-  than against illness gives about 16,600.
-- **Cases averted** go from about 2.3 million to about 5.1 million, less certainly (3.7
-  to 6.6 million).
+- Using under-5s' own risk raises **lives saved to date from about 4,600 to about
+  21,000** (Average scenario). Assuming the vaccine protects less well against death
+  than against illness gives about 15,800.
+- **Cases averted** go from about 2.2 million to about 4.8 million, less certainly (3.5
+  to 6.3 million).
 - **Recommendation:** make under-5 risk the only method, once the people who quote the
   current figures have been told.
 
@@ -34,11 +36,11 @@ To 30 December 2026, all shipments:
 
 | Under-5 share of deaths | Optimistic | Average | Pessimistic | Average, vs now |
 |---|--:|--:|--:|--:|
-| **Now (all-ages rate)** | 6,269 | 4,815 | 4,438 | |
-| **By country (the new method)** | 28,726 | 22,098 | 20,311 | ×4.6 |
-| By country, with cautious efficacy (×0.75) | 21,544 | 16,573 | 15,233 | ×3.4 |
-| Same, and no 3-dose protection after 18 months | 21,190 | 16,114 | 14,138 | ×3.3 |
-| Flat 75% (WMR 2026, regional figure) | 29,695 | 22,818 | 21,010 | ×4.7 |
+| **Now (all-ages rate)** | 6,004 | 4,579 | 4,050 | |
+| **By country (the new method)** | 27,507 | 21,017 | 18,523 | ×4.6 |
+| By country, with cautious efficacy (×0.75) | 20,630 | 15,763 | 13,892 | ×3.4 |
+| Same, and no 3-dose protection after 18 months | 20,474 | 15,557 | 13,410 | ×3.4 |
+| Flat 75% (WMR 2026, regional figure) | 28,403 | 21,672 | 19,140 | ×4.7 |
 
 **Where the shares come from** (`sources/under5-risk-shares.csv`):
 
@@ -70,16 +72,16 @@ WHO's global total leaves for these countries.
 
 | Country | Under-5 share | Basis | Now | By country | Flat 75% |
 |---|--:|---|--:|--:|--:|
-| DRC | 95% | derived | 1,314 | 6,839 | 5,411 |
-| Nigeria | 92% | WHO | 381 | 2,375 | 1,944 |
-| Mozambique | 63% | WHO | 328 | 1,231 | 1,461 |
-| Niger | 91% | WHO | 326 | 1,662 | 1,369 |
-| Burkina Faso | 68% | remainder | 270 | 1,253 | 1,390 |
-| Sierra Leone | 93% | WHO | 266 | 1,803 | 1,453 |
-| South Sudan | 52% | WHO | 266 | 1,078 | 1,543 |
-| Uganda | 65% | WHO | 243 | 966 | 1,118 |
-| Ghana | 13% | WHO | 219 | 226 | 1,311 |
-| Malawi | 40% | WHO | 126 | 348 | 650 |
+| DRC | 95% | derived | 1,270 | 6,607 | 5,227 |
+| Nigeria | 92% | WHO | 365 | 2,276 | 1,863 |
+| Mozambique | 63% | WHO | 318 | 1,193 | 1,416 |
+| Niger | 91% | WHO | 298 | 1,521 | 1,253 |
+| Burkina Faso | 68% | remainder | 252 | 1,171 | 1,299 |
+| Sierra Leone | 93% | WHO | 244 | 1,651 | 1,330 |
+| South Sudan | 52% | WHO | 252 | 1,023 | 1,465 |
+| Uganda | 65% | WHO | 238 | 945 | 1,095 |
+| Ghana | 13% | WHO | 202 | 209 | 1,211 |
+| Malawi | 40% | WHO | 117 | 323 | 603 |
 
 ### How sure is the DRC's share?
 
@@ -98,12 +100,12 @@ DRC is a third of the total and its 95% is derived, so it was checked on 26 Dece
 
 | DRC under-5 share | Lives saved, DRC | Lives saved, all countries |
 |---|--:|--:|
-| 95% (used) | 6,839 | 22,098 |
-| 75% (regional average) | 5,411 | 20,670 |
-| 54% (the floor) | 3,896 | 19,154 |
+| 95% (used) | 6,607 | 21,017 |
+| 75% (regional average) | 5,227 | 19,638 |
+| 54% (the floor) | 3,763 | 18,174 |
 
 So 95% may be too high, but the overall finding doesn't depend on it: even at the floor,
-lives saved are about four times the old figure of 4,815.
+lives saved are about four times the all-ages figure of 4,579.
 
 ## Why is Ghana's share so low?
 
@@ -131,7 +133,7 @@ backed by that test.
 
 - The new method in effect uses under-5 deaths per under-5, so the fixed rate at older ages
   drops out. Ghana's new figure is sounder than its old one.
-- Ghana's lives saved barely change (219 to 226) because two things cancel out: young
+- Ghana's lives saved barely change (202 to 209) because two things cancel out: young
   children's higher risk, and an all-ages total that is probably too high.
 - **A flat 75% would be wrong for Ghana.** It implies about 7,900 under-5 deaths a year,
   nearly six times WHO's estimate. The same goes for Kenya, Zambia and Tanzania. This is the main
@@ -157,7 +159,7 @@ R21.
   [only 71% had three doses and 40% had four](https://www.gavi.org/vaccineswork/major-study-confirms-impact-malaria-vaccine-saving-lives-and-reducing).
 
 The pilot is more recent and shows real-world use, and 54% is no lower than the model's
-own average for four RTS,S doses over four years (48%). So I'd keep one efficacy figure
+own average for four RTS,S doses over four years (35%). So I'd keep one efficacy figure
 for both, and say on the site that lives saved assumes it. The two "cautious" rows show
 the effect if the trial is the better guide. The 0.75 is a round, deliberately low
 figure, not an estimate.
@@ -184,10 +186,10 @@ too high.
 
 | Under-5 share of cases | Average scenario | vs now |
 |---|--:|--:|
-| **Now (all-ages rate)** | 2.3 million | |
-| **By country group (the new method)** | 5.1 million | ×2.2 |
-| 25% everywhere | 3.7 million | ×1.6 |
-| 45% everywhere | 6.6 million | ×2.9 |
+| **Now (all-ages rate)** | 2.2 million | |
+| **By country group (the new method)** | 4.8 million | ×2.2 |
+| 25% everywhere | 3.5 million | ×1.6 |
+| 45% everywhere | 6.3 million | ×2.9 |
 
 **Why not work it out from deaths?** That needs to know how much deadlier a case is in under-5s,
 which varies by country. Assuming one ratio everywhere gives 45% in West Africa and 11% in East
@@ -204,12 +206,12 @@ protection at the 45-country average rate:
 
 | | Now | Corrected | Published models |
 |---|--:|--:|---|
-| RTS,S | 1.0 | 4.4 | 4.8, range 1.9 to 8.6 ([Lancet 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4723722/)) |
-| R21 | 1.4 | 6 | About 6 (*from a search summary; paper not opened*) |
+| RTS,S | 0.7 | 3.2 | 4.8, range 1.9 to 8.6 ([Lancet 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4723722/)) |
+| R21 | 1.0 | 4.3 | About 6 (*from a search summary; paper not opened*) |
 
 Gavi's figure, which isn't split by vaccine, is about 3.4 (`external-validation.md`).
-Today's method falls below all of these. The corrected one is in line with the published
-models and above Gavi's, so it could no longer be called conservative. The published
+The all-ages method falls below all of these. The corrected one is close to Gavi's figure and
+somewhat below the published models' central figures. The published
 models cover areas with moderate to high transmission over longer periods, so the match
 is a check on scale, not proof.
 
@@ -222,7 +224,7 @@ is a check on scale, not proof.
   5 months, so this allows for delays and catch-up. It is an assumption, not an estimate; the
   countries' own schedules could replace it. No child in the model has reached 5 yet, so it doesn't
   affect today's figures. By the end of 2031, counting only shipments already listed, lives saved
-  would be about 120,000, against 130,000 with dose 1 at 5 months.
+  would be about 81,000, against 82,000 with dose 1 at 5 months.
 - **Not changed:** national burden figures, and the number of children vaccinated. The retired
   allocator (`drafts/allocator.html`) divides all malaria deaths by one year's births, which gives
   a rate 5 to 7 times higher than even the new one. If it is revived, it should use this rate

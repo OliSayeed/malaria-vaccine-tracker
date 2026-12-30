@@ -97,7 +97,7 @@ function series(start, n, set = {}, figuresTo = null) {
     set[m] = { dose1: d1, dose2: Math.round(d1 * 0.9), dose3: Math.round(d1 * 0.8), dose4: i >= 12 ? Math.round(d1 * 0.5) : 0 };
   });
   const g = E.calculateCohortImpact("Ghana", series("2024-01", 36, set), new Date(Date.UTC(2027, 0, 1)));
-  const GOLDEN = { casesAverted: 153157, livesSaved: 244 };
+  const GOLDEN = { casesAverted: 141076, livesSaved: 224 };
   const got = { casesAverted: Math.round(g.casesAverted), livesSaved: Math.round(g.livesSaved) };
   check("synthetic three-year series matches the locked result",
     got.casesAverted === GOLDEN.casesAverted && got.livesSaved === GOLDEN.livesSaved, JSON.stringify(got));
@@ -121,6 +121,25 @@ function series(start, n, set = {}, figuresTo = null) {
   const r = E.getChildRates(c), w = c.under5ShareOfPopulation;
   check("under-5 and over-5 rates average back to the all-ages rate",
     close(r.under5.deaths * w + r.over5.deaths * (1 - w), deathsRate) && close(r.under5.cases * w + r.over5.cases * (1 - w), casesRate));
+
+  // The efficacy curve reproduces the RTS,S trial (2015, table 1), which reports averages over
+  // periods counted from dose 1 (dose 3 is at month 2). Guards against entering those
+  // averages as if they were the level at the end of the period.
+  const average = (from, to, doses) => {
+    const n = 4000;
+    let sum = 0;
+    for (let i = 0; i < n; i++) {
+      sum += E.getEfficacy("RTS,S", (from + (i + 0.5) / n * (to - from) - 2) / 12, doses);
+    }
+    return sum / n;
+  };
+  const TRIAL = [[0, 20, 4, 0.451], [20, 32, 4, 0.374], [32, 48, 4, 0.123], [0, 32, 4, 0.439], [0, 48, 4, 0.363],
+    [20, 32, 3, 0.161], [32, 48, 3, 0.029], [0, 32, 3, 0.352], [0, 48, 3, 0.283]];
+  for (const [from, to, doses, trial] of TRIAL) {
+    const model = average(from, to, doses);
+    check(`RTS,S curve, ${doses} doses, months ${from}-${to}: within 5 points of the trial`,
+      Math.abs(model - trial) < 0.05, `${(100 * model).toFixed(1)}% against ${(100 * trial).toFixed(1)}%`);
+  }
 
   console.log(failures ? `\n${failures} test(s) failed.` : "\nAll cohort tests passed.");
   process.exit(failures ? 1 : 0);

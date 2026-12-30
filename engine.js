@@ -357,7 +357,9 @@ const VaccineEngine = (function() {
   //
   // Model assumptions:
   // - Efficacy is FLAT from dose 3 until year 1 (when dose 4 is given)
-  // - After year 1, efficacy decays through the data points
+  // - After year 1, efficacy decays through the data points. Each is the LEVEL at that
+  //   time, not the average since vaccination that trials often report
+  //   (reports/efficacy-curve.md)
   // - For 3-dose children (no booster): same until year 1, then shifted curve
   //   E_3dose(t) = E_4dose(t + 1) for t >= 1
   //

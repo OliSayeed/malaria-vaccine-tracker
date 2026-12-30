@@ -39,8 +39,11 @@ Reasoning and figures: `reports/age-specific-risk.md`.
   vaccinated doesn't change.
 - [ ] **Mention the main uncertainty.** The DRC is about a third of the new total, and
   its under-5 share is our estimate, because WHO doesn't publish one. Even at the
-  lowest share WHO's totals allow, lives saved would be about four times the old
+  lowest share WHO's totals allow, lives saved would be nearly four times the old
   figure.
+- [ ] **Mention the efficacy correction.** It goes live at the same time. Protection
+  falls faster after the first year than the site has assumed, which lowers lives saved by
+  about 5% to date and 30% by the end of 2030 (`reports/efficacy-curve.md`).
 - [ ] **Ask:** has 1Day Africa quoted the current figures anywhere? Any concerns
   about the change or its timing?
 
@@ -192,17 +195,14 @@ Running the collection:
   shows actual US spending in fiscal 2025 (ForeignAssistance.gov), a heavily
   disrupted year, in place of PMI's 2023 figures. The latest release only runs
   to June 2026. Refresh once all of FY2026 is published (runbook §B2).
+- [ ] **R21's longer-term efficacy.** The model assumes R21 fades as fast as RTS,S after
+  year 1. Replace that when the phase 3 trial's longer follow-up is published.
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
   limits support to up to 70% of moderate- and high-transmission areas. The
   engine's `gavi` mode uses it, but the site doesn't offer that mode.
 
 ## Drafts not yet on the site
 
-- [ ] **Seasonality.** The seasonal-adjustment work (prototype, per-country
-  comparison, sensitivity analyses, fallback profile) was merged into the
-  branch `claude/explore-malaria-data-AFeF9`, not into main (PR #98 targeted
-  that branch). The site doesn't model seasonality, as its limitations list
-  says. Decide whether to bring the work into main, or drop it.
 - [ ] **Gavi 6.0 cost model** (`drafts/gavi6-cost-model-draft.js`).
   Bug-fixed but not wired into the site. Decide whether to integrate it.
 - [ ] **Narrower target population**
@@ -212,6 +212,8 @@ Running the collection:
   Malaria Atlas Project.
 - **Grant Allocator: retired 30 Dec 2026,** kept in `drafts/allocator.html`. Nothing
   to do unless it is revived; `drafts/README.md` says what that would take.
+- **Seasonality: dropped 30 Dec 2026.** It would change the totals by about 2%.
+  Findings, and where the work is kept: `reports/seasonality.md`.
 
 ## Recurring
 

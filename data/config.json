@@ -8,12 +8,12 @@
           "efficacy": 0.56
         },
         {
-          "years": 2.666666667,
-          "efficacy": 0.44
+          "years": 2,
+          "efficacy": 0.374
         },
         {
-          "years": 4,
-          "efficacy": 0.36
+          "years": 3.166666667,
+          "efficacy": 0.123
         }
       ]
     },
@@ -24,12 +24,12 @@
           "efficacy": 0.75
         },
         {
-          "years": 2.666666667,
-          "efficacy": 0.5892857143
+          "years": 2,
+          "efficacy": 0.5008928571
         },
         {
-          "years": 4,
-          "efficacy": 0.4821428571
+          "years": 3.166666667,
+          "efficacy": 0.1647321429
         }
       ]
     }
