@@ -1,7 +1,8 @@
 # How fast does protection fade?
 
 **Prepared:** 30 December 2026. **Status:** applied on the same branch as under-5 risk
-(`age-specific-risk.md`), to go live with it.
+(`age-specific-risk.md`), to go live with it. The way the curve is drawn is
+still to be settled: see "Open: how to draw the curve".
 
 ## The mistake
 
@@ -54,6 +55,34 @@ Average scenario, counting only shipments already listed:
 So the new curve lowers lives saved by about 5% to date, and by 30–37% by the end of 2030. The gap
 grows because most children so far are still in their first years of protection. Cost per life
 saved doesn't change, because it uses first-year efficacy only.
+
+## Open: how to draw the curve
+
+**There are no point measurements.** A trial counts cases over a period, so every figure is an
+average, including the first-year ones. Those are safe to use, because the model holds them flat for
+that year and the total comes out right. (Real protection falls during the year: in WHO's 2023
+review, R21 at year-round sites went from 79% in months 1–3 to 63% in months 10–12.)
+
+The curve on this branch puts the two later averages at the middle of their periods. That is an
+approximation. Other ways of drawing it, Average scenario, under-5 risk:
+
+| Method | Lives saved to 30 Dec 2026 | To end of 2030 |
+|---|--:|--:|
+| Midpoints (on this branch) | 21,017 | 79,215 |
+| **Fitted: averages over months 21–32 and 33–48 match the trial (proposed)** | **21,020** | **77,582** |
+| Fitted, with bends at the ends of the periods | 21,056 | 78,525 |
+| Flat steps: 56%, 37.4%, 12.3% | 20,286 | 75,743 |
+| Old curve | 22,098 | 113,312 |
+
+The proposed curve keeps the same times and changes the RTS,S levels to about 38.2% at 2 years and
+9.7% at 3.17 years (R21: × 75 ÷ 56). To finish, if agreed:
+
+- set those values in `data/config.json`;
+- in `index.html`, replace the efficacy table with the trial's averages and their periods (56%, 37%, 12%;
+  R21 75% for the first year only), say that the model fits a smooth curve to them, and update the
+  "Current efficacy" tooltip;
+- update `data/sources.json`, the snapshot, the locked result in `cohort-test.js`, and the figures here
+  and in `age-specific-risk.md`.
 
 ## Limits
 
