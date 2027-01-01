@@ -3,7 +3,8 @@
 ## Where we left off (1 Jan 2027)
 
 The branch `claude/dazzling-mendel-v0i72j` holds two finished model changes, to go live together:
-under-5 risk and a corrected efficacy curve. Neither is on main or the live site.
+under-5 risk and a corrected efficacy curve. Neither is on main or the live site. Reviewed
+1 Jan 2027: source data, calculations and site text checked, and the totals reproduced with separate code.
 
 1. **Next: tell Zach** (the points are under "To raise with Zach"), then merge.
 2. **Otherwise, without Zach:** the Gavi 6.0 cost model. January's checks were done on 1 Jan 2027
@@ -208,6 +209,9 @@ Running the collection:
   and 36% as levels at 32 and 48 months, but they are averages since dose 1. The branch fits a curve
   whose averages match the trial's over months 21–32 (37.4%) and 33–48 (12.3%):
   `scripts/fit-efficacy-curve.js`, `reports/efficacy-curve.md`.
+- [ ] **Live counters' speed (low priority).** The "per year" rates that drive the counters are
+  a shortcut: they ignore the delay in reusing spare doses. The totals are unaffected. Now about 5% too
+  fast for lives on the model branch (9% on main), but too slow later: 12% by mid-2028, 30% by end-2030.
 - [ ] **R21's longer-term efficacy.** The model assumes R21 fades as fast as RTS,S after
   year 1. Replace that when the phase 3 trial's longer follow-up is published.
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
