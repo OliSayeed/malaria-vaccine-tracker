@@ -96,6 +96,9 @@ DRC is a third of the total and its 95% is derived, so it was checked on 26 Dece
   against 57%), Gabon, Guinea, South Sudan, Uganda and Liberia, and far too low in
   Sierra Leone (20% against 93%). WHO adjusts some countries separately, and hasn't said
   whether the DRC is one.
+- **Deaths reported by health services point lower.** In 2025, 68.3% of those in Central Africa were
+  under 5 (WMR 2026, Annex 2). But reported deaths miss those outside clinics, and run below WHO's estimates
+  elsewhere too: 65.3% in West Africa, where WHO's own figure for Nigeria is 92%.
 - **Effect on the result** (Average scenario, 30 December 2026):
 
 | DRC under-5 share | Lives saved, DRC | Lives saved, all countries |

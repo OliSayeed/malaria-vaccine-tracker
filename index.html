@@ -821,18 +821,18 @@
       <div data-tooltip-id="cost-life">
         <strong>Cost per life saved</strong>
         <p>Estimated cost to save one life through vaccination, calculated as: (cost per child) ÷ (deaths averted per child per year).</p>
-        <p>Based on country-specific malaria mortality rates and vaccine efficacy at 1 year. Countries with higher malaria burden have lower cost per life saved.</p>
+        <p>Based on the malaria death rate for under-5s in each country and vaccine efficacy at 1 year. Countries with higher malaria burden have lower cost per life saved.</p>
         <p>This is a theoretical estimate and actual cost-effectiveness may vary based on implementation factors.</p>
       </div>
       <div data-tooltip-id="cases-averted">
         <strong>Cases averted</strong>
-        <p>Estimated malaria cases prevented by vaccination. For each shipment, the model calculates: number of protected children × country-specific malaria incidence rate × time-weighted vaccine efficacy × time since vaccination.</p>
+        <p>Estimated malaria cases prevented by vaccination. For each shipment, the model calculates: number of protected children × malaria case rate for children their age in that country × time-weighted vaccine efficacy × time since vaccination.</p>
         <p>The model accounts for dose reallocation: unused doses from children who fail to complete the four-dose course can be used to vaccinate additional children.</p>
       </div>
       <div data-tooltip-id="lives-saved">
         <strong>Lives saved</strong>
-        <p>Estimated malaria deaths prevented by vaccination. For each shipment, the model calculates: number of protected children × country-specific malaria mortality rate × time-weighted vaccine efficacy × time since vaccination.</p>
-        <p>The model assumes vaccine efficacy against death equals efficacy against clinical malaria. Mortality rates are sourced from the WHO World Malaria Report 2026.</p>
+        <p>Estimated malaria deaths prevented by vaccination. For each shipment, the model calculates: number of protected children × malaria death rate for children their age in that country × time-weighted vaccine efficacy × time since vaccination.</p>
+        <p>The model assumes vaccine efficacy against death equals efficacy against clinical malaria. Death rates come from the WHO World Malaria Report 2026 and WHO estimates of malaria deaths in under-5s.</p>
       </div>
       <div data-tooltip-id="doses-delivered">
         <strong>Doses delivered</strong>
