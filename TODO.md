@@ -1,20 +1,23 @@
 # To do
 
-## Where we left off (30 Dec 2026)
+## Where we left off (1 Jan 2027)
 
-The branch `claude/dazzling-mendel-v0i72j` holds two model changes, to go live together:
-under-5 risk and a corrected efficacy curve. Neither is on main or the live site.
+The branch `claude/dazzling-mendel-v0i72j` holds two finished model changes, to go live together:
+under-5 risk and a corrected efficacy curve. Neither is on main or the live site. Reviewed
+1 Jan 2027: source data, calculations and site text checked, and the totals reproduced with separate code.
 
-1. **Next, to decide: how to draw the efficacy curve.** See "Efficacy after year 1" below.
-2. **Then** update `reports/age-specific-risk.md` and `reports/efficacy-curve.md`, tell Zach, and merge.
-3. **Otherwise, without Zach:** the Gavi 6.0 cost model, and January's checks (Gavi groups, new
-   UNICEF reports).
+1. **Waiting on Zach about the workbooks**, the most important step for the project. Until he replies,
+   it isn't clear what is happening with any of them. Don't draft more messages to him meanwhile:
+   add anything new to the running list below.
+2. **Otherwise, without Zach:** the Gavi 6.0 cost model. January's checks were done on 1 Jan 2027
+   with nothing to change; only Gavi's 2027 list, not out yet, needs another look.
 
 ## To raise with Zach
 
-Notes for Ollie, 23 Dec 2026. Tick off or delete as they're settled.
+A running list, last updated 1 Jan 2027. Tick off or delete as they're settled. The workbooks come first;
+hold the rest until he has replied about those, so as not to overwhelm him.
 
-Holding up the workbooks:
+**First: the workbooks** (waiting for his reply)
 
 - [ ] **What counts as complete.** Proposed: every question answered (except the
   optional last one); doses received and doses 1–4 given for every month up to the
@@ -30,7 +33,7 @@ Holding up the workbooks:
   lines added since the review files were made (`publish_choose` and
   `readme_extended` in `country-data/strings.py`), and the covering emails.
 
-Ghana (Zach to follow up with the contact):
+**Ghana** (Zach to follow up with the contact)
 
 - [ ] **Definition of complete**, once agreed, if they haven't had one.
 - [ ] **Publication options.** The dropdown is missing from their sheet, so they need
@@ -40,7 +43,7 @@ Ghana (Zach to follow up with the contact):
   - Do not publish: for the tracker team's internal use only
 - [ ] **Sheet access.** Switch from "anyone with the link can edit" to named people?
 
-The tracker's new malaria risk method (not urgent, but before it goes live). It
+**Later: the tracker's new malaria risk method** (not urgent, but before it goes live). It
 isn't on main: the code, figures and reasoning are on the branch
 `claude/dazzling-mendel-v0i72j` (`reports/age-specific-risk.md`).
 
@@ -52,7 +55,7 @@ isn't on main: the code, figures and reasoning are on the branch
   its under-5 share is our estimate, because WHO doesn't publish one.
 - [ ] **Mention the efficacy correction.** It goes live at the same time. Protection fades
   faster after the first year than the site has assumed, which lowers lives saved by about
-  5% to date and 30% by the end of 2030.
+  5% to date and about a third by the end of 2030.
 - [ ] **Ask:** has 1Day Africa quoted the current figures anywhere? Any concerns
   about the change or its timing?
 
@@ -190,8 +193,9 @@ Running the collection:
 
 ## Shipments tracker
 
-- [ ] **UNICEF reports to look for.** None found by search on 26 Dec 2026 from
-  Sep–Dec 2025, or newer than August 2026. Check UNICEF's page by hand.
+- **UNICEF reports: none new.** Checked on UNICEF's page, 1 Jan 2027: August 2026 is
+  still the latest, nothing is listed from Sep–Dec 2025, and our seven PDFs are
+  identical to the ones there now.
 - [ ] **Year-specific burden (low priority).** Impact uses one year's
   incidence (2025 cases and deaths per person at risk) for every month of
   protection since 2019. Annex 3G has every year from 2000, so each month could
@@ -204,21 +208,10 @@ Running the collection:
   shows actual US spending in fiscal 2025 (ForeignAssistance.gov), a heavily
   disrupted year, in place of PMI's 2023 figures. The latest release only runs
   to June 2026. Refresh once all of FY2026 is published (runbook §B2).
-- [ ] **Efficacy after year 1: choose the curve.** Every efficacy figure from the trials is an
-  average over a period, not a level at one time.
-  - *First year (RTS,S 56%, R21 75%): fine.* The model holds them flat for the year, which
-    gives the right total. R21's 75% is right: ages 5–17 months, year-round sites. The 67–68%
-    also quoted for those sites covers children up to 36 months.
-  - *Later figures: wrong on the live site.* RTS,S's 44% (months 0–32) and 36% (month 0 to about
-    48) are averages since dose 1, but are used as levels at 32 and 48 months. R21's 59% and
-    48% are scaled from them.
-  - *On the branch now:* the trial's averages for months 21–32 (37.4%) and month 33 on (12.3%),
-    treated as levels at the middle of each period. That is an approximation, and the "About
-    the model" text there wrongly makes them look like measurements.
-  - *Proposed, not yet agreed:* a smooth curve fitted so that its averages over those periods match
-    the trial's exactly, with "About the model" showing the trial's figures as averages over their
-    periods. The choice moves the results by only 4–5%. Details, and the fitted values, are in
-    `reports/efficacy-curve.md` on the branch.
+- **Efficacy after year 1: settled 1 Jan 2027, waiting to merge.** The live site uses RTS,S's 44%
+  and 36% as levels at 32 and 48 months, but they are averages since dose 1. The branch fits a curve
+  whose averages match the trial's over months 21–32 (37.4%) and 33–48 (12.3%):
+  `scripts/fit-efficacy-curve.js`, `reports/efficacy-curve.md`.
 - [ ] **R21's longer-term efficacy.** The model assumes R21 fades as fast as RTS,S after
   year 1. Replace that when the phase 3 trial's longer follow-up is published.
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
@@ -227,8 +220,8 @@ Running the collection:
 - [ ] **Age-specific risk: tell Zach, then merge.** Impact applies the all-ages
   rate to vaccinated young children, which understates it. The branch
   `claude/dazzling-mendel-v0i72j` makes under-5 risk the only method, with the
-  site text rewritten to match. It is up to date with main (30 Dec 2026), but
-  deliberately not merged: the efficacy curve needs settling, and Zach should hear first. If shipments
+  site text rewritten to match. It is up to date with main (1 Jan 2027), but
+  deliberately not merged: Zach should hear first. If shipments
   or the model change on main before then, bring those in and update the snapshot
   and the figures in `reports/age-specific-risk.md` again.
 
@@ -249,8 +242,10 @@ Running the collection:
 ## Recurring
 
 - **Gavi groups:** each January, check `gaviGroup` against Gavi's list for the
-  year (runbook §B2). Last checked 22 Dec 2026, against the 2026 list.
-- **UNICEF shipment reports:** whenever a new one appears
+  year (runbook §B2). Checked 1 Jan 2027: Gavi's page still shows the 2026 list (updated
+  1 Jul 2026), and all our groups match it. Check again later in January for the 2027 list.
+- **UNICEF shipment reports:** whenever a new one appears at
+  https://www.unicef.org/supply/documents/gavi-shipment-reports
   (`docs/DATA-UPDATE-RUNBOOK.md` §C). Bump `lastUpdated` in
   `data/config.json`, which drives the site's "shipment data current as of"
   date.

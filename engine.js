@@ -454,7 +454,8 @@ const VaccineEngine = (function() {
 
     for (let i = 0; i <= steps; i++) {
       const m = i * dm;  // month of first dose
-      const monthsSinceDose3 = T - m - dose3Offset;
+      // Never below 0: rounding could otherwise make a child who has just had dose 3 count as unprotected
+      const monthsSinceDose3 = Math.max(0, T - m - dose3Offset);
       const yearsSinceDose3 = monthsSinceDose3 / 12;
       const efficacy = getEfficacy(vaccine, yearsSinceDose3, doses);
       const weight = (i === 0 || i === steps) ? 0.5 : 1;
@@ -505,9 +506,8 @@ const VaccineEngine = (function() {
     const d = parseDate(shipment.date);
     if (!d || d > now) return { casesAverted: 0, livesSaved: 0, childrenFullyVaccinated: 0 };
 
-    // Check cache - key by shipment identity and month (not exact date)
-    const monthKey = monthKeyOf(now);
-    const cacheKey = `${shipment.country}|${shipment.date}|${shipment.doses}|${monthKey}`;
+    // Check cache - key by everything about the shipment that matters, and the exact time
+    const cacheKey = `${shipment.country}|${shipment.vaccine}|${shipment.date}|${shipment.doses}|${now.getTime()}`;
     if (impactCache.has(cacheKey)) {
       return impactCache.get(cacheKey);
     }
@@ -528,6 +528,7 @@ const VaccineEngine = (function() {
 
     // Calculate impact from each generation
     let totalCases = 0, totalLives = 0;
+    let casesPerYear = 0, livesPerYear = 0;  // how fast the totals are growing now
 
     // Malaria burden rates
     const casesPerPersonPerYear = getCasesPerMillion(country) / 1e6;
@@ -550,6 +551,12 @@ const VaccineEngine = (function() {
       const avgEfficacy3 = calculateCumulativeAvgEfficacy(shipment.vaccine, genMonths, 3);
       totalCases += genChildren3Dose * avgEfficacy3 * casesPerPersonPerYear * genYears;
       totalLives += genChildren3Dose * avgEfficacy3 * deathsPerPersonPerYear * genYears;
+
+      // This generation's protection at this moment
+      const protectedNow = genChildren4Dose * calculateRampUpEfficacy(shipment.vaccine, genMonths, 4)
+        + genChildren3Dose * calculateRampUpEfficacy(shipment.vaccine, genMonths, 3);
+      casesPerYear += protectedNow * casesPerPersonPerYear;
+      livesPerYear += protectedNow * deathsPerPersonPerYear;
     }
 
     // Sanity check: cases averted cannot exceed the country's total
@@ -571,6 +578,8 @@ const VaccineEngine = (function() {
     const result = {
       casesAverted: totalCases,
       livesSaved: totalLives,
+      casesPerYear,
+      livesPerYear,
       childrenFullyVaccinated: children4Dose,
       children3DoseOnly,
       childrenStarted,
@@ -701,9 +710,8 @@ const VaccineEngine = (function() {
 
   // Get totals for Africa or a specific country
   function getTotals(region = 'Africa (total)', now = new Date()) {
-    // Check cache first (key by region and date string)
-    const dateKey = now.toISOString().slice(0, 10);
-    const cacheKey = `${region}|${dateKey}`;
+    // Check cache first (key by region and exact time)
+    const cacheKey = `${region}|${now.getTime()}`;
     if (totalsCache.has(cacheKey)) {
       return totalsCache.get(cacheKey);
     }
@@ -728,16 +736,8 @@ const VaccineEngine = (function() {
       totalChildren3Dose += impact.children3DoseOnly || 0;
       totalChildrenStarted += impact.childrenStarted || 0;
       totalDoses += s.doses;
-
-      // Current rate contribution (based on current efficacy)
-      const country = countries[s.country];
-      const totalProtected = (impact.childrenFullyVaccinated || 0) + (impact.children3DoseOnly || 0);
-      if (country && impact.yearsElapsed > 0 && totalProtected > 0) {
-        const casesPerChildPerYear = getCasesPerMillion(country) / 1e6;
-        const deathsPerChildPerYear = getDeathsPerMillion(country) / 1e6;
-        casesPerYear += totalProtected * impact.currentEfficacy * casesPerChildPerYear;
-        livesPerYear += totalProtected * impact.currentEfficacy * deathsPerChildPerYear;
-      }
+      casesPerYear += impact.casesPerYear || 0;
+      livesPerYear += impact.livesPerYear || 0;
     }
 
     const result = {
@@ -963,7 +963,8 @@ const VaccineEngine = (function() {
     const cum = [];
 
     for (let k = start; k <= nowKey; k++) {
-      const pointDate = new Date(Date.UTC(Math.floor(k / 12), k % 12, 28));
+      // The 28th of each month, but never later than now
+      const pointDate = new Date(Math.min(Date.UTC(Math.floor(k / 12), k % 12, 28), now.getTime()));
       months.push(new Date(Math.floor(k / 12), k % 12, 1));
 
       // Sum actual model impact from all shipments delivered by this point
