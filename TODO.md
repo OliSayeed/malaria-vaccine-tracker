@@ -9,9 +9,7 @@ under-5 risk and a corrected efficacy curve. Neither is on main or the live site
 1. **Waiting on Zach about the workbooks**, the most important step for the project. Until he replies,
    it isn't clear what is happening with any of them. Don't draft more messages to him meanwhile:
    add anything new to the running list below.
-2. **Ready to go live without Zach:** the live counters fix (branch `claude/funny-fermat-wev896`), which
-   also corrects the headline for anyone who opens the trend chart first (say, from a shared link).
-3. **Otherwise, without Zach:** the Gavi 6.0 cost model. January's checks were done on 1 Jan 2027
+2. **Otherwise, without Zach:** the Gavi 6.0 cost model. January's checks were done on 1 Jan 2027
    with nothing to change; only Gavi's 2027 list, not out yet, needs another look.
 
 ## To raise with Zach
