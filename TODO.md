@@ -6,15 +6,20 @@ The branch `claude/dazzling-mendel-v0i72j` holds two finished model changes, to 
 under-5 risk and a corrected efficacy curve. Neither is on main or the live site. Reviewed
 1 Jan 2027: source data, calculations and site text checked, and the totals reproduced with separate code.
 
-1. **Next: tell Zach** (the points are under "To raise with Zach"), then merge.
-2. **Otherwise, without Zach:** the Gavi 6.0 cost model. January's checks were done on 1 Jan 2027
+1. **Waiting on Zach about the workbooks**, the most important step for the project. Until he replies,
+   it isn't clear what is happening with any of them. Don't draft more messages to him meanwhile:
+   add anything new to the running list below.
+2. **Ready to go live without Zach:** the live counters fix (branch `claude/funny-fermat-wev896`), which
+   also corrects the headline for anyone who opens the trend chart first (say, from a shared link).
+3. **Otherwise, without Zach:** the Gavi 6.0 cost model. January's checks were done on 1 Jan 2027
    with nothing to change; only Gavi's 2027 list, not out yet, needs another look.
 
 ## To raise with Zach
 
-Notes for Ollie, 23 Dec 2026. Tick off or delete as they're settled.
+A running list, last updated 1 Jan 2027. Tick off or delete as they're settled. The workbooks come first;
+hold the rest until he has replied about those, so as not to overwhelm him.
 
-Holding up the workbooks:
+**First: the workbooks** (waiting for his reply)
 
 - [ ] **What counts as complete.** Proposed: every question answered (except the
   optional last one); doses received and doses 1–4 given for every month up to the
@@ -30,7 +35,7 @@ Holding up the workbooks:
   lines added since the review files were made (`publish_choose` and
   `readme_extended` in `country-data/strings.py`), and the covering emails.
 
-Ghana (Zach to follow up with the contact):
+**Ghana** (Zach to follow up with the contact)
 
 - [ ] **Definition of complete**, once agreed, if they haven't had one.
 - [ ] **Publication options.** The dropdown is missing from their sheet, so they need
@@ -40,7 +45,7 @@ Ghana (Zach to follow up with the contact):
   - Do not publish: for the tracker team's internal use only
 - [ ] **Sheet access.** Switch from "anyone with the link can edit" to named people?
 
-The tracker's new malaria risk method (not urgent, but before it goes live). It
+**Later: the tracker's new malaria risk method** (not urgent, but before it goes live). It
 isn't on main: the code, figures and reasoning are on the branch
 `claude/dazzling-mendel-v0i72j` (`reports/age-specific-risk.md`).
 
@@ -209,9 +214,6 @@ Running the collection:
   and 36% as levels at 32 and 48 months, but they are averages since dose 1. The branch fits a curve
   whose averages match the trial's over months 21–32 (37.4%) and 33–48 (12.3%):
   `scripts/fit-efficacy-curve.js`, `reports/efficacy-curve.md`.
-- [ ] **Live counters' speed (low priority).** The "per year" rates that drive the counters are
-  a shortcut: they ignore the delay in reusing spare doses. The totals are unaffected. Now about 5% too
-  fast for lives on the model branch (9% on main), but too slow later: 12% by mid-2028, 30% by end-2030.
 - [ ] **R21's longer-term efficacy.** The model assumes R21 fades as fast as RTS,S after
   year 1. Replace that when the phase 3 trial's longer follow-up is published.
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
