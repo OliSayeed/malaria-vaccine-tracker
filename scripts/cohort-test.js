@@ -101,6 +101,32 @@ function series(start, n, set = {}, figuresTo = null) {
   check("synthetic three-year series matches the locked result",
     got.casesAverted === GOLDEN.casesAverted && got.livesSaved === GOLDEN.livesSaved, JSON.stringify(got));
 
+  // The live counters: their speed should match how fast the totals grow. Growth is measured over
+  // 60 days, because totals are summed in monthly steps and wobble a little from day to day.
+  const DAY = 24 * 3600 * 1000;
+  const totals = (t) => E.getTotals("Africa (total)", new Date(t));
+  for (const day of ["2026-12-30", "2028-07-01"]) {
+    const t = Date.parse(day), a = totals(t - 30 * DAY), b = totals(t + 30 * DAY), perYear = 365.25 / 60;
+    const growth = (b.livesSavedTotal - a.livesSavedTotal) * perYear, shown = totals(t).livesSavedPerYear;
+    check(`counter speed matches growth in lives saved, ${day}`, Math.abs(shown / growth - 1) < 0.04,
+      `${Math.round(shown)} against ${Math.round(growth)} a year`);
+    const growthC = (b.casesAvertedTotal - a.casesAvertedTotal) * perYear, shownC = totals(t).casesAvertedPerYear;
+    check(`counter speed matches growth in cases averted, ${day}`, Math.abs(shownC / growthC - 1) < 0.04,
+      `${Math.round(shownC)} against ${Math.round(growthC)} a year`);
+  }
+
+  // A date's total must not depend on which other dates were worked out first.
+  const clear = () => E.setCompletionScenario(E.getCompletionScenario());
+  clear();
+  const fresh = totals(Date.parse("2027-01-01")).livesSavedTotal;
+  clear();
+  totals(Date.parse("2027-01-28"));
+  check("totals don't depend on earlier calculations", totals(Date.parse("2027-01-01")).livesSavedTotal === fresh);
+
+  // The trend chart's last point is today's total, not one for later in the month.
+  const chart = E.seriesImpact("Africa (total)", "lives", 12).cum.at(-1), today = totals(Date.now()).livesSavedTotal;
+  check("trend chart ends at the current total", chart <= today * 1.0001, `${chart.toFixed(0)} against ${today.toFixed(0)}`);
+
   console.log(failures ? `\n${failures} test(s) failed.` : "\nAll cohort tests passed.");
   process.exit(failures ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
