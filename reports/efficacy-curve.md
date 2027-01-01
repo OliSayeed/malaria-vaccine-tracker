@@ -2,6 +2,7 @@
 
 **Prepared:** 30 December 2026; updated 1 January 2027. **Status:** applied on the same branch as
 under-5 risk (`age-specific-risk.md`), to go live with it.
+Totals here predate a rounding fix made the same day, which raises them by less than 0.1%.
 
 ## The mistake
 

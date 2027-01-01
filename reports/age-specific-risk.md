@@ -5,6 +5,7 @@ under-5 risk is the model's only method. To be merged once Zach (1Day Africa) ha
 Below, "now" and "all-ages" mean using the average risk for all ages, as the site did before this
 change. Every figure uses the corrected efficacy curve (`efficacy-curve.md`), so "now" is about 5%
 below what the site showed.
+Totals here predate a rounding fix made the same day, which raises them by less than 0.1%.
 
 ## Summary
 
