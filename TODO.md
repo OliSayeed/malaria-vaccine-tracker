@@ -1,13 +1,12 @@
 # To do
 
-## Where we left off (30 Dec 2026)
+## Where we left off (1 Jan 2027)
 
-The branch `claude/dazzling-mendel-v0i72j` holds two model changes, to go live together:
+The branch `claude/dazzling-mendel-v0i72j` holds two finished model changes, to go live together:
 under-5 risk and a corrected efficacy curve. Neither is on main or the live site.
 
-1. **Next, to decide: how to draw the efficacy curve.** See "Efficacy after year 1" below.
-2. **Then** update `reports/age-specific-risk.md` and `reports/efficacy-curve.md`, tell Zach, and merge.
-3. **Otherwise, without Zach:** the Gavi 6.0 cost model. January's checks were done on 1 Jan 2027
+1. **Next: tell Zach** (the points are under "To raise with Zach"), then merge.
+2. **Otherwise, without Zach:** the Gavi 6.0 cost model. January's checks were done on 1 Jan 2027
    with nothing to change; only Gavi's 2027 list, not out yet, needs another look.
 
 ## To raise with Zach
@@ -52,7 +51,7 @@ isn't on main: the code, figures and reasoning are on the branch
   its under-5 share is our estimate, because WHO doesn't publish one.
 - [ ] **Mention the efficacy correction.** It goes live at the same time. Protection fades
   faster after the first year than the site has assumed, which lowers lives saved by about
-  5% to date and 30% by the end of 2030.
+  5% to date and about a third by the end of 2030.
 - [ ] **Ask:** has 1Day Africa quoted the current figures anywhere? Any concerns
   about the change or its timing?
 
@@ -205,21 +204,10 @@ Running the collection:
   shows actual US spending in fiscal 2025 (ForeignAssistance.gov), a heavily
   disrupted year, in place of PMI's 2023 figures. The latest release only runs
   to June 2026. Refresh once all of FY2026 is published (runbook §B2).
-- [ ] **Efficacy after year 1: choose the curve.** Every efficacy figure from the trials is an
-  average over a period, not a level at one time.
-  - *First year (RTS,S 56%, R21 75%): fine.* The model holds them flat for the year, which
-    gives the right total. R21's 75% is right: ages 5–17 months, year-round sites. The 67–68%
-    also quoted for those sites covers children up to 36 months.
-  - *Later figures: wrong on the live site.* RTS,S's 44% (months 0–32) and 36% (month 0 to about
-    48) are averages since dose 1, but are used as levels at 32 and 48 months. R21's 59% and
-    48% are scaled from them.
-  - *On the branch now:* the trial's averages for months 21–32 (37.4%) and month 33 on (12.3%),
-    treated as levels at the middle of each period. That is an approximation, and the "About
-    the model" text there wrongly makes them look like measurements.
-  - *Proposed, not yet agreed:* a smooth curve fitted so that its averages over those periods match
-    the trial's exactly, with "About the model" showing the trial's figures as averages over their
-    periods. The choice moves the results by only 4–5%. Details, and the fitted values, are in
-    `reports/efficacy-curve.md` on the branch.
+- **Efficacy after year 1: settled 1 Jan 2027, waiting to merge.** The live site uses RTS,S's 44%
+  and 36% as levels at 32 and 48 months, but they are averages since dose 1. The branch fits a curve
+  whose averages match the trial's over months 21–32 (37.4%) and 33–48 (12.3%):
+  `scripts/fit-efficacy-curve.js`, `reports/efficacy-curve.md`.
 - [ ] **R21's longer-term efficacy.** The model assumes R21 fades as fast as RTS,S after
   year 1. Replace that when the phase 3 trial's longer follow-up is published.
 - [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
@@ -228,8 +216,8 @@ Running the collection:
 - [ ] **Age-specific risk: tell Zach, then merge.** Impact applies the all-ages
   rate to vaccinated young children, which understates it. The branch
   `claude/dazzling-mendel-v0i72j` makes under-5 risk the only method, with the
-  site text rewritten to match. It is up to date with main (30 Dec 2026), but
-  deliberately not merged: the efficacy curve needs settling, and Zach should hear first. If shipments
+  site text rewritten to match. It is up to date with main (1 Jan 2027), but
+  deliberately not merged: Zach should hear first. If shipments
   or the model change on main before then, bring those in and update the snapshot
   and the figures in `reports/age-specific-risk.md` again.
 

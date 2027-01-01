@@ -8,7 +8,7 @@
  * Hand-checkable cases first, then a fixed synthetic series whose result is
  * locked in (GOLDEN): if that changes, the cohort model's behaviour changed.
  */
-const { loadEngine, atAllAgesRisk } = require("./lib/load-engine");
+const { loadEngine, atAllAgesRisk, averageEfficacy } = require("./lib/load-engine");
 
 const YEAR_MS = 365.25 * 24 * 3600 * 1000;
 let failures = 0;
@@ -97,7 +97,7 @@ function series(start, n, set = {}, figuresTo = null) {
     set[m] = { dose1: d1, dose2: Math.round(d1 * 0.9), dose3: Math.round(d1 * 0.8), dose4: i >= 12 ? Math.round(d1 * 0.5) : 0 };
   });
   const g = E.calculateCohortImpact("Ghana", series("2024-01", 36, set), new Date(Date.UTC(2027, 0, 1)));
-  const GOLDEN = { casesAverted: 141076, livesSaved: 224 };
+  const GOLDEN = { casesAverted: 141089, livesSaved: 225 };
   const got = { casesAverted: Math.round(g.casesAverted), livesSaved: Math.round(g.livesSaved) };
   check("synthetic three-year series matches the locked result",
     got.casesAverted === GOLDEN.casesAverted && got.livesSaved === GOLDEN.livesSaved, JSON.stringify(got));
@@ -125,21 +125,25 @@ function series(start, n, set = {}, figuresTo = null) {
   // The efficacy curve reproduces the RTS,S trial (2015, table 1), which reports averages over
   // periods counted from dose 1 (dose 3 is at month 2). Guards against entering those
   // averages as if they were the level at the end of the period.
-  const average = (from, to, doses) => {
-    const n = 4000;
-    let sum = 0;
-    for (let i = 0; i < n; i++) {
-      sum += E.getEfficacy("RTS,S", (from + (i + 0.5) / n * (to - from) - 2) / 12, doses);
-    }
-    return sum / n;
-  };
-  const TRIAL = [[0, 20, 4, 0.451], [20, 32, 4, 0.374], [32, 48, 4, 0.123], [0, 32, 4, 0.439], [0, 48, 4, 0.363],
-    [20, 32, 3, 0.161], [32, 48, 3, 0.029], [0, 32, 3, 0.352], [0, 48, 3, 0.283]];
+  // The trial's averages over the whole study (months 0-48) aren't used: they are above the average
+  // of its own separate periods (32.2% for four doses against 36.3% reported, 23.8% against 28.3% for
+  // three), so no curve can match both. The separate periods are the ones to match.
+  const TRIAL = [[0, 20, 4, 0.451], [20, 32, 4, 0.374], [32, 48, 4, 0.123], [0, 32, 4, 0.439],
+    [20, 32, 3, 0.161], [32, 48, 3, 0.029], [0, 32, 3, 0.352]];
   for (const [from, to, doses, trial] of TRIAL) {
-    const model = average(from, to, doses);
+    const model = averageEfficacy(E, "RTS,S", from, to, doses);
     check(`RTS,S curve, ${doses} doses, months ${from}-${to}: within 5 points of the trial`,
       Math.abs(model - trial) < 0.05, `${(100 * model).toFixed(1)}% against ${(100 * trial).toFixed(1)}%`);
   }
+  // The two periods the curve is fitted to must match closely (scripts/fit-efficacy-curve.js)
+  for (const [from, to, trial] of [[20, 32, 0.374], [32, 48, 0.123]]) {
+    const model = averageEfficacy(E, "RTS,S", from, to, 4);
+    check(`RTS,S curve is fitted to the trial, months ${from}-${to}`, Math.abs(model - trial) < 0.0005,
+      `${(100 * model).toFixed(2)}%`);
+  }
+  const [rtss, r21] = ["RTS,S", "R21"].map(v => E.config.efficacy[v].points);
+  check("R21 fades in step with RTS,S", rtss.every((p, i) => r21[i].years === p.years
+    && Math.abs(r21[i].efficacy / r21[0].efficacy - p.efficacy / rtss[0].efficacy) < 0.0005));
 
   console.log(failures ? `\n${failures} test(s) failed.` : "\nAll cohort tests passed.");
   process.exit(failures ? 1 : 0);

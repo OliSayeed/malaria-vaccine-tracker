@@ -110,11 +110,11 @@
   "Vaccine efficacy curves": {
     "A2": {
       "header": "Vaccine",
-      "note": "RTS,S Clinical Trials Partnership (2015), The Lancet, table 1, four-dose group, children 5-17 months:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC5626001/\n\nYear 1: 55.8% over the 12 months after dose 3. Later points are efficacy within each period, placed at its midpoint: 37.4% in months 21-32 and 12.3% from month 33 to study end (median 48 months), counted from dose 1. The trial's 43.9% (months 0-32) and 36.3% (month 0 to study end) are averages since dose 1, not levels at that time. See reports/efficacy-curve.md."
+      "note": "RTS,S Clinical Trials Partnership (2015), The Lancet, table 1, four-dose group, children 5-17 months:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC5626001/\n\nYear 1: 55.8% over the 12 months after dose 3. Later points are fitted (scripts/fit-efficacy-curve.js) so that the curve's averages match the trial's: 37.4% over months 21-32 and 12.3% from month 33 to study end (median 48 months), counted from dose 1. The trial's 43.9% (months 0-32) and 36.3% (month 0 to study end) are averages since dose 1, not levels at that time. See reports/efficacy-curve.md."
     },
     "A3": {
       "header": "Vaccine",
-      "note": "Year 1: Datoo et al. (2024), The Lancet, children 5-17 months, standard (year-round) sites:\nhttps://www.thelancet.com/journals/lancet/article/PIIS0140-6736(23)02511-4/fulltext\n\nVia Duncombe, Elabd and Sandefur (2024), table 1:\nhttps://www.cgdev.org/sites/default/files/avoiding-another-lost-decade-malaria-vaccines.pdf\n\nLater points: RTS,S efficacy x (75 / 56)."
+      "note": "Year 1: Datoo et al. (2024), The Lancet, children 5-17 months, standard (year-round) sites:\nhttps://www.thelancet.com/journals/lancet/article/PIIS0140-6736(23)02511-4/fulltext\n\nVia Duncombe, Elabd and Sandefur (2024), table 1:\nhttps://www.cgdev.org/sites/default/files/avoiding-another-lost-decade-malaria-vaccines.pdf\n\nLater points: the fitted RTS,S levels x (75 / 56)."
     },
     "E3": {
       "header": "Efficacy at time 2",
@@ -160,11 +160,11 @@
     },
     "efficacy.RTS,S": {
       "header": "RTS,S efficacy curve data points",
-      "note": "RTS,S Clinical Trials Partnership (2015), The Lancet, table 1, four-dose group, children 5-17 months:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC5626001/\n\nYear 1: 55.8% over the 12 months after dose 3. Later points are efficacy within each period, placed at its midpoint: 37.4% in months 21-32 and 12.3% from month 33 to study end (median 48 months), counted from dose 1. The trial's 43.9% (months 0-32) and 36.3% (month 0 to study end) are averages since dose 1, not levels at that time. See reports/efficacy-curve.md."
+      "note": "RTS,S Clinical Trials Partnership (2015), The Lancet, table 1, four-dose group, children 5-17 months:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC5626001/\n\nYear 1: 55.8% over the 12 months after dose 3. Later points are fitted (scripts/fit-efficacy-curve.js) so that the curve's averages match the trial's: 37.4% over months 21-32 and 12.3% from month 33 to study end (median 48 months), counted from dose 1. The trial's 43.9% (months 0-32) and 36.3% (month 0 to study end) are averages since dose 1, not levels at that time. See reports/efficacy-curve.md."
     },
     "efficacy.R21": {
       "header": "R21 efficacy curve data points",
-      "note": "Year 1: Datoo et al. (2024), The Lancet, children 5-17 months, standard (year-round) sites:\nhttps://www.thelancet.com/journals/lancet/article/PIIS0140-6736(23)02511-4/fulltext\n\nVia Duncombe, Elabd and Sandefur (2024), table 1:\nhttps://www.cgdev.org/sites/default/files/avoiding-another-lost-decade-malaria-vaccines.pdf\n\nLater points: RTS,S efficacy x (75 / 56)."
+      "note": "Year 1: Datoo et al. (2024), The Lancet, children 5-17 months, standard (year-round) sites:\nhttps://www.thelancet.com/journals/lancet/article/PIIS0140-6736(23)02511-4/fulltext\n\nVia Duncombe, Elabd and Sandefur (2024), table 1:\nhttps://www.cgdev.org/sites/default/files/avoiding-another-lost-decade-malaria-vaccines.pdf\n\nLater points: the fitted RTS,S levels x (75 / 56)."
     }
   }
 }

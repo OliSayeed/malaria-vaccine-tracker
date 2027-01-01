@@ -197,9 +197,11 @@ tables:
   `drafts/gavi6-cost-model-draft.js` and the eligible-population draft in
   `drafts/map-target-population-draft.js`.
 - `efficacy.*`, `completionRates.*` — only if new clinical/roll-out evidence
-  lands. Efficacy points are levels at a point in time. Trials often report the average
-  since vaccination instead: use their figures for separate periods, placed at the middle
-  of each (`reports/efficacy-curve.md`). `cohort-test.js` checks the curve against the trial.
+  lands. Efficacy points are levels at a point in time. Trials report averages
+  over periods instead, so the later levels are fitted to match those averages: change the
+  targets in `scripts/fit-efficacy-curve.js` and run it with `--write`
+  (`reports/efficacy-curve.md`). `cohort-test.js` checks the curve against the trial.
+  Update the efficacy table and note in `index.html` too.
 
 ---
 

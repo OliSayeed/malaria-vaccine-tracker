@@ -48,18 +48,18 @@
       </div>
       <div class="about-section">
         <h3>Vaccine efficacy curves</h3>
-        <p>The model accounts for waning vaccine efficacy over time. The table shows how well children who get all four doses are protected at each point in time. The RTS,S figures come from <a href="https://pubmed.ncbi.nlm.nih.gov/?term=RTS%2CS+Clinical+Trials+Partnership+2015" target="_blank" rel="noopener noreferrer">RTS,S Clinical Trials Partnership (2015)</a>, and the R21 figure for year 1 from <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Datoo+2024+R21+malaria+vaccine" target="_blank" rel="noopener noreferrer">Datoo et al. (2024)</a>. Both trials' figures are for children vaccinated at 5&ndash;17 months old.</p>
+        <p>The model accounts for waning vaccine efficacy over time. Trials measure average protection over a period, not the level at one moment. The table shows the trial averages the model is built on, for children who get all four doses. The RTS,S figures come from <a href="https://pubmed.ncbi.nlm.nih.gov/?term=RTS%2CS+Clinical+Trials+Partnership+2015" target="_blank" rel="noopener noreferrer">RTS,S Clinical Trials Partnership (2015)</a>, and the R21 figure for year 1 from <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Datoo+2024+R21+malaria+vaccine" target="_blank" rel="noopener noreferrer">Datoo et al. (2024)</a>. Both trials' figures are for children vaccinated at 5&ndash;17 months old.</p>
         <table class="efficacy-table">
           <thead>
-            <tr><th>Years since dose 3</th><th>R21</th><th>RTS,S</th></tr>
+            <tr><th>Period</th><th>R21</th><th>RTS,S</th></tr>
           </thead>
           <tbody>
-            <tr><td>1 year</td><td>75.0%</td><td>56.0%</td></tr>
-            <tr><td>2 years</td><td>50.1%†</td><td>37.4%</td></tr>
-            <tr><td>3 years 2 months</td><td>16.5%†</td><td>12.3%</td></tr>
+            <tr><td>First year after dose 3</td><td>75%</td><td>56%</td></tr>
+            <tr><td>Months 21&ndash;32 after dose 1</td><td>&ndash;†</td><td>37%</td></tr>
+            <tr><td>Month 33 to about month 48 after dose 1</td><td>&ndash;†</td><td>12%</td></tr>
           </tbody>
         </table>
-        <p class="efficacy-note">† Assumes R21 protection falls at the same rate as RTS,S, because longer-term R21 results aren't available yet.<br>Efficacy is held flat from the third dose until year 1, then linearly interpolated between data points, then extrapolated beyond the last one. The trial measured RTS,S efficacy separately for months 21&ndash;32 and month 33 to the end of the study (about month 48), counted from the first dose. The model places each figure at the middle of its period. See <em>Model assumptions</em> below for detail on the dose-3 vs dose-4 curve.</p>
+        <p class="efficacy-note">† Longer-term R21 results aren't available yet, so the model assumes R21 protection falls at the same rate as RTS,S.<br>The model fits a curve to these averages. Protection is held flat for the first year after the third dose, then falls so that its average over each later period matches the trial. For RTS,S, the fitted curve is at 38% two years after the third dose and 10% after 3 years 2 months; for R21, 51% and 13%. Beyond that it is extrapolated. See <em>Model assumptions</em> below for detail on the dose-3 vs dose-4 curve.</p>
       </div>
 
       <div class="about-section">
@@ -72,7 +72,7 @@
           <li><strong>Deaths in under-5s:</strong> Their risk of dying in each country comes from WHO estimates of malaria deaths by age (<a href="https://github.com/OliSayeed/malaria-vaccine-tracker/blob/main/reports/age-specific-risk.md" target="_blank" rel="noopener noreferrer">details</a>).</li>
           <li><strong>Cases in under-5s:</strong> Their share of malaria cases is based on cases reported to WHO in each part of Africa: 33% in West Africa, 43% in Central Africa, 30% in East and Southern Africa, and 11% in six low-transmission countries (Botswana, Comoros, Eritrea, Eswatini, Namibia and South Africa). WHO groups Sudan, Somalia and Djibouti with countries outside sub-Saharan Africa, so the model uses the figure for African countries with similar malaria levels: 30% for Sudan, and 11% for Somalia and Djibouti.</li>
           <li><strong>Age at vaccination:</strong> Children are assumed to get their first dose at 12 months old and their third at 14 months. WHO recommends starting vaccination from five months, so this allows for delays and for older children catching up. It determines how long children are protected before they turn five.</li>
-          <li><strong>Efficacy curve:</strong> Flat at initial level until year 1, then linear decay through data points, then exponential extrapolation</li>
+          <li><strong>Efficacy curve:</strong> Flat at initial level until year 1, then linear decay through two levels fitted to the trial's averages, then exponential extrapolation</li>
           <li><strong>Three-dose efficacy:</strong> Same as four-dose until year 1, then shifted back by one year</li>
           <li><strong>Dose reallocation:</strong> Unused doses from children who don't complete the four-dose course are reassigned over time to vaccinate additional children.</li>
           <li><strong>Age eligibility:</strong> Either the current WHO-recommended 5–36 months or a more expansive 6–60 months</li>
@@ -794,7 +794,7 @@
       <div data-tooltip-id="current-efficacy">
         <strong>Current efficacy</strong>
         <p>Average vaccine efficacy across the cohort, accounting for the linear roll-out of doses and waning efficacy over time.</p>
-        <p>Efficacy is flat at the initial level (75% for R21, 56% for RTS,S) until year 1, then falls as it did in the RTS,S clinical trial: to about two-thirds of the initial level by year 2, and about a fifth by 3 years 2 months.</p>
+        <p>Efficacy is flat at the initial level (75% for R21, 56% for RTS,S) until year 1, then falls along a curve fitted to the RTS,S clinical trial: to about two-thirds of the initial level by year 2, and about a sixth by 3 years 2 months.</p>
         <p>Children who complete only three doses (no booster) have faster-waning efficacy: their protection at time t equals four-dose efficacy at time t+1.</p>
       </div>
       <div data-tooltip-id="completion-rate">
@@ -1010,7 +1010,7 @@
     </div>
   </footer>
 
-  <script src="engine.js?v=20261230a"></script>
-  <script src="app.js?v=20261230a" defer></script>
+  <script src="engine.js?v=20270101a"></script>
+  <script src="app.js?v=20270101a" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Should the tracker use children's own malaria risk?
 
-**Prepared:** 23 December 2026; updated 30 December 2026. **Status:** on this branch,
+**Prepared:** 23 December 2026; updated 1 January 2027. **Status:** on this branch,
 under-5 risk is the model's only method. To be merged once Zach (1Day Africa) has been told.
 Below, "now" and "all-ages" mean using the average risk for all ages, as the site did before this
 change. Every figure uses the corrected efficacy curve (`efficacy-curve.md`), so "now" is about 5%
@@ -36,11 +36,11 @@ To 30 December 2026, all shipments:
 
 | Under-5 share of deaths | Optimistic | Average | Pessimistic | Average, vs now |
 |---|--:|--:|--:|--:|
-| **Now (all-ages rate)** | 6,004 | 4,579 | 4,050 | |
-| **By country (the new method)** | 27,507 | 21,017 | 18,523 | ×4.6 |
-| By country, with cautious efficacy (×0.75) | 20,630 | 15,763 | 13,892 | ×3.4 |
-| Same, and no 3-dose protection after 18 months | 20,474 | 15,557 | 13,410 | ×3.4 |
-| Flat 75% (WMR 2026, regional figure) | 28,403 | 21,672 | 19,140 | ×4.7 |
+| **Now (all-ages rate)** | 6,008 | 4,580 | 4,041 | |
+| **By country (the new method)** | 27,529 | 21,020 | 18,486 | ×4.6 |
+| By country, with cautious efficacy (×0.75) | 20,646 | 15,765 | 13,864 | ×3.4 |
+| Same, and no 3-dose protection after 18 months | 20,503 | 15,576 | 13,423 | ×3.4 |
+| Flat 75% (WMR 2026, regional figure) | 28,424 | 21,674 | 19,097 | ×4.7 |
 
 **Where the shares come from** (`sources/under5-risk-shares.csv`):
 
@@ -72,15 +72,15 @@ WHO's global total leaves for these countries.
 
 | Country | Under-5 share | Basis | Now | By country | Flat 75% |
 |---|--:|---|--:|--:|--:|
-| DRC | 95% | derived | 1,270 | 6,607 | 5,227 |
-| Nigeria | 92% | WHO | 365 | 2,276 | 1,863 |
+| DRC | 95% | derived | 1,270 | 6,610 | 5,230 |
+| Nigeria | 92% | WHO | 366 | 2,278 | 1,864 |
 | Mozambique | 63% | WHO | 318 | 1,193 | 1,416 |
-| Niger | 91% | WHO | 298 | 1,521 | 1,253 |
-| Burkina Faso | 68% | remainder | 252 | 1,171 | 1,299 |
-| Sierra Leone | 93% | WHO | 244 | 1,651 | 1,330 |
+| Niger | 91% | WHO | 298 | 1,520 | 1,253 |
+| Burkina Faso | 68% | remainder | 252 | 1,170 | 1,298 |
+| Sierra Leone | 93% | WHO | 244 | 1,649 | 1,329 |
 | South Sudan | 52% | WHO | 252 | 1,023 | 1,465 |
-| Uganda | 65% | WHO | 238 | 945 | 1,095 |
-| Ghana | 13% | WHO | 202 | 209 | 1,211 |
+| Uganda | 65% | WHO | 238 | 946 | 1,095 |
+| Ghana | 13% | WHO | 202 | 209 | 1,210 |
 | Malawi | 40% | WHO | 117 | 323 | 603 |
 
 ### How sure is the DRC's share?
@@ -100,12 +100,12 @@ DRC is a third of the total and its 95% is derived, so it was checked on 26 Dece
 
 | DRC under-5 share | Lives saved, DRC | Lives saved, all countries |
 |---|--:|--:|
-| 95% (used) | 6,607 | 21,017 |
-| 75% (regional average) | 5,227 | 19,638 |
-| 54% (the floor) | 3,763 | 18,174 |
+| 95% (used) | 6,610 | 21,020 |
+| 75% (regional average) | 5,230 | 19,639 |
+| 54% (the floor) | 3,765 | 18,175 |
 
 So 95% may be too high, but the overall finding doesn't depend on it: even at the floor,
-lives saved are about four times the all-ages figure of 4,579.
+lives saved are about four times the all-ages figure of 4,580.
 
 ## Why is Ghana's share so low?
 
@@ -159,7 +159,7 @@ R21.
   [only 71% had three doses and 40% had four](https://www.gavi.org/vaccineswork/major-study-confirms-impact-malaria-vaccine-saving-lives-and-reducing).
 
 The pilot is more recent and shows real-world use, and 54% is no lower than the model's
-own average for four RTS,S doses over four years (35%). So I'd keep one efficacy figure
+own average for four RTS,S doses over four years (34%). So I'd keep one efficacy figure
 for both, and say on the site that lives saved assumes it. The two "cautious" rows show
 the effect if the trial is the better guide. The 0.75 is a round, deliberately low
 figure, not an estimate.
@@ -207,7 +207,7 @@ protection at the 45-country average rate:
 | | Now | Corrected | Published models |
 |---|--:|--:|---|
 | RTS,S | 0.7 | 3.2 | 4.8, range 1.9 to 8.6 ([Lancet 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4723722/)) |
-| R21 | 1.0 | 4.3 | About 6 (*from a search summary; paper not opened*) |
+| R21 | 0.9 | 4.3 | About 6 (*from a search summary; paper not opened*) |
 
 Gavi's figure, which isn't split by vaccine, is about 3.4 (`external-validation.md`).
 The all-ages method falls below all of these. The corrected one is close to Gavi's figure and
@@ -224,7 +224,7 @@ is a check on scale, not proof.
   5 months, so this allows for delays and catch-up. It is an assumption, not an estimate; the
   countries' own schedules could replace it. No child in the model has reached 5 yet, so it doesn't
   affect today's figures. By the end of 2031, counting only shipments already listed, lives saved
-  would be about 81,000, against 82,000 with dose 1 at 5 months.
+  would be about 79,000, against 80,000 with dose 1 at 5 months.
 - **Not changed:** national burden figures, and the number of children vaccinated. The retired
   allocator (`drafts/allocator.html`) divides all malaria deaths by one year's births, which gives
   a rate 5 to 7 times higher than even the new one. If it is revived, it should use this rate

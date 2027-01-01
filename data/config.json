@@ -9,11 +9,11 @@
         },
         {
           "years": 2,
-          "efficacy": 0.374
+          "efficacy": 0.3824
         },
         {
           "years": 3.166666667,
-          "efficacy": 0.123
+          "efficacy": 0.0971
         }
       ]
     },
@@ -25,11 +25,11 @@
         },
         {
           "years": 2,
-          "efficacy": 0.5008928571
+          "efficacy": 0.5121
         },
         {
           "years": 3.166666667,
-          "efficacy": 0.1647321429
+          "efficacy": 0.1301
         }
       ]
     }

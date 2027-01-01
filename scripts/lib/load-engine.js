@@ -46,4 +46,16 @@ function atAllAgesRisk(E) {
   };
 }
 
-module.exports = { loadEngine, atAllAgesRisk, ROOT };
+/** Average efficacy between two times, in months since dose 1 (as the RTS,S trial counts them). */
+function averageEfficacy(E, vaccine, from, to, doses) {
+  const { dose1to2, dose2to3 } = E.config.doseTimingMonths;
+  const n = 4000;
+  let sum = 0;
+  for (let i = 0; i < n; i++) {
+    const month = from + (i + 0.5) / n * (to - from);
+    sum += E.getEfficacy(vaccine, (month - dose1to2 - dose2to3) / 12, doses);
+  }
+  return sum / n;
+}
+
+module.exports = { loadEngine, atAllAgesRisk, averageEfficacy, ROOT };
