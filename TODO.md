@@ -7,8 +7,8 @@ under-5 risk and a corrected efficacy curve. Neither is on main or the live site
 
 1. **Next, to decide: how to draw the efficacy curve.** See "Efficacy after year 1" below.
 2. **Then** update `reports/age-specific-risk.md` and `reports/efficacy-curve.md`, tell Zach, and merge.
-3. **Otherwise, without Zach:** the Gavi 6.0 cost model, and January's checks (Gavi groups, new
-   UNICEF reports).
+3. **Otherwise, without Zach:** the Gavi 6.0 cost model. January's checks were done on 1 Jan 2027
+   with nothing to change; only Gavi's 2027 list, not out yet, needs another look.
 
 ## To raise with Zach
 
@@ -190,8 +190,9 @@ Running the collection:
 
 ## Shipments tracker
 
-- [ ] **UNICEF reports to look for.** None found by search on 26 Dec 2026 from
-  Sep–Dec 2025, or newer than August 2026. Check UNICEF's page by hand.
+- **UNICEF reports: none new.** Checked on UNICEF's page, 1 Jan 2027: August 2026 is
+  still the latest, nothing is listed from Sep–Dec 2025, and our seven PDFs are
+  identical to the ones there now.
 - [ ] **Year-specific burden (low priority).** Impact uses one year's
   incidence (2025 cases and deaths per person at risk) for every month of
   protection since 2019. Annex 3G has every year from 2000, so each month could
@@ -249,8 +250,10 @@ Running the collection:
 ## Recurring
 
 - **Gavi groups:** each January, check `gaviGroup` against Gavi's list for the
-  year (runbook §B2). Last checked 22 Dec 2026, against the 2026 list.
-- **UNICEF shipment reports:** whenever a new one appears
+  year (runbook §B2). Checked 1 Jan 2027: Gavi's page still shows the 2026 list (updated
+  1 Jul 2026), and all our groups match it. Check again later in January for the 2027 list.
+- **UNICEF shipment reports:** whenever a new one appears at
+  https://www.unicef.org/supply/documents/gavi-shipment-reports
   (`docs/DATA-UPDATE-RUNBOOK.md` §C). Bump `lastUpdated` in
   `data/config.json`, which drives the site's "shipment data current as of"
   date.
