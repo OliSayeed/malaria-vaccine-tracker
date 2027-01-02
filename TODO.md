@@ -9,7 +9,8 @@ under-5 risk and a corrected efficacy curve. Neither is on main or the live site
 1. **Waiting on Zach about the workbooks**, the most important step for the project. Until he replies,
    it isn't clear what is happening with any of them. Don't draft more messages to him meanwhile:
    add anything new to the running list below.
-2. **Otherwise, without Zach:** the Gavi 6.0 cost model. January's checks were done on 1 Jan 2027
+2. **Otherwise, without Zach:** the Gavi 6.0 cost model. Its assumptions were checked on
+   2 Jan 2027 and several need correcting (see "Drafts not yet on the site"). January's checks were done on 1 Jan 2027
    with nothing to change; only Gavi's 2027 list, not out yet, needs another look.
 
 ## To raise with Zach
@@ -214,9 +215,12 @@ Running the collection:
   `scripts/fit-efficacy-curve.js`, `reports/efficacy-curve.md`.
 - [ ] **R21's longer-term efficacy.** The model assumes R21 fades as fast as RTS,S after
   year 1. Replace that when the phase 3 trial's longer follow-up is published.
-- [ ] **Gavi scope of support.** `gaviTargetPct` is still 0.85; Gavi 6.0
-  limits support to up to 70% of moderate- and high-transmission areas. The
-  engine's `gavi` mode uses it, but the site doesn't offer that mode.
+- [ ] **Gavi scope of support: 0.85 is right again; fix the notes.** Gavi's Board restored
+  the 85% cap on 9–10 Dec 2026 (see the cost model below), so `gaviTargetPct` should stay at
+  0.85. Three texts still say 70%: the `gaviTargetPct` note in `data/sources.json`,
+  `docs/DATA-UPDATE-RUNBOOK.md` and `drafts/gavi6-cost-model-draft.js`. That note also says
+  countries co-finance the other 15%, but those areas are outside Gavi's support, and it
+  dates the 85% cap to Dec 2022, where Gavi's July 2026 Board paper says June 2024.
 - [ ] **Age-specific risk: tell Zach, then merge.** Impact applies the all-ages
   rate to vaccinated young children, which understates it. The branch
   `claude/dazzling-mendel-v0i72j` makes under-5 risk the only method, with the
@@ -229,6 +233,22 @@ Running the collection:
 
 - [ ] **Gavi 6.0 cost model** (`drafts/gavi6-cost-model-draft.js`).
   Bug-fixed but not wired into the site. Decide whether to integrate it.
+  Assumptions checked against Gavi's Board papers, funding guidelines and co-financing policy,
+  2 Jan 2027. Fix these first:
+  - **Support scope is out of date.** The 70% cap, the 13/17 country split and the 2027–28
+    taper were all real (Board, Dec 2025), but the Board lifted the cap to 85% for all countries
+    on 9–10 Dec 2026 (Decisions 9 and 10). Sierra Leone and the Central African Republic keep
+    100% to the end of 2030. 100% for everyone is approved only if more philanthropic money
+    is confirmed (Decision 11), so recheck during 2027.
+  - **Scope means areas, not children.** It caps the share of moderate- and high-transmission
+    areas Gavi supports. The draft applies it to all eligible children.
+  - **Preparatory transition:** $0.20 rising 30% a year, capped at 80%, is right, but the
+    guidelines count from the year malaria vaccine was introduced, not years in the phase.
+  - **Accelerated transition:** the 35% start has no source. Existing programmes rise linearly
+    from the country's own share, starting in year 2. New introductions pay 40% in year 2, then
+    50, 60, 70, 80, 90 and 90%.
+  - **Confirmed:** $0.20 flat for initial self-financing; Nigeria in preparatory transition
+    from 1 Jan 2026.
 - [ ] **Narrower target population**
   (`drafts/map-target-population-draft.js`). Counts only children in
   moderate-to-high transmission areas, the Gavi/WHO measure, alongside the
