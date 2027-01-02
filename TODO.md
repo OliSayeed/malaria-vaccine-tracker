@@ -241,8 +241,9 @@ Running the collection:
   current national 6–60-month figure. District-level data found and estimated for all 45
   countries on 2 Jan 2027: `reports/transmission-areas.md`. Solid for 20 high-transmission
   countries. Countries' own documents give good figures for Ghana, Liberia, Mali,
-  Guinea-Bissau and Tanzania, and partial ones for Sudan, Zambia, Ethiopia, Kenya and Senegal.
-  Still needed: district lists for Sudan, Zambia and Ethiopia, and anything for Chad,
+  Guinea-Bissau and Tanzania, and usable estimates for Zambia (58-70%) and Sudan (78%).
+  Ethiopia, Kenya and Senegal are rough. No official district lists are published for Sudan,
+  Zambia or Ethiopia (searched 2 Jan 2027). Still nothing for Chad,
   Madagascar and The Gambia. Decide whether to use what there is or ask for the rest.
 - **Grant Allocator: retired 30 Dec 2026,** kept in `drafts/allocator.html`. Nothing
   to do unless it is revived; `drafts/README.md` says what that would take.

@@ -66,9 +66,9 @@ agreed areas, so none is confirmed as Gavi's final scope.
 | Mali | 84% | population | 98% |
 | Guinea-Bissau | 72% | under-5s | 2% |
 | Tanzania | about 50% | population | 40% |
-| Sudan | 78% | districts | 4% |
-| Zambia | 76% | districts | 91% |
-| Ethiopia | 14% | districts | 3% |
+| Sudan | about 78% | births | 4% |
+| Zambia | about 58% | under-5s | 91% |
+| Ethiopia | about 6% | births | 3% |
 | Kenya | up to 19% | under-5s | 11% |
 | Senegal | about 2% | under-5s | 0% |
 | Chad, Madagascar, The Gambia | none found | | 96%, 38%, 0% |
@@ -76,8 +76,17 @@ agreed areas, so none is confirmed as Gavi's final scope.
 - **Best supported:** Ghana, Liberia, Mali, Guinea-Bissau and Tanzania. Tanzania's figure is its
   moderate- and high-risk areas; it hasn't adopted the vaccine, and would use it only in
   high-risk areas.
-- **District counts only:** Sudan, Zambia and Ethiopia. Districts differ in size, so these
-  are not shares of children. Converting them needs the lists of districts.
+- **Zambia:** no list of the 88 vaccine districts is published. But the malaria programme's 2022
+  district map is, and matching its colours to district boundaries (99% of the map area agrees) gives
+  86 districts with 200 or more cases per 1,000, holding 58% of under-5s. The launch target of
+  over 500,000 children implies nearer 70% of births, which the map reaches only if Lusaka, a
+  low-transmission district, is counted. Districts are in `sources/zambia-district-strata-2022.csv`.
+- **Sudan:** no list found, but WHO gives a target of 1.3 million children, 78% of yearly births.
+  Phase one's target (148,000) fits one year of births in its area, so we read 1.3 million the
+  same way. The second phase covers 13 more states, 15 in all. A 2021 national plan put only 23
+  of 189 localities above 10% prevalence, so Sudan is targeting well beyond that threshold.
+- **Ethiopia:** rough. It assumes the 101 districts awaiting Gavi's decision are the same average
+  size as the first 58.
 - **Weakest:** Senegal, from a press report we couldn't open, and Kenya, which leaves out the coast.
 - **Why the maps miss Sudan and Guinea-Bissau:** Guinea-Bissau qualifies on case rates (284 per
   1,000 in 2022) although only 1.6% of under-5s tested positive in its 2023 survey. Sudan may
@@ -87,7 +96,8 @@ agreed areas, so none is confirmed as Gavi's final scope.
 
 ## What would settle it
 
-District lists for Sudan, Zambia and Ethiopia, and any figure at all for Chad, Madagascar and
-The Gambia. The national immunisation or malaria programmes would have them, as would Gavi.
+The official district lists for Sudan, Zambia and Ethiopia (searched for and not found published),
+and any figure at all for Chad, Madagascar and The Gambia. The national immunisation or malaria
+programmes would have them, as would Gavi.
 
 Data credits: Malaria Atlas Project; WorldPop, University of Southampton (doi:10.5258/SOTON/WP00842).
