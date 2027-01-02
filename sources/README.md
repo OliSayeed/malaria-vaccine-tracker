@@ -50,6 +50,10 @@ Prospects via Our World in Data and aren't stored here:
 `scripts/fetch-wpp-under5.py` cross-checks the under-5 figures
 (runbook §B).
 
+`transmission-area-shares.csv` is our estimate of the share of under-5s in moderate- and
+high-transmission districts, with WHO's earlier figures. It isn't used on the site:
+see [`../reports/transmission-areas.md`](../reports/transmission-areas.md).
+
 When refreshing data, commit the source file you worked from alongside the JSON
 change (see [`../docs/DATA-UPDATE-RUNBOOK.md`](../docs/DATA-UPDATE-RUNBOOK.md)).
 Keep large source binaries (annex spreadsheets, report PDFs) here rather than at

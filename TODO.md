@@ -232,14 +232,17 @@ Running the collection:
   Assumptions checked against Gavi's Board papers, funding guidelines and co-financing policy,
   and the draft corrected, 2 Jan 2027. Not wired into the site. Before it can be:
   - it needs each country's share of children in moderate- and high-transmission areas
-    (the same missing data as the narrower target population, below);
+    (solid for only 20 so far; see the narrower target population, below);
   - it needs, by country, the year malaria vaccine was introduced, and for accelerated
     transition the year of the phase and the share paid before it.
 - [ ] **Narrower target population**
   (`drafts/map-target-population-draft.js`). Counts only children in
   moderate-to-high transmission areas, the Gavi/WHO measure, alongside the
-  current national 6–60-month figure. Blocked on district-level data from the
-  Malaria Atlas Project.
+  current national 6–60-month figure. District-level data found and estimated for all 45
+  countries on 2 Jan 2027: `reports/transmission-areas.md`. Solid for 20 high-transmission
+  countries. Not usable for the rest yet: Sudan, Ethiopia, Senegal and The Gambia
+  come out near zero although Gavi supports them. Those need the areas each country agreed
+  with Gavi. Decide whether to go and find them.
 - **Grant Allocator: retired 30 Dec 2026,** kept in `drafts/allocator.html`. Nothing
   to do unless it is revived; `drafts/README.md` says what that would take.
 - **Seasonality: dropped 30 Dec 2026.** It would change the totals by about 2%.
