@@ -24,7 +24,7 @@
  *   (1) the DENOMINATOR — what share of a country's children live in districts
  *       Gavi/WHO actually target (moderate-to-high transmission), and
  *   (2) the SUPPORT SHARE — the fraction of that denominator Gavi co-funds
- *       (85% pre-2026; 70% under Gavi 6.0).
+ *       (85%; see getSupportScope in gavi6-cost-model-draft.js for 2026 and the exceptions).
  *
  * This draft adds (1) as real data and leaves (2) as the existing policy lever,
  * so the two are no longer mashed into a single 0.85.
@@ -143,8 +143,9 @@ function getEligiblePopulationWithTransmission(country, ageGroup, year, deps) {
     getDemographicData,
     currentEligibilityMode,
     config,
-    // gaviSupportShare(year): existing policy lever — 0.85 pre-2026, 0.70 under
-    // Gavi 6.0. Defaults to config.gaviTargetPct if not provided.
+    // gaviSupportShare(year): existing policy lever — 0.85, except in 2026 and for two
+    // countries (getSupportScope in gavi6-cost-model-draft.js).
+    // Defaults to config.gaviTargetPct if not provided.
     gaviSupportShare = () => (config.gaviTargetPct ?? 0.85),
     // Lookup for the new per-country denominator fraction.
     getTransmissionFraction = (c) =>

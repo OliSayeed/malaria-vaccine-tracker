@@ -184,8 +184,10 @@ update the matching note in `sources.json` + the About panel pricing/co-financin
 tables:
 
 - `pricing.R21`, `pricing.RTS,S` — dose prices (USD).
-- `gaviTargetPct` — Gavi's funded share of children in moderate/high-transmission
-  areas (0.85 pre-2026; 0.70 under Gavi 6.0). See the year-aware draft in
+- `gaviTargetPct` — the most Gavi will support, as a share of moderate- and
+  high-transmission areas: 0.85. A cut to 0.70 for 2026 was reversed by the Board in
+  December 2026. It may rise to 1.00 if more funding is confirmed, so check Gavi's
+  Board decisions during 2027. See the year-aware draft in
   `drafts/gavi6-cost-model-draft.js` and the eligible-population draft in
   `drafts/map-target-population-draft.js`.
 - `efficacy.*`, `completionRates.*` — only if new clinical/roll-out evidence

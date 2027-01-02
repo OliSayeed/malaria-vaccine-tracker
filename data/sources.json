@@ -151,8 +151,8 @@
       "note": "Value $2.99 reflects the UNICEF/Gavi negotiated deal announced November 2025, expected to take effect late 2026/early 2027:\n\nhttps://www.unicef.org/press-releases/gavi-and-unicef-announce-equitable-pricing-deal-malaria-vaccine-protect-7-million\n\nPre-deal price used in Duncombe, Elabd and Sandefur (2024) was higher. Note that Gavi-supported countries pay as little as $0.20/dose under co-financing arrangements."
     },
     "gaviTargetPct": {
-      "header": "Gavi malaria vaccine support scope (pre-2026)",
-      "note": "0.85 (85%): Gavi funds vaccines for 85% of children in moderate- and high-transmission areas; the remaining 15% is country co-financed. Approved by the Gavi Board in December 2022 as an exceptional financing arrangement for malaria vaccines.\n\nUnder Gavi 6.0 (2026–2030), this is being restructured to 70% for most programme countries, with a grace period for countries already operating above 70%. This field is therefore only accurate for pre-2026 calculations. The Gavi 6.0 draft model (drafts/gavi6-cost-model-draft.js) handles the year-aware transition.\n\nSource: Gavi Board decision, December 2022; Gavi malaria vaccine support page:\nhttps://www.gavi.org/types-support/vaccine-support/malaria"
+      "header": "Gavi malaria vaccine support scope",
+      "note": "0.85 (85%): Gavi supports malaria vaccination in up to 85% of a country's moderate- and high-transmission areas. Areas beyond that are outside Gavi's support.\n\nGavi's Board cut this to 70% for 2026, except in countries already above 70%, then restored 85% for all countries on 9–10 December 2026. Sierra Leone and the Central African Republic keep 100% until the end of 2030. The Board also approved 100% for all countries, but only if further philanthropic funding is confirmed.\n\nSource: Gavi Board decisions 9, 10 and 11, December 2026:\nhttps://www.gavi.org/news/document-library/gavi-alliance-board-review-decisions-9-10-december-2026"
     },
     "completionRates": {
       "header": "Dose completion rate scenarios",

@@ -32,7 +32,9 @@ const COUNTRY_ALIASES = {
   'the gambia': 'Gambia'                 // countries.json canonical name
 };
 
-const GAVI6_COUNTRIES_ABOVE_70_TRANSITION = new Set([
+// Already supported above 70% when the 70% cap came in, so exempt from it in 2026
+// (Board, Dec 2025, Doc 05a Annex D). Every other country was capped at 70% in 2026.
+const GAVI6_COUNTRIES_ABOVE_70_IN_2026 = new Set([
   'Sierra Leone',
   'Central African Republic',
   'Burkina Faso',
@@ -48,25 +50,18 @@ const GAVI6_COUNTRIES_ABOVE_70_TRANSITION = new Set([
   'Kenya'
 ]);
 
-const GAVI6_COUNTRIES_CAPPED_AT_70 = new Set([
-  'DRC',
-  'Sudan',
-  'Benin',
-  'Burundi',
-  'Cameroon',
-  'Chad',
-  'Congo Republic',
-  'Ethiopia',
-  'Gambia',
-  'Guinea',
-  'Madagascar',
-  'Malawi',
-  'Mali',
-  'Niger',
-  'Nigeria',
-  'Senegal',
-  'Tanzania'
+// Supported in 100% of moderate- and high-transmission areas to the end of Gavi 6.0
+// (Board, Dec 2026, Decision 10c).
+const GAVI6_COUNTRIES_AT_100 = new Set([
+  'Sierra Leone',
+  'Central African Republic'
 ]);
+
+const MIN_COFINANCING_PER_DOSE = 0.20;
+
+// Share of the dose price for a vaccine introduced in a given year of accelerated
+// transition (co-financing policy, Table 1). Year 1 uses the country's existing share.
+const AT_INTRODUCTION_SHARE = { 2: 0.40, 3: 0.50, 4: 0.60, 5: 0.70, 6: 0.80, 7: 0.90, 8: 0.90 };
 
 // Engine's Average-scenario default: 1 + dose-2 + dose-3 + dose-4 completion rates
 // (0.73 + 0.61 + 0.3944 = 1.7344, plus the dose-1 everyone starts with = 2.7344).
@@ -81,37 +76,39 @@ function normalizeCountryName(country) {
 }
 
 /**
- * Support scope: Gavi's funded share of eligible children's vaccines.
+ * Support scope: the most a country can have supported, as a share of its AREAS of
+ * moderate and high transmission. It is not a share of all eligible children, and it
+ * says nothing about coverage within those areas.
  *
- * Rules encoded from board slide notes (unverified from public sources):
- * - Pre-2026 baseline: 85% (Dec 2022 Board exceptional malaria financing decision)
- * - Gavi 6.0 default from 2026: 70% (new cap for all programme countries)
- * - Countries already operating above 70%: 2026 grace at 85%, taper to 70% by end-2028
- * - Countries newly capped at 70%: 70% from 2026 with no grace period
+ * - Before 2026: 85%
+ * - 2026: 70%, except countries already above 70%, which kept their scope (Board, Dec 2025)
+ * - 2027 to 2030: 85% for all countries (Board, 9-10 Dec 2026, Decisions 9 and 10). This
+ *   replaced a planned taper from 85% to 70% over 2027-28. Starting it in 2027 is our
+ *   reading: Gavi tells countries their new budgets in early 2027
+ * - Sierra Leone and the Central African Republic: 100% to the end of 2030
+ * - After 2030: no policy yet. Assumes 85% continues
+ *
+ * 100% for every country is approved only if more philanthropic money is confirmed
+ * (Decision 11), so it isn't included. Recheck during 2027.
+ *
+ * https://www.gavi.org/news/document-library/gavi-alliance-board-review-decisions-9-10-december-2026
+ * https://www.gavi.org/news/document-library/gavi-alliance-board-review-decisions-3-4-december-2025
  */
 function getSupportScope(country, year) {
   const name = normalizeCountryName(country);
   const y = Number(year);
-  if (!Number.isFinite(y)) return 0.70;
+  if (!Number.isFinite(y) || y < 2026) return 0.85;
 
-  if (y < 2026) return 0.85;
-
-  if (GAVI6_COUNTRIES_ABOVE_70_TRANSITION.has(name)) {
-    if (y <= 2026) return 0.85;
-    if (y === 2027) return 0.775;
-    return 0.70; // 2028+
-  }
-
-  if (GAVI6_COUNTRIES_CAPPED_AT_70.has(name)) return 0.70;
-
-  return 0.70; // Gavi 6.0 default for all programme countries from 2026
+  if (y <= 2030 && GAVI6_COUNTRIES_AT_100.has(name)) return 1;
+  if (y < 2027) return GAVI6_COUNTRIES_ABOVE_70_IN_2026.has(name) ? 0.85 : 0.70;
+  return 0.85;
 }
 
 function resolveCountryPhase(country, year, defaultPhase) {
   const name = normalizeCountryName(country);
   const y = Number(year);
 
-  // Current confirmed policy override from Dec 2025 board decision screenshot.
+  // Nigeria returned to preparatory transition on 1 January 2026 (Board, Dec 2025, Decision 12).
   if (name === 'Nigeria' && Number.isFinite(y) && y >= 2026) {
     return 'Preparatory transition';
   }
@@ -120,26 +117,58 @@ function resolveCountryPhase(country, year, defaultPhase) {
 }
 
 /**
- * Approximate domestic co-financing share by phase.
+ * Domestic co-financing share of the dose price, by phase.
  *
- * Source: Gavi 6.0 funding guidelines (2026), malaria-specific rules
- * - ISF: flat $0.20/dose floor
- * - PT:  30%/year compounding ramp on the $0.20 base, capped at 80% of dose price
- *        (15% applies to other vaccines)
- * - AT:  rises from the country's existing share to 100% over 8 years. The 35%
- *        start is an assumption (the minimum share for entering AT), not a rule
+ * Sources: Gavi 6.0 funding guidelines (2026) and co-financing policy (July 2026 Board,
+ * Doc 11 Annex D):
+ * - Initial self-financing: flat $0.20 per dose
+ * - Preparatory transition: $0.20 per dose in the year malaria vaccine was introduced,
+ *   rising 30% a year, capped at 80% of the price. Needs yearsSinceIntroduction (0 in the
+ *   first year). The guidelines don't spell out a country that introduced the vaccine
+ *   before entering this phase; this applies the same rule
+ * - Accelerated transition (8 years, then 100%). Needs phaseYear (1 to 8):
+ *   - vaccine already in use on entry: needs shareBeforePhase, the country's share in its
+ *     last preparatory year. Year 1 is 15% above that, then it rises in equal steps to
+ *     100% in year 9
+ *   - introduced during the phase: needs introducedInPhaseYear. Starts at the share in
+ *     AT_INTRODUCTION_SHARE, then rises in equal steps to 100% in year 9 (the steps after
+ *     introduction are our reading of the policy). If introduced in year 1, it uses the
+ *     share the country pays for its other vaccines, so shareBeforePhase is needed
+ *
+ * Returns null if an input the rule needs is missing, rather than guessing it.
  */
-function getDomesticShare({ phase, yearsInPhase = 0, pricePerDose }) {
-  const y = Math.max(0, Number.isFinite(Number(yearsInPhase)) ? Number(yearsInPhase) : 0);
-  const p = Number(pricePerDose) || 0;
-  if (p <= 0) return 0;
+function getDomesticShare({
+  phase, pricePerDose, yearsSinceIntroduction, phaseYear, shareBeforePhase, introducedInPhaseYear
+}) {
+  const p = Number(pricePerDose);
+  if (!(p > 0)) return null;
+  const floor = Math.min(1, MIN_COFINANCING_PER_DOSE / p);
 
   if (phase === 'Fully self-financing') return 1;
-  if (phase === 'Initial self-financing') return Math.min(1, 0.20 / p);
-  if (phase === 'Preparatory transition') return Math.min(0.80, (0.20 * Math.pow(1.30, y)) / p);
-  if (phase === 'Accelerated transition') return Math.min(1, 0.35 + (0.65 / 8) * y);
+  if (phase === 'Initial self-financing') return floor;
 
-  return 0;
+  if (phase === 'Preparatory transition') {
+    if (!(yearsSinceIntroduction >= 0)) return null;
+    return Math.min(0.80, floor * Math.pow(1.30, yearsSinceIntroduction));
+  }
+
+  if (phase === 'Accelerated transition') {
+    if (!(phaseYear >= 1)) return null;
+    if (phaseYear > 8) return 1;
+
+    const introYear = introducedInPhaseYear ?? 1;
+    if (phaseYear < introYear) return null; // not introduced yet
+    let startShare = AT_INTRODUCTION_SHARE[introYear];
+    if (introYear === 1) {
+      if (!(shareBeforePhase >= 0)) return null;
+      startShare = shareBeforePhase * 1.15;
+    }
+    if (startShare === undefined) return null;
+    startShare = Math.min(1, Math.max(floor, startShare));
+    return startShare + (1 - startShare) * (phaseYear - introYear) / (9 - introYear);
+  }
+
+  return null;
 }
 
 /**
@@ -148,26 +177,41 @@ function getDomesticShare({ phase, yearsInPhase = 0, pricePerDose }) {
  * Input children counts are in starter units (children who begin the
  * vaccination schedule). avgDosesPerStartedChild captures the realistic
  * average doses delivered per starter, accounting for dose-2/3/4 dropouts.
+ *
+ * modHighTransmissionShare is the share of the country's children living in areas of
+ * moderate or high transmission (see map-target-population-draft.js). Support scope applies
+ * only to those areas, so there is no default. Applying scope to children assumes they are
+ * spread evenly across those areas.
+ *
+ * Costs cover supported areas only. Anything beyond the support scope is outside Gavi's
+ * programme, and the country would have to fund it in full.
  */
 function projectCountryFutureCosts(input) {
   const {
     country,
     year,
     defaultPhase,
-    yearsInPhase = 0,
+    yearsSinceIntroduction,
+    phaseYear,
+    shareBeforePhase,
+    introducedInPhaseYear,
     eligibleChildren = 0,
     coveredChildren = 0,
     birthsPerYear = 0,
     avgDosesPerStartedChild = DEFAULT_AVG_DOSES_PER_STARTED_CHILD,
     pricePerDose = 2.99,
-    populationMultiplier = 1
+    modHighTransmissionShare
   } = input || {};
+
+  if (!(modHighTransmissionShare >= 0 && modHighTransmissionShare <= 1)) {
+    throw new Error('modHighTransmissionShare (0 to 1) is required');
+  }
 
   const supportScope = getSupportScope(country, year);
   const phase = resolveCountryPhase(country, year, defaultPhase);
 
-  const eligibleScoped = Math.max(0, Number(eligibleChildren) * Number(populationMultiplier) * supportScope);
-  const birthsScoped = Math.max(0, Number(birthsPerYear) * Number(populationMultiplier) * supportScope);
+  const eligibleScoped = Math.max(0, Number(eligibleChildren) * modHighTransmissionShare * supportScope);
+  const birthsScoped = Math.max(0, Number(birthsPerYear) * modHighTransmissionShare * supportScope);
 
   const gapChildren = Math.max(0, eligibleScoped - Math.max(0, Number(coveredChildren)));
   const catchUpDoses = gapChildren * Number(avgDosesPerStartedChild);
@@ -176,14 +220,18 @@ function projectCountryFutureCosts(input) {
   const catchUpProcurementCost = catchUpDoses * Number(pricePerDose);
   const annualProcurementCost = annualDoses * Number(pricePerDose);
 
-  const domesticShare = getDomesticShare({ phase, yearsInPhase, pricePerDose });
+  const domesticShare = getDomesticShare({
+    phase, pricePerDose, yearsSinceIntroduction, phaseYear, shareBeforePhase, introducedInPhaseYear
+  });
+  if (domesticShare === null) {
+    throw new Error(`Missing co-financing inputs for ${country} (${phase}); see getDomesticShare`);
+  }
   const gaviShare = Math.max(0, 1 - domesticShare);
 
   return {
     country: normalizeCountryName(country),
     year,
     phase,
-    yearsInPhase,
     supportScope,
     domesticShare,
     gaviShare,
@@ -209,8 +257,9 @@ const Gavi6CostModelDraft = {
   getDomesticShare,
   projectCountryFutureCosts,
   constants: {
-    GAVI6_COUNTRIES_ABOVE_70_TRANSITION,
-    GAVI6_COUNTRIES_CAPPED_AT_70,
+    GAVI6_COUNTRIES_ABOVE_70_IN_2026,
+    GAVI6_COUNTRIES_AT_100,
+    AT_INTRODUCTION_SHARE,
     DEFAULT_AVG_DOSES_PER_STARTED_CHILD
   }
 };
