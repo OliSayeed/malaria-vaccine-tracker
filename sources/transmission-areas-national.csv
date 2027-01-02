@@ -1,0 +1,14 @@
+country,share,share_of,basis,source,source_opened
+Mali,0.84,population,"55 of 75 health districts, all moderate or high transmission, chosen for the vaccine (19 in 2025, 36 more planned)",https://pmc.ncbi.nlm.nih.gov/articles/PMC12594328/,yes
+Guinea-Bissau,0.72,under-5s (our calculation),"8 of 11 health regions; Cacheu, Oio and Farim left out",https://sivegub.info/wp-content/uploads/2024/11/Plan-dIntroduction-vaccin-palu-Guinee-Bissao_14Octobre2024_Final.pdf,yes
+Liberia,1.00,all districts,National plan 2026-2030: vaccine in all districts; country classed as moderate and high transmission,https://mesamalaria.org/wp-content/uploads/2026/11/Liberia_NMSP_2026-2030.pdf,yes
+Ghana,1.00,all districts,136 of 261 districts now; the other 125 planned by 2030,https://media.path.org/documents/April_Webinar_Master_Slide_Deck_Final.pdf,yes
+Tanzania,0.50,population,"90 councils are high or moderate risk, about half the population (mainland). Vaccine not yet adopted, and would be for high-risk areas only",https://mesamalaria.org/wp-content/uploads/2026/10/Tanzania-Malaria-Strategic-Plan_2026-2030.pdf,yes
+Sudan,0.78,"districts, not children",148 localities targeted; 189 in the boundary data,https://www.gavi.org/news/document-library/sudan-joint-appraisal-2025,yes
+Zambia,0.76,"districts, not children",88 of 116 districts: 79 high-burden and 9 moderate,https://www.gavi.org/news/media-room/zambia-launches-malaria-vaccine-protect-over-half-million-children,yes
+Ethiopia,0.14,"districts, not children","159 districts: 58 approved, 101 more with moderate to high transmission awaiting a Gavi decision; about 1,110 in the country",https://www.gavi.org/news/document-library/ethiopia-joint-appraisal-2025,yes
+Kenya,0.19,"under-5s (our calculation), upper limit","Eight lake counties. 51 sub-counties by 2023, and 12 or 13 more since; the counties have about 66. Excludes the coast, where transmission may also qualify",https://pmc.ncbi.nlm.nih.gov/articles/PMC12305954/,partly: the expansion since 2023 is from search results
+Senegal,0.02,"under-5s (our calculation), rough","Four districts planned for 2027: Saraya, Kedougou, Salemata and Dianke Makha",https://beninwebtv.com/senegal-vaccination-paludisme-quatre-districts-2027/,no: press report seen in search results only
+Chad,,,28 districts at launch; no total found,,
+Madagascar,,,"Draft 2023 risk groups use local thresholds, not WHO's; no vaccine areas found",https://mesamalaria.org/wp-content/uploads/2025/04/MADAGASCAR-Malaria-Profile-PMI-FY-2024.pdf,yes
+The Gambia,,,"Its ""moderate"" group is 31-156 cases per 1,000, below WHO's 250; no vaccine areas found",https://mesamalaria.org/wp-content/uploads/2025/04/THE_GAMBIA-Malaria-Profile-PMI-FY-2024.pdf,yes

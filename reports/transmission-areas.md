@@ -7,9 +7,10 @@ Results: `sources/transmission-area-shares.csv`. To reproduce: `scripts/estimate
 
 ## Finding
 
-The figures are usable for 20 high-transmission countries, where the share is 90% or more. They
-aren't yet usable for countries with lower or patchy transmission, where the answer depends
-heavily on the source and the threshold, and can contradict what Gavi actually supports.
+The figures are usable for 20 high-transmission countries, where the share is 90% or more. For
+countries with lower or patchy transmission the maps are unreliable: the answer depends heavily
+on the source and the threshold, and can contradict what Gavi actually supports. National sources
+give a population-based or whole-country figure for five more, and partial figures for another five.
 
 ## Two sources
 
@@ -51,9 +52,42 @@ Other limits: the DRC's "districts" are its 26 provinces, so its 100% hides vari
 under-5s live in map squares at or above 10%). Blank map areas count as zero. The range from
 changing the threshold is not a full margin of error: the maps' own uncertainty isn't included.
 
+## What the countries themselves say
+
+For the 13 uncertain countries we looked for the areas each one targets. The table is
+`sources/transmission-areas-national.csv`, with a source for each. These come from national plans,
+Gavi appraisals, research papers and press releases: we found no Gavi decision letter that sets out the
+agreed areas, so none is confirmed as Gavi's final scope.
+
+| Country | Country's own figure | Share of | Our map estimate |
+|---|---|---|---|
+| Ghana | 100% (by 2030) | all districts | 89% |
+| Liberia | 100% | all districts | 77% |
+| Mali | 84% | population | 98% |
+| Guinea-Bissau | 72% | under-5s | 2% |
+| Tanzania | about 50% | population | 40% |
+| Sudan | 78% | districts | 4% |
+| Zambia | 76% | districts | 91% |
+| Ethiopia | 14% | districts | 3% |
+| Kenya | up to 19% | under-5s | 11% |
+| Senegal | about 2% | under-5s | 0% |
+| Chad, Madagascar, The Gambia | none found | | 96%, 38%, 0% |
+
+- **Best supported:** Ghana, Liberia, Mali, Guinea-Bissau and Tanzania. Tanzania's figure is its
+  moderate- and high-risk areas; it hasn't adopted the vaccine, and would use it only in
+  high-risk areas.
+- **District counts only:** Sudan, Zambia and Ethiopia. Districts differ in size, so these
+  are not shares of children. Converting them needs the lists of districts.
+- **Weakest:** Senegal, from a press report we couldn't open, and Kenya, which leaves out the coast.
+- **Why the maps miss Sudan and Guinea-Bissau:** Guinea-Bissau qualifies on case rates (284 per
+  1,000 in 2022) although only 1.6% of under-5s tested positive in its 2023 survey. Sudan may
+  be similar, but we haven't confirmed it.
+- **What countries plan is not always what WHO's threshold gives.** Ghana plans to cover every
+  district, including any below the threshold.
+
 ## What would settle it
 
-The areas each country has agreed with Gavi, from its application or national malaria plan. This
-matters most for the low and threshold-sensitive countries above, and for Kenya.
+District lists for Sudan, Zambia and Ethiopia, and any figure at all for Chad, Madagascar and
+The Gambia. The national immunisation or malaria programmes would have them, as would Gavi.
 
 Data credits: Malaria Atlas Project; WorldPop, University of Southampton (doi:10.5258/SOTON/WP00842).

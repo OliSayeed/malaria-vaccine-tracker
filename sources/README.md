@@ -51,7 +51,8 @@ Prospects via Our World in Data and aren't stored here:
 (runbook §B).
 
 `transmission-area-shares.csv` is our estimate of the share of under-5s in moderate- and
-high-transmission districts, with WHO's earlier figures. It isn't used on the site:
+high-transmission districts, with WHO's earlier figures. `transmission-areas-national.csv`
+has the areas 13 uncertain countries target themselves. Neither is used on the site:
 see [`../reports/transmission-areas.md`](../reports/transmission-areas.md).
 
 When refreshing data, commit the source file you worked from alongside the JSON
